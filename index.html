@@ -120,7 +120,7 @@ $('f').onsubmit=async e=>{
  const d=new URLSearchParams({type:'contact',student:$('sn').value,phone:$('ph').value,course:$('co').value,mode:$('mo').value});
  try{
   const r=await (await fetch(API_URL,{method:'POST',body:d})).json();if(!r.ok)throw 0;
-  $('f').reset();m.textContent='Your enquiry has been received. We will contact you soon.';
+  $('f').reset();m.textContent='Thanks for the enquiry. We will contact you soon.';
  }catch(x){m.textContent='Sorry, your enquiry was not saved. Please try again or call +91 98867 67729.'}
  b.disabled=false;
 };
