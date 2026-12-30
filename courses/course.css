@@ -40,3 +40,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;border:1px solid va
 footer{background:#17153d;color:#d7dcf0;padding:24px 0;font-size:.9rem}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}footer a{display:inline-block;padding:2px 0}
 @media(max-width:860px){.two{grid-template-columns:1fr}header .hide{display:none}}
 @media(max-width:480px){header .logo{font-size:.875rem}header .btn{padding:10px 14px;font-size:.9rem}.actions .btn{width:100%}}
+.mods{list-style:none;counter-reset:m;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.mods>li{counter-increment:m;display:grid;grid-template-columns:44px 1fr;gap:6px 16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.mods>li::before{content:counter(m);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;font-weight:800}
+.mods h3{align-self:center;min-height:0}.mods ul{padding-left:18px;color:var(--mute);display:grid;gap:4px}.mods ul li::marker{color:var(--c)}
