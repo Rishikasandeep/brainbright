@@ -93,9 +93,14 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 #dx{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
 #dlg form{border:0;border-radius:0;box-shadow:none;padding:18px 20px 24px;gap:12px}
 #rf.done label,#rf.done .btn{display:none}#rf.done #rm{font-size:1.15rem;font-weight:700;text-align:center;padding:16px 0}
+#events{background:linear-gradient(135deg,#0f766e1a,#f59e0b1a)}#ps{color:var(--mute);margin-bottom:16px}#ps:empty{display:none}
+.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--bg);border:1px solid var(--line);border-top:6px solid #0f766e;border-radius:var(--r);padding:26px;min-width:0}.pcard p{white-space:pre-line;color:var(--mute)}
+.tag{background:#0f766e;color:#fff;border-radius:40px;padding:3px 12px;font-size:.8rem;font-weight:700}
+.pcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 auto}.pcard dt{color:var(--mute)}.pcard dd{margin:0;font-weight:700}
+@media(min-width:981px) and (max-width:1140px){nav a{font-size:.85rem;padding:10px 7px}nav .logo{font-size:.85rem}nav .btn{display:none}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/fontawesome.min.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="w" aria-label="Main"><a class="logo" href="#home"><img class="lg" alt="">AS Brain Bright Centre</a><a class="hide" href="#courses">Courses</a><a class="hide" href="#sessions">Sessions</a><a class="hide" href="#about">About</a><a class="hide" href="#testimonials">Testimonials</a><a class="hide" href="#contact">Contact</a><a class="btn" href="#contact">Book Demo</a><button class="menu" aria-expanded="false">Menu</button></nav></header>
+<header><nav class="w" aria-label="Main"><a class="logo" href="#home"><img class="lg" alt="">AS Brain Bright Centre</a><a class="hide" href="#courses">Courses</a><a class="hide" href="#sessions">Sessions</a><a class="hide" href="#events">Events</a><a class="hide" href="#about">About</a><a class="hide" href="#testimonials">Testimonials</a><a class="hide" href="#contact">Contact</a><a class="btn" href="#contact">Book Demo</a><button class="menu" aria-expanded="false">Menu</button></nav></header>
 <main id="main" tabindex="-1">
 <section id="home" class="hero"><div class="w two"><div><h1>Building Confident and Capable Young Learners</h1>
 <p class="lead">AS Brain Bright Centre offers structured skill development programmes for children aged 6 years and above, available both online and at our Bengaluru centre.</p>
@@ -113,6 +118,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="check"><input type="checkbox" required>I am the parent or guardian (or an adult registering myself) and agree to receive details of this session by email and WhatsApp.</label>
 <button class="btn">Register</button><p id="rm" role="status"></p></form></dialog></div></section>
+<section id="events"><div class="w"><div class="head"><span class="eyebrow"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Camps, exams and more</span><h2>Events and Programmes</h2><p>Summer camps, test exams and other activities. Registration and payment details open in a Google Form.</p></div><p id="ps" aria-live="polite">Loading events…</p><div class="g" id="pl"></div></div></section>
 <section id="about"><div class="w two"><div><div class="head"><span class="eyebrow"><i class="fa-solid fa-heart" aria-hidden="true"></i> About us</span><h2>Why Choose Us</h2><p>We help children strengthen numeracy, language, handwriting, general knowledge and problem-solving skills through interactive and encouraging classes. “International Book of Records” achievements have been completed at our centre.</p></div></div>
 <div class="why"><div class="c0"><span class="ic"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span><h3>Proven Guidance</h3><p>International Book of Records achievements completed here.</p></div><div class="c1"><span class="ic"><i class="fa-solid fa-book" aria-hidden="true"></i></span><h3>Study Material</h3><p>Worksheets, practice books and step-by-step guides.</p></div><div class="c2"><span class="ic"><i class="fa-solid fa-laptop" aria-hidden="true"></i></span><h3>Flexible Learning</h3><p>At our Bengaluru centre or live from home.</p></div><div class="c3"><span class="ic"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span><h3>Personal Attention</h3><p>Friendly groups for young beginners and older students.</p></div></div></div></section>
 <section id="testimonials" class="soft"><div class="w"><div class="head"><span class="eyebrow"><i class="fa-solid fa-comments" aria-hidden="true"></i> Parents</span><h2>Parent Testimonials</h2></div><div class="g"><blockquote><span class="q"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>“My daughter joined Vedic Maths and her calculation speed improved dramatically! She actually enjoys doing maths now without any fear.”<footer>Parent of a 9-year-old student</footer></blockquote><blockquote><span class="q"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>“The cursive handwriting and brush pen calligraphy classes are wonderful. Teachers give personal attention and the study material is very neat.”<footer>Parent of an 11-year-old student</footer></blockquote><blockquote><span class="q"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></span>“Our son learned to solve 2x2, 3x3, and Mirror Cube in no time! Great centre in BSK 3rd Stage with flexible online classes too.”<footer>Parent of a Rubik’s Cube student</footer></blockquote></div></div></section>
@@ -156,7 +162,7 @@ $('top').onclick=()=>scrollTo({top:0});
 </script>
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes.
-const API_URL='https://script.google.com/macros/s/AKfycby8fnSkLSm0Tik8p4tFXmZdB_Tw5iUzED8HRunnKtgB21UHOaCR-UjrxiGBgFE4B6NH/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbz9UfbB3-urGLymUvsMvm1CsGPAWs5K6Hzc-o2SChu_-u21OkYi_svgHJtTGsDUAonz/exec';
 (()=>{
 const q=i=>document.getElementById(i),f=q('rf'),el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
 async function load(){
@@ -185,4 +191,20 @@ q('dlg').onclose=()=>{if(!document.activeElement||document.activeElement===docum
 load();
 })();
 </script>
-</body></html>
+<script>
+(async()=>{
+ const q=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x||'';if(c)n.className=c;return n};
+ try{
+  const list=(await (await fetch(API_URL+'?list=programmes')).json()).programmes;
+  if(!Array.isArray(list))throw 0;
+  q('ps').textContent=list.length?'':'No events are being conducted at this time.';
+  q('pl').replaceChildren(...list.map(p=>{
+   const c=el('div','','pcard'),d=el('dl');
+   for(const [k,v] of [['Dates',p.dates],['Time',p.time],['Venue',p.venue],['Fee',p.fee?'₹'+p.fee:'Free'],['Register by',p.lastDate]])if(v)d.append(el('dt',k),el('dd',v));
+   c.append(el('span',p.category,'tag'),el('h3',p.title),el('p',p.description),d);
+   if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');c.append(a)}
+   return c}));
+ }catch(e){q('ps').textContent='Events could not load. Please refresh, or call +91 98867 67729.'}
+})();
+</script>
+</html>
