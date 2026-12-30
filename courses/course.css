@@ -1,7 +1,7 @@
-/* Shared look for all course pages. Each page sets its colour with class c0 to c5 on <body>. */
+/* Shared look for all course pages. Each page sets its colour with class c0 to c7 on <body>. */
 :root{--bg:#fff;--soft:#f6f7fb;--ink:#101a33;--mute:#4d5870;--line:#e3e6ef;--link:#1d46c4;--r:16px;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0a0f1d;--soft:#121a2e;--ink:#eef1fa;--mute:#b3bcd4;--line:#26314d;--link:#9db7ff;color-scheme:dark}}
-.c0{--c:#1d4ed8}.c1{--c:#7c3aed}.c2{--c:#be185d}.c3{--c:#0f766e}.c4{--c:#c2410c}.c5{--c:#be123c}
+.c0{--c:#1d4ed8}.c1{--c:#7c3aed}.c2{--c:#be185d}.c3{--c:#0f766e}.c4{--c:#c2410c}.c5{--c:#be123c}.c7{--c:#7c4a21}.c6{--c:#4d7c0f}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 'Plus Jakarta Sans',system-ui,sans-serif;overflow-wrap:break-word}
 a{color:inherit}img,svg{max-width:100%}
@@ -50,3 +50,5 @@ footer{background:#17153d;color:#d7dcf0;padding:24px 0;font-size:.9rem}footer .w
 .mods ul{list-style:disc;padding:0 22px 22px 96px;color:var(--mute);display:grid;gap:4px}.mods ul li::marker{color:var(--c)}
 @media(max-width:480px){.mods summary{padding:14px 16px}.mods ul{padding:0 16px 18px 94px}}
 @media(prefers-reduced-motion:reduce){.mods summary::after{transition:none}}
+.sudoku{display:grid;grid-template-columns:repeat(4,1fr);width:184px;margin:16px 0;border:3px solid #101a33;border-radius:8px;overflow:hidden}.sudoku>*{display:grid;place-items:center;aspect-ratio:1;border:1px solid #b9c1d6;font:700 1.25rem 'Plus Jakarta Sans',sans-serif}.sudoku b{background:#fcd34d}.sudoku>:nth-child(4n+2){border-right:3px solid #101a33}.sudoku>:nth-child(n+5):nth-child(-n+8){border-bottom:3px solid #101a33}
+.board{display:grid;grid-template-columns:repeat(5,1fr);width:190px;margin:16px 0;border:3px solid #5b3413;border-radius:8px;overflow:hidden}.board>*{display:grid;place-items:center;aspect-ratio:1;background:#f3e0c2}.board>:nth-child(even){background:#c08a55}.board b{font-size:1.7rem;line-height:1;font-weight:400}.board .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:#1e1b4b}
