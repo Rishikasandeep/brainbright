@@ -501,7 +501,7 @@ const SITE={
   for(const k in labels){const v=(SITE.courses[key]||{})[k];if(v)d.append(el('dt',labels[k]),el('dd',v))}
   if(d.children.length)a.querySelector('.cl2').before(d);
  });
- if(SITE.hours){q('hours').hidden=false;q('hours').textContent='Opening hours: '+SITE.hours}
+ if(SITE.hours){q('hours').hidden=false;const b=document.createElement('strong');b.textContent='Opening hours:';q('hours').replaceChildren(b,' '+SITE.hours)}
  if(location.hash==='#privacy')location.replace('privacy.html'); // old links to the pop-up
 })();
 </script>
