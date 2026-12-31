@@ -1,6 +1,6 @@
 /* Shared look for all course pages. Each page sets its colour with class c0 to c7 on <body>. */
 :root{--bg:#fff;--soft:#f6f7fb;--ink:#101a33;--mute:#4d5870;--line:#e3e6ef;--link:#1d46c4;--r:16px;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0f1d;--soft:#121a2e;--ink:#eef1fa;--mute:#b3bcd4;--line:#26314d;--link:#9db7ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0a0f1d;--soft:#121a2e;--ink:#eef1fa;--mute:#b3bcd4;--line:#26314d;--link:#9db7ff;color-scheme:dark}
 .c0{--c:#1d4ed8}.c1{--c:#7c3aed}.c2{--c:#be185d}.c3{--c:#0f766e}.c4{--c:#c2410c}.c5{--c:#be123c}.c7{--c:#7c4a21}.c6{--c:#4d7c0f}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 'Plus Jakarta Sans',system-ui,sans-serif;overflow-wrap:break-word}

@@ -1,3 +1,11 @@
+// The button at the top switches between light and dark, and the browser remembers the choice.
+(()=>{
+ const b=document.querySelector('.mode'),root=document.documentElement;if(!b)return;
+ const show=()=>{const dark=root.dataset.theme==='dark';b.setAttribute('aria-pressed',dark);b.title=dark?'Switch to light mode':'Switch to dark mode'};
+ b.onclick=()=>{const dark=root.dataset.theme!=='dark';if(dark)root.dataset.theme='dark';else delete root.dataset.theme;try{localStorage.setItem('mode',dark?'dark':'light')}catch(e){}show()};
+ show();
+})();
+
 // Closes the header menus after choosing a link, pressing Escape or clicking elsewhere
 (()=>{
  const menus=[...document.querySelectorAll('.sh details')];
