@@ -478,7 +478,7 @@ load();
   comingUp(list.map(p=>({href:page(p),title:p.title,when:p.dates+(p.lastDate?', register by '+p.lastDate:'')})));
   q('pl').replaceChildren(...list.map(p=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
-   const top=el('div','','ttl');top.append(t);if(p.category)top.append(el('span',p.category,'tag'));if(typeof p.paid==='boolean')top.append(typeTag(p.paid));
+   const top=el('div','','ttl');top.append(t);if(typeof p.paid==='boolean')top.append(typeTag(p.paid));
    i.append(top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),el('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,p.fee?'Fee\u00a0₹'+Number(p.fee).toLocaleString('en-IN'):p.paid?'Ask us for the fee':'Free',p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
    c.append(dateBox(p.dates),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
