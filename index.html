@@ -108,10 +108,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 
 .trap{position:absolute;left:-9999px}
 .info{margin:10px 0;font-size:.9rem;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;text-align:left}.info dt{color:var(--mute)}.info dd{margin:0;font-weight:600}
-.people{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 #teachers h2{margin-bottom:12px}
-.people figure{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg);color:var(--ink)}
-.people img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.people figcaption{padding:12px 14px}
 .visit{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
 .map{min-height:260px;border:1px solid var(--line);border-radius:var(--r);display:grid;place-items:center;overflow:hidden}.map iframe{width:100%;height:320px;border:0}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:24px}
@@ -125,10 +122,15 @@ body:has(#pv[open]){overflow:hidden}
 .quick a.demo{display:grid;width:auto;border-radius:999px;font-size:1rem;font-weight:700;background:#b45309}
 .foot{padding-bottom:100px}
 }
-#teacher h2{margin-bottom:16px}.tp{display:flex;flex-wrap:wrap;gap:24px;border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--bg);color:var(--ink)}.tp>div{flex:1 1 260px}.tpimg{width:200px;height:200px;object-fit:cover;border-radius:16px}.tpnote{color:var(--mute);font-style:italic}.tpquote{margin-top:12px;font-weight:600}.tiles a:last-child:nth-child(odd){grid-column:1/-1}.in h3 a{color:inherit;padding:0;font-weight:700;text-decoration:none}.in h3 a:hover{text-decoration:underline}.cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
+#teacher h2{margin-bottom:16px}.tp{display:flex;flex-wrap:wrap;gap:24px;border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--bg);color:var(--ink)}.tp>div{flex:1 1 260px}.tpimg{width:200px;height:200px;object-fit:cover;border-radius:16px}.tpnote{color:var(--mute);font-style:italic}.tpquote{margin-top:12px;font-weight:600}.tiles a:last-child:nth-child(odd){grid-column:1/-1}.in h3 a{color:inherit;padding:0;font-weight:700;text-decoration:none}.in h3 a:hover{text-decoration:underline}#gallery .g{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}.gi{margin:0;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gm{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;padding:0;border:0;background:var(--c);color:#fff;font:700 1rem 'Plus Jakarta Sans',sans-serif;overflow:hidden}button.gm{cursor:pointer}
+.gm img,.gm iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.gm>svg{font-size:2.6rem;opacity:.9}.gm .soon{position:absolute;bottom:12px;font-size:.85rem}
+.play{position:absolute;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#101a33e0;border:2px solid #fff;transition:transform .2s}.play::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}.gm:hover .play{transform:scale(1.1)}
+.gi figcaption{padding:16px 18px;display:grid;gap:4px;align-content:start}.gi figcaption span{color:var(--mute);font-size:.92rem}.gi figcaption a{color:var(--link);font-weight:600;font-size:.92rem;padding:4px 0}
+.cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="w" aria-label="Main"><a class="logo" href="#home"><img class="lg" src="courses/logo.jpeg" width="46" height="46" alt="">AS Brain Bright Centre</a><a class="hide" href="#courses">Courses</a><a class="hide" href="#sessions">Sessions</a><a class="hide" href="#events">Events</a><a class="hide" href="#about">About</a><a class="hide" href="#testimonials">Testimonials</a><a class="hide" href="#contact">Contact</a><a class="btn" href="#contact">Book Demo</a><button class="menu" aria-expanded="false">Menu</button></nav></header>
+<header><nav class="w" aria-label="Main"><a class="logo" href="#home"><img class="lg" src="courses/logo.jpeg" width="46" height="46" alt="">AS Brain Bright Centre</a><a class="hide" href="#courses">Courses</a><a class="hide" href="#sessions">Sessions</a><a class="hide" href="#events">Events</a><a class="hide" href="#about">About</a><a class="hide" href="#gallery">Gallery</a><a class="hide" href="#testimonials">Testimonials</a><a class="hide" href="#contact">Contact</a><a class="btn" href="#contact">Book Demo</a><button class="menu" aria-expanded="false">Menu</button></nav></header>
 <main id="main" tabindex="-1">
 <section id="home" class="hero"><div class="w two"><div><h1>Building Confident and Capable Young Learners</h1>
 <p class="lead">AS Brain Bright Centre offers structured skill development programmes for children aged 6 years and above, available both online and at our Bengaluru centre.</p>
@@ -161,6 +163,9 @@ body:has(#pv[open]){overflow:hidden}
 <p>Sneha believes children learn best when they feel relaxed and curious. She keeps her lessons hands-on, with short activities, regular practice and plenty of encouragement. She started the centre to help every child build strong skills and the confidence to use them.</p>
 <p class="tpquote">“Every child can shine with a little patience and practice.”</p></div>
 </div></div></section>
+<section id="gallery"><div class="w"><div class="head"><span class="eyebrow">Photos and videos</span><h2>Student Gallery</h2><p id="gn"></p></div>
+<div class="chips" id="gf"><button data-k="" aria-pressed="true">All</button><button data-k="video" aria-pressed="false">Videos</button><button data-k="photo" aria-pressed="false">Photos</button></div>
+<div class="g" id="gl"></div></div></section>
 <section id="testimonials" class="soft"><div class="w"><div class="head"><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M208 352c114.9 0 208-78.8 208-176S322.9 0 208 0S0 78.8 0 176c0 38.6 14.7 74.3 39.6 103.4c-3.5 9.4-8.7 17.7-14.2 24.7c-4.8 6.2-9.7 11-13.3 14.3c-1.8 1.6-3.3 2.9-4.3 3.7c-.5 .4-.9 .7-1.1 .8l-.2 .2 0 0 0 0C1 327.2-1.4 334.4 .8 340.9S9.1 352 16 352c21.8 0 43.8-5.6 62.1-12.5c9.2-3.5 17.8-7.4 25.3-11.4C134.1 343.3 169.8 352 208 352zM448 176c0 112.3-99.1 196.9-216.5 207C255.8 457.4 336.4 512 432 512c38.2 0 73.9-8.7 104.7-23.9c7.5 4 16 7.9 25.2 11.4c18.3 6.9 40.3 12.5 62.1 12.5c6.9 0 13.1-4.5 15.2-11.1c2.1-6.6-.2-13.8-5.8-17.9l0 0 0 0-.2-.2c-.2-.2-.6-.4-1.1-.8c-1-.8-2.5-2-4.3-3.7c-3.6-3.3-8.5-8.1-13.3-14.3c-5.5-7-10.7-15.4-14.2-24.7c24.9-29 39.6-64.7 39.6-103.4c0-92.8-84.9-168.9-192.6-175.5c.4 5.1 .6 10.3 .6 15.5z"/></svg> Parents</span><h2>Parent Testimonials</h2></div><div class="g"><blockquote><span class="q"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg></span>“My daughter joined Vedic Maths and her calculation speed improved dramatically! She actually enjoys doing maths now without any fear.”<footer>Parent of a 9-year-old student</footer></blockquote><blockquote><span class="q"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg></span>“The cursive handwriting and brush pen calligraphy classes are wonderful. Teachers give personal attention and the study material is very neat.”<footer>Parent of an 11-year-old student</footer></blockquote><blockquote><span class="q"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg></span>“Our son learned to solve 2x2, 3x3, and Mirror Cube in no time! Great centre in BSK 3rd Stage with flexible online classes too.”<footer>Parent of a Rubik’s Cube student</footer></blockquote></div></div></section>
 <section id="contact"><div class="w two"><div><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></svg> Admissions</span><h2>Contact Us</h2><p style="margin-top:12px">Send an enquiry, or call or WhatsApp <a href="tel:+919886767729">+91 98867 67729</a>.</p>
 <ol class="steps"><li><strong>Send an enquiry</strong><span>Use the form, call or WhatsApp.</span></li><li><strong>Attend a free demo</strong><span>Online or at the centre.</span></li><li><strong>Join a batch</strong><span>Ask us about timings and fees.</span></li></ol></div><form id="f">
@@ -183,7 +188,7 @@ body:has(#pv[open]){overflow:hidden}
 <dialog id="pv" aria-labelledby="pvt"><div class="dhead"><h3 id="pvt">Privacy Policy</h3><button type="button" id="pvx" aria-label="Close">&times;</button></div><div class="body">
 <h4>What we collect</h4><p>Enquiries: student name, phone number, course and class mode. Online session registrations: parent name, student name, age, email and phone number. Event registrations: the same details and your UPI transaction ID.</p>
 <h4>Why we collect it</h4><p>To reply to you, manage registrations, send session and event details and reminders, and check payments.</p>
-<h4>Where it is kept</h4><p>In Google Sheets and Google Forms. Emails are sent through Google, and WhatsApp messages, where used, through Meta. This website is hosted on GitHub and loads fonts from Google. The map on this page is loaded from Google Maps.</p>
+<h4>Where it is kept</h4><p>In Google Sheets and Google Forms. Emails are sent through Google, and WhatsApp messages, where used, through Meta. This website is hosted on GitHub and loads fonts from Google. The map on this page is loaded from Google Maps, and gallery videos and their preview pictures are loaded from YouTube.</p>
 <h4>Who sees it</h4><p>Staff of AS Brain Bright Centre. We do not sell your details.</p>
 <h4>Children</h4><p>Registrations should be made by a parent or guardian, or by an adult registering themselves.</p>
 <h4>Your choices</h4><p>To see, correct or delete your details, email <a href="mailto:asbrainbrightcenter@gmail.com">asbrainbrightcenter@gmail.com</a> or call <a href="tel:+919886767729">+91 98867 67729</a>.</p>
@@ -209,7 +214,7 @@ const m=document.querySelector('.menu'),nv=m.parentNode;m.onclick=()=>m.setAttri
 nv.querySelectorAll('.hide').forEach(a=>a.onclick=()=>nv.classList.remove('open'));
 const links=[...document.querySelectorAll('nav a.hide')];
 addEventListener('scroll',()=>{const d=document.documentElement,y=scrollY;$('bar').style.width=100*y/(d.scrollHeight-innerHeight)+'%';$('top').hidden=y<600;
-links.forEach(a=>{const r=document.querySelector(a.hash).getBoundingClientRect();r.top<200&&r.bottom>200?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})},{passive:true});
+links.forEach(a=>{const r=document.querySelector(a.hash)?.getBoundingClientRect();if(!r)return;r.top<200&&r.bottom>200?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})},{passive:true});
 $('top').onclick=()=>scrollTo({top:0});
 </script>
 <script>
@@ -275,8 +280,7 @@ const SITE={
   'Rubik':{age:'',length:'',days:'',fees:'',learn:''},
   'Sudoku':{age:'',length:'',days:'',fees:'',learn:''},
   'Chess':{age:'',length:'',days:'',fees:'',learn:''}
- },
- gallery:[]    // {photo:'camp1.jpg', caption:'what the photo shows'}
+ }
 };
 (()=>{
  const q=i=>document.getElementById(i),el=(t,x)=>{const n=document.createElement(t);n.textContent=x||'';return n};
@@ -286,20 +290,55 @@ const SITE={
   for(const k in labels){const v=(SITE.courses[key]||{})[k];if(v)d.append(el('dt',labels[k]),el('dd',v))}
   if(d.children.length)a.querySelector('.cl2').before(d);
  });
- const section=(id,title,items,alt)=>{
-  if(!items.length)return;
-  const s=el('section'),w=el('div'),g=el('div');s.id=id;w.className='w';g.className='people';
-  g.append(...items.map(i=>{const f=el('figure'),c=el('figcaption');
-   if(i.photo){const m=el('img');m.src=i.photo;m.alt=alt(i);m.loading='lazy';f.append(m)}
-   if(i.name)c.append(el('h3',i.name));c.append(el('p',i.about||i.caption));f.append(c);return f}));
-  w.append(el('h2',title),g);s.append(w);q('testimonials').before(s);
- };
- section('gallery','Gallery',SITE.gallery,i=>i.caption||'Photo from AS Brain Bright Centre');
  if(SITE.hours){q('hours').hidden=false;q('hours').textContent='Opening hours: '+SITE.hours}
  if(SITE.refund){q('refund').hidden=false;q('refund').querySelector('p').textContent=SITE.refund}
  document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>q('pv').showModal());
  q('pvx').onclick=()=>q('pv').close();
  if(location.hash==='#privacy')q('pv').showModal(); // terms.html links here
+})();
+</script>
+<script>
+/* ===== STUDENT GALLERY =====
+   One line for each photo or video. Delete a line to remove it.
+   Video:  {course:'Chess', video:'https://www.youtube.com/watch?v=...', caption:'What the video shows'},
+   Photo:  {course:'Chess', photo:'gallery/chess-class.jpg', caption:'What the photo shows'},
+   sample:'Channel name' marks a video that is not from our centre. Leave it out for your own videos.
+   A photo line with photo:'' shows a "Photo coming soon" tile.
+   Get parents' permission before posting a photo or video of a child. */
+const GALLERY=[
+ {course:'Vedic Maths', video:'https://www.youtube.com/watch?v=kvLjpQ0XGao', caption:'Fast multiplication with Vedic maths', sample:'tecmath'},
+ {course:'Rubik’s Cube', video:'https://www.youtube.com/watch?v=60nbZ7Wq4Io', caption:'How to solve a 3x3 cube', sample:'Mr. DC'},
+ {course:'Chess', video:'https://www.youtube.com/watch?v=KlTEQZ5Sy4E', caption:'The magic of chess', sample:'Chess.com'},
+ {course:'Sudoku', video:'https://www.youtube.com/watch?v=XlCYtgDW9T8', caption:'Sudoku basics for children', sample:'It Starts at Home by Sonali Kapoor'},
+ {course:'English Grammar', video:'https://www.youtube.com/watch?v=QGkcqup4fUo', caption:'English grammar for kids', sample:'Homeschool Pop'},
+ {course:'Brain Quest (GK)', video:'https://www.youtube.com/watch?v=SuerEFQVeuE', caption:'50 things every kid should know', sample:'Detormentis'},
+ {course:'Cursive Handwriting', video:'https://www.youtube.com/watch?v=bdAU44YYh7U', caption:'Writing small cursive letters', sample:'Twinkl'},
+ {course:'Brush Pen Calligraphy', video:'https://www.youtube.com/watch?v=QcAwd8zXq6M', caption:'Basic brush pen strokes', sample:'Humble Rise'},
+ {course:'Vedic Maths', photo:'', caption:'Students in class'},
+ {course:'Rubik’s Cube', photo:'', caption:'Cube solving practice'},
+ {course:'Cursive Handwriting', photo:'', caption:'Student handwriting work'},
+ {course:'Brush Pen Calligraphy', photo:'', caption:'Student calligraphy work'}
+];
+(()=>{
+ const q=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x||'';if(c)n.className=c;return n};
+ if(!GALLERY.length){q('gallery').remove();document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.remove());return}
+ q('gn').textContent=GALLERY.some(i=>i.sample)?'Our students’ photos and videos are coming soon. Until then, enjoy these sample videos from YouTube.':'See what our students have been learning and making.';
+ const cards=[...document.querySelectorAll('#courses article')];
+ q('gl').append(...GALLERY.map(i=>{
+  const card=cards.find(a=>a.querySelector('h3').textContent===i.course),f=el('figure','','gi '+(card?card.classList[0]:'c0')),c=el('figcaption'),v='video' in i;
+  f.dataset.k=v?'video':'photo';
+  const m=el(v?'button':'div','','gm');if(card)m.append(card.querySelector('svg').cloneNode(true));
+  c.append(el('strong',i.caption),el('span',i.course+(i.sample?' · Sample video by '+i.sample:'')));
+  const pic=src=>{const g=el('img');g.src=src;g.loading='lazy';g.alt=v?'':i.caption;g.onerror=()=>g.remove();return g};
+  if(v){
+   const id=(i.video.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+   if(!id)return '';
+   m.type='button';m.setAttribute('aria-label','Play video: '+i.caption);m.append(pic('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'),el('span','','play'));
+   m.onclick=()=>{const w=el('div','','gm'),r=el('iframe');r.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';r.title=i.caption;r.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';r.allowFullscreen=true;r.referrerPolicy='strict-origin-when-cross-origin';w.append(r);m.replaceWith(w);r.focus()};
+   const a=el('a','Watch on YouTube');a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Watch on YouTube: '+i.caption);c.append(a);
+  }else if(i.photo)m.append(pic(i.photo));else m.append(el('span','Photo coming soon','soon'));
+  f.append(m,c);return f}).filter(Boolean));
+ q('gf').onclick=e=>{const k=e.target.dataset.k;if(k==null)return;[...q('gf').children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));[...q('gl').children].forEach(f=>f.hidden=!!k&&f.dataset.k!==k)};
 })();
 </script>
 </html>
