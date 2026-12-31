@@ -116,6 +116,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 .in h3 a{color:inherit;padding:0;font-weight:700;text-decoration:none}.in h3 a:hover{text-decoration:underline}#gallery .head{margin-bottom:24px}.gbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}.gbar .chips{margin:0}.arrows{display:flex;gap:8px}
 .arrows button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}.arrows button::before{content:"";width:10px;height:10px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:translateX(-2px) rotate(45deg)}.arrows button:first-of-type::before{transform:translateX(2px) rotate(-135deg)}.arrows button:hover{border-color:var(--link);color:var(--link)}.arrows button:disabled{opacity:.35;cursor:default;color:var(--ink);border-color:var(--line)}
 @media(max-width:560px){.gbar .chips{gap:6px}.gbar .chips button{padding:9px 10px;font-size:.85rem}}
+.vd{margin:auto;padding:0;border:0;background:none;overflow:visible;max-width:none;max-height:none}.vd::backdrop{background:#0b0d2bd9}.vd iframe{display:block;border:0;border-radius:14px;background:#000;height:min(82dvh,163vw);aspect-ratio:9/16}.vd button{display:block;margin:0 0 10px auto;min-height:44px;padding:8px 20px;border:0;border-radius:10px;background:#fff;color:#101a33;font:inherit;font-weight:700;cursor:pointer}
 .gi{margin:0;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .gm{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;min-height:0;padding:0;border:0;background:var(--c);color:#fff;font:700 1rem 'Plus Jakarta Sans',sans-serif;overflow:hidden}button.gm{cursor:pointer}
 .gm img,.gm iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.gm>svg{font-size:2.6rem;width:1.2em;height:1em;opacity:.9}.gm .soon{position:absolute;bottom:12px;font-size:.85rem}
@@ -540,9 +541,12 @@ const SITE={
    Photo:  {type:'event', photo:'gallery/summer-camp.jpg', caption:'What the photo shows'},
    course:'Phonics' can be added to any line to show the course name.
    sample:'Channel name' marks a video that is not from our centre. Leave it out for your own videos.
+   type:'centre' is a video about our centre. It shows under All only.
+   thumb:'gallery/picture.jpg' uses your own preview picture. tall:true opens a YouTube Short in a larger player.
    A line with photo:'' shows a "Coming soon" tile.
    Get parents' permission before posting a photo or video of a child. */
 const GALLERY=[
+ {type:'centre', video:'https://youtube.com/shorts/gVM2gu3wq70', thumb:'gallery/our-classes-video.jpg', tall:true, caption:'From worried to confident: our classes'},
  {type:'class', course:'Vedic Maths', video:'https://www.youtube.com/watch?v=kvLjpQ0XGao', caption:'Fast multiplication with Vedic maths', sample:'tecmath'},
  {type:'class', course:'Rubik’s Cube', video:'https://www.youtube.com/watch?v=60nbZ7Wq4Io', caption:'How to solve a 3x3 cube', sample:'Mr. DC'},
  {type:'class', course:'Phonics', video:'https://www.youtube.com/watch?v=8Dc3kCbAiLo', caption:'Blending sounds into words', sample:'Funny Fun Learning'},
@@ -559,8 +563,8 @@ const GALLERY=[
 (()=>{
  const q=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x||'';if(c)n.className=c;return n};
  if(!GALLERY.length){q('gallery').remove();document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.remove());return}
- q('gn').textContent=GALLERY.some(i=>i.sample)?'Videos of our students’ performances and events are coming soon. Until then, enjoy these sample lessons from YouTube.':'Watch our students perform, and see highlights from our events and programmes.';
- const cards=[...document.querySelectorAll('#courses article')],TYPES={performance:['Performance','c1','star'],event:['Event','c3','trophy'],class:['Class','c0','']};
+ q('gn').textContent=GALLERY.some(i=>i.sample)?'Watch our video, then enjoy these sample lessons from YouTube. Videos of our students’ performances and events are coming soon.':'Watch our students perform, and see highlights from our events and programmes.';
+ const cards=[...document.querySelectorAll('#courses article')],TYPES={performance:['Performance','c1','star'],event:['Event','c3','trophy'],class:['Class','c0',''],centre:['Our centre','c1','star']};
  const icon=n=>{if(n==='trophy')return document.querySelector('#t-events svg').cloneNode(true);const t=document.createElement('template');t.innerHTML='<svg class="svg-inline--fa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500l3.200 6.600 7.300 1-5.300 5.100 1.300 7.200L12 18l-6.500 3.400 1.300-7.200L1.500 9.100l7.300-1z"/></svg>';return t.content.firstChild};
  q('gl').append(...GALLERY.map(i=>{
   const T=TYPES[i.type]||TYPES.class,card=cards.find(a=>a.querySelector('h3').textContent===i.course),f=el('figure','','gi '+(card?card.classList[0]:T[1])),c=el('figcaption'),v='video' in i;
@@ -571,8 +575,9 @@ const GALLERY=[
   if(v){
    const id=(i.video.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
    if(!id)return '';
-   m.type='button';m.setAttribute('aria-label','Play video: '+i.caption);m.append(pic('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'),el('span','','play'));
-   m.onclick=()=>{const w=el('div','','gm'),r=el('iframe');r.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';r.title=i.caption;r.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';r.allowFullscreen=true;r.referrerPolicy='strict-origin-when-cross-origin';w.append(r);m.replaceWith(w);r.focus()};
+   m.type='button';m.setAttribute('aria-label','Play video: '+i.caption);m.append(pic(i.thumb||'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'),el('span','','play'));
+   m.onclick=()=>{const w=el('div','','gm'),r=el('iframe');r.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';r.title=i.caption;r.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';r.allowFullscreen=true;r.referrerPolicy='strict-origin-when-cross-origin';if(i.tall){const d=el('dialog','','vd'),x=el('button','Close');x.type='button';x.onclick=()=>d.close();d.setAttribute('aria-label',i.caption);d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>{d.remove();m.focus()};d.append(x,r);document.body.append(d);d.showModal();return}
+    w.append(r);m.replaceWith(w);r.focus()};
    const a=el('a','Watch on YouTube');a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Watch on YouTube: '+i.caption);c.append(a);
   }else if(i.photo)m.append(pic(i.photo));else m.append(el('span','Coming soon','soon'));
   f.append(m,c);return f}).filter(Boolean));
