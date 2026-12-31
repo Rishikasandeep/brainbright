@@ -113,20 +113,16 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 .quick a.demo{display:grid;width:auto;border-radius:999px;font-size:1rem;font-weight:700;background:#b45309}
 
 }
-.in h3 a{color:inherit;padding:0;font-weight:700;text-decoration:none}.in h3 a:hover{text-decoration:underline}#gallery .head{margin-bottom:24px}.gbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}.gbar .chips{margin:0}.arrows{display:flex;gap:8px}
+.in h3 a{color:inherit;padding:0;font-weight:700;text-decoration:none}.in h3 a:hover{text-decoration:underline}#gallery .head{margin-bottom:20px}.gbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}.gbar .chips{margin:0}.arrows{display:flex;gap:8px}
 .arrows button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}.arrows button::before{content:"";width:10px;height:10px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:translateX(-2px) rotate(45deg)}.arrows button:first-of-type::before{transform:translateX(2px) rotate(-135deg)}.arrows button:hover{border-color:var(--link);color:var(--link)}.arrows button:disabled{opacity:.35;cursor:default;color:var(--ink);border-color:var(--line)}
 @media(max-width:560px){.gbar .chips{gap:6px}.gbar .chips button{padding:9px 10px;font-size:.85rem}}
-.vd{margin:auto;padding:0;border:0;background:none;overflow:visible;max-width:none;max-height:none}.vd::backdrop{background:#0b0d2bd9}.vd iframe{display:block;border:0;border-radius:14px;background:#000;height:min(82dvh,163vw);aspect-ratio:9/16}.photos{margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}.phead{margin-bottom:18px}.phead h3{margin:0;font-size:1.5rem}.phead p{margin:6px 0 0;color:var(--mute)}
-.pi{display:block;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line)}.pi img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#c9d1e855}
+.vd{margin:auto;padding:0;border:0;background:none;overflow:visible;max-width:none;max-height:none}.vd::backdrop{background:#0b0d2bd9}.vd iframe{display:block;border:0;border-radius:14px;background:#000;height:min(82dvh,163vw);aspect-ratio:9/16}
+.pi{position:relative;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line)}.pi img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#c9d1e855}
 .pv{margin:auto;padding:0 0 6px;border:0;background:none;color:#fff;max-width:none;max-height:none;width:min(1100px,94vw)}.pv::backdrop{background:#0b0d2be6}.pv img{display:block;margin:0 auto;max-width:100%;height:auto;max-height:70dvh;border-radius:12px}.pv div{margin-top:14px;display:flex;gap:10px;justify-content:center}.pv button{min-height:44px;padding:8px 20px;border:0;border-radius:10px;background:#fff;color:#101a33;font:inherit;font-weight:700;cursor:pointer}
 .vd.wide iframe{height:auto;width:min(960px,92vw,142dvh);aspect-ratio:16/9}.vd button{display:block;margin:0 0 10px auto;min-height:44px;padding:8px 20px;border:0;border-radius:10px;background:#fff;color:#101a33;font:inherit;font-weight:700;cursor:pointer}
-.gi{margin:0;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.gm{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;min-height:0;padding:0;border:0;background:var(--c);color:#fff;font:700 1rem 'Plus Jakarta Sans',sans-serif;overflow:hidden}button.gm{cursor:pointer}
-.gm img,.gm iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.gm>svg{font-size:2.6rem;width:1.2em;height:1em;opacity:.9}
-.play{position:absolute;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#101a33e0;border:2px solid #fff;transition:transform .2s}.play::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}.gm:hover .play{transform:scale(1.1)}
-.gi figcaption{padding:16px 18px;display:grid;gap:4px;align-content:start}.gi figcaption span{color:var(--mute);font-size:.92rem}.gi figcaption a{color:var(--link);font-weight:600;font-size:.92rem;padding:4px 0}
-.gi strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#gf[hidden],#pg[hidden]{display:none}.ytlink{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700}
-@media(min-width:700px){#gl.one .gi{width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) 1fr}#gl.one figcaption{align-content:center;gap:10px;padding:28px 36px}#gl.one strong{font-size:1.5rem;line-height:1.3}}@media(max-width:699px){#gl.one .gi{width:100%}}
+.play{position:absolute;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#101a33e0;border:2px solid #fff;transition:transform .2s}.play::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}.pi:hover .play{transform:scale(1.1)}
+#gf[hidden],#gl[hidden]{display:none}.ytlink{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700}
+#gl.one .pi{width:min(100%,620px)}
 .cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
 </style>
 <link rel="stylesheet" href="site.css?v=10">
@@ -240,12 +236,9 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 <button type="button" class="tpmore" hidden>Read more</button>
 <dl class="info"><dt>Qualification</dt><dd>M.Sc. Mathematics, B.Ed.</dd><dt>Experience</dt><dd>10 years of teaching</dd><dt>Teaches</dt><dd>Vedic Maths, English Grammar and Cursive Handwriting</dd><dt>Languages</dt><dd>English, Kannada and Hindi</dd><dt>Age groups</dt><dd>6 to 15 years</dd><dt>Class size</dt><dd>Up to 8 children per batch</dd><dt>Class mode</dt><dd>Online and at the centre</dd><dt>Enjoys</dt><dd>Calligraphy, puzzles and storytelling</dd></dl>
 </div></div></section>
-<section id="gallery"><div class="w"><div class="head"><span class="eyebrow">Videos and photos</span><h2>Performances &amp; Events</h2><p>Watch the latest videos and Shorts from our YouTube channel.</p></div>
-<div class="gbar"><div class="chips" id="gf" role="group" aria-label="Kind of video" hidden><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="video" aria-pressed="false">Videos</button><button type="button" data-k="short" aria-pressed="false">Shorts</button></div><div class="arrows" data-row="gl" hidden><span></span><button type="button" aria-label="Previous videos"></button><button type="button" aria-label="Next videos"></button></div></div>
-<div class="row4" id="gl" role="region" aria-label="Videos" tabindex="0"></div><a class="ytlink" href="https://www.youtube.com/channel/UCHraGYNd5nyyQubwa8TJcYw" target="_blank" rel="noopener">See our YouTube channel</a>
-<div class="photos" id="photos"><div class="phead"><h3>Moments from Our Centre</h3><p id="pn" hidden>Photos from our classes and events are coming soon.</p></div>
-<div class="gbar"><div class="chips"></div><div class="arrows" data-row="pg" hidden><span></span><button type="button" aria-label="Previous photos"></button><button type="button" aria-label="Next photos"></button></div></div>
-<div class="row4" id="pg" role="region" aria-label="Photos" tabindex="0" hidden></div></div></div></section>
+<section id="gallery"><div class="w"><div class="head"><span class="eyebrow">Gallery</span><h2>Photos &amp; Videos</h2></div>
+<div class="gbar"><div class="chips" id="gf" role="group" aria-label="Show" hidden><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="photo" aria-pressed="false">Photos</button><button type="button" data-k="video" aria-pressed="false">Videos</button></div><div class="arrows" data-row="gl" hidden><span></span><button type="button" aria-label="Previous photos and videos"></button><button type="button" aria-label="Next photos and videos"></button></div></div>
+<div class="row4" id="gl" role="region" aria-label="Photos and videos" tabindex="0"></div><a class="ytlink" href="https://www.youtube.com/channel/UCHraGYNd5nyyQubwa8TJcYw" target="_blank" rel="noopener">See our YouTube channel</a></div></section>
 <section id="faq" class="soft" aria-labelledby="fq"><div class="w faq"><div class="head"><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM169.8 165.3c7.9-22.3 29.1-37.3 52.8-37.3h58.3c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24V250.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1H222.6c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg> Help</span><h2 id="fq">Frequently Asked Questions</h2></div>
 <div class="faq-cols"><div><details><summary>What age can join?</summary><p>Children aged 6 and above.</p></details><details><summary>Are classes online?</summary><p>Yes. Both live online and in-centre classes are available.</p></details><details><summary>Is study material provided?</summary><p>Yes, worksheets, practice books and guides are included.</p></details><details><summary>Where is the centre?</summary><p>“Adi’s Villa” # 50, 1st Main Road, KEB Road, Ittamadu, BSK 3rd Stage, Bengaluru 560 085.</p></details><details><summary>Can we try a class first?</summary><p>Yes. Choose a free demo class under What’s On and press Register. If you do not see the course you want, contact us.</p></details><button type="button" class="faqmore" hidden>Show all questions</button></div>
 <div><details><summary>How do I register for an online session?</summary><p>Open What’s On, choose it under Online Sessions and press Register. The details are sent to your email, so check your spam folder too.</p></details><details><summary>When is a paid registration confirmed?</summary><p>After we have checked your payment. We then email your confirmation. For a paid online session, that email has the joining link.</p></details><details><summary>What is needed for online classes?</summary><p>A phone, tablet or computer with an internet connection.</p></details><details><summary>What are the fees and timings?</summary><p>Call or WhatsApp +91 98867 67729 for current details.</p></details><a class="faq-ask" href="https://wa.me/919886767729?text=Hello%20AS%20Brain%20Bright%20Centre%2C%20I%20have%20a%20question%3A%20" target="_blank" rel="noopener">Have another question? Ask us on WhatsApp</a></div></div></div></section>
@@ -542,46 +535,35 @@ const SITE={
 })();
 </script>
 <script>
-/* ===== PERFORMANCES & EVENTS: the public videos and Shorts on our YouTube channel =====
-   GitHub checks the channel every hour and saves the list in videos.json (see .github/workflows/videos.yml).
-   To add, rename or remove a video, do it on YouTube. The line below shows only if that list cannot be reached. */
+/* ===== PHOTOS & VIDEOS =====
+   Videos: every public video and Short on our YouTube channel.
+   Photos: every picture in our Google Drive folder "AS Brain Bright Centre - Website Photos", including folders inside it.
+   GitHub checks both every hour and saves the lists in videos.json and photos.json (see .github/workflows/videos.yml).
+   To add or remove something, do it on YouTube or in Drive. LAST shows only if the video list cannot be reached. */
 (()=>{
  const LAST=[{id:'gVM2gu3wq70',title:'Is Your Child Losing Confidence in Studies? We Can Help!',date:'2026-12-31',short:true}];
  const q=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x||'';if(c)n.className=c;return n};
- // "Title | Channel words #tags" on YouTube becomes "Title" here
- const name=t=>t.split(' | ')[0].replace(/\s*#[^\s#]+/g,'').trim()||t;
- const card=v=>{
-  const title=name(v.title),f=el('figure','','gi c1'),c=el('figcaption'),m=el('button','','gm'),g=el('img'),a=el('a','Watch on YouTube');
-  f.dataset.k=v.short?'short':'video';
-  // the tall picture of a Short, cropped to its middle; the usual picture if there is none
-  const usual='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';g.alt='';g.loading='lazy';g.src=v.short?'https://i.ytimg.com/vi/'+v.id+'/oardefault.jpg':usual;g.onerror=()=>{if(g.src===usual)g.remove();else g.src=usual};
-  m.type='button';m.setAttribute('aria-label','Play video: '+title);m.append(g,el('span','','play'));
-  m.onclick=()=>{const r=el('iframe'),d=el('dialog','','vd'+(v.short?'':' wide')),x=el('button','Close');r.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0';r.title=title;r.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';r.allowFullscreen=true;r.referrerPolicy='strict-origin-when-cross-origin';
-   x.type='button';x.onclick=()=>d.close();d.setAttribute('aria-label',title);d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>{d.remove();m.focus()};d.append(x,r);document.body.append(d);d.showModal()};
-  a.href=v.short?'https://www.youtube.com/shorts/'+v.id:'https://www.youtube.com/watch?v='+v.id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Watch on YouTube: '+title);
-  const [y,mo,d]=v.date.split('-');c.append(el('strong',title),el('span',(v.short?'Short':'Video')+' · '+ +d+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][mo-1]+' '+y),a);
-  f.append(m,c);return f};
- const draw=list=>{q('gl').replaceChildren(...list.map(card));q('gl').classList.toggle('one',list.length===1);q('gl').hidden=!list.length;q('gf').hidden=!(list.some(v=>v.short)&&list.some(v=>!v.short))};
- q('gf').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;[...q('gf').children].forEach(x=>x.setAttribute('aria-pressed',x===b));[...q('gl').children].forEach(f=>f.hidden=!!k&&f.dataset.k!==k);q('gl').scrollTo({left:0,behavior:'instant'})};
- fetch('videos.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>draw(d.items.filter(v=>/^[\w-]{11}$/.test(v.id)))).catch(()=>draw(LAST));
-})();
-/* ===== PHOTOS: the pictures in our Google Drive folder "AS Brain Bright Centre - Website Photos" =====
-   GitHub checks the folder every hour and saves the list in photos.json. Add or delete photos in Drive. */
-(()=>{
- const q=i=>document.getElementById(i),el=(t,x)=>{const n=document.createElement(t);n.textContent=x||'';return n};
- const pic=(p,w)=>'https://lh3.googleusercontent.com/d/'+p.id+'=w'+w,alt=n=>'Photo '+(n+1)+' from our centre';
- const open=(b)=>{
-  const all=[...q('pg').children];let i=all.indexOf(b);
-  const d=el('dialog'),g=el('img'),r=el('div'),back=el('button','Previous'),next=el('button','Next'),x=el('button','Close');d.className='pv';
-  const show=n=>{i=(n+all.length)%all.length;g.src=pic(all[i].photo,1600);g.alt=alt(i)};
-  back.onclick=()=>show(i-1);next.onclick=()=>show(i+1);x.onclick=()=>d.close();back.hidden=next.hidden=all.length<2;
-  let sx=null;g.referrerPolicy='no-referrer';g.draggable=false;d.onpointerdown=e=>{sx=e.clientX};d.onpointerup=e=>{if(sx!==null&&all.length>1&&Math.abs(e.clientX-sx)>50)show(i+(e.clientX<sx?1:-1));sx=null};g.style.touchAction='pan-y pinch-zoom';
-  d.onkeydown=e=>{if(all.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))show(i+(e.key==='ArrowRight'?1:-1))};d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>{d.remove();b.focus()};
-  [back,next,x].forEach(n=>n.type='button');r.append(back,next,x);d.setAttribute('aria-label','Photo');d.append(g,r);show(i);document.body.append(d);d.showModal()};
- const draw=list=>{
-  if(!list.length){q('pn').hidden=false;return}
-  q('pg').replaceChildren(...list.map((p,n)=>{const b=el('button'),g=el('img');b.type='button';b.className='pi';b.photo=p;g.alt=alt(n);g.referrerPolicy='no-referrer';g.loading='lazy';g.src=pic(p,640);g.onerror=()=>b.remove();b.append(g);b.onclick=()=>open(b);return b}));q('pg').hidden=false;};
- fetch('photos.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>draw(d.items.filter(p=>/^[\w-]+$/.test(p.id)))).catch(()=>draw([]));
+ const pic=(id,w)=>'https://lh3.googleusercontent.com/d/'+id+'=w'+w;
+ const button=(t,f)=>{const b=el('button',t);b.type='button';b.onclick=f;return b};
+ const show=(d,from,label)=>{d.setAttribute('aria-label',label);d.addEventListener('click',e=>{if(e.target===d)d.close()});d.onclose=()=>{d.remove();from.focus()};document.body.append(d);d.showModal()};
+ const play=(v,from)=>{const r=el('iframe'),d=el('dialog','','vd'+(v.short?'':' wide'));r.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0';r.title=v.title;r.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';r.allowFullscreen=true;r.referrerPolicy='strict-origin-when-cross-origin';d.append(button('Close',()=>d.close()),r);show(d,from,v.title)};
+ const view=from=>{
+  const all=[...q('gl').children].filter(x=>x.dataset.k==='photo');let i=all.indexOf(from),sx=null;
+  const d=el('dialog','','pv'),g=el('img'),r=el('div'),go=n=>{i=(n+all.length)%all.length;g.src=pic(all[i].item.id,1600);g.alt='Photo '+(i+1)+' from our centre'};
+  g.referrerPolicy='no-referrer';g.draggable=false;g.style.touchAction='pan-y pinch-zoom';if(all.length>1)r.append(button('Previous',()=>go(i-1)),button('Next',()=>go(i+1)));r.append(button('Close',()=>d.close()));
+  if(all.length>1){d.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')go(i+(e.key==='ArrowRight'?1:-1))};d.onpointerdown=e=>{sx=e.clientX};d.onpointerup=e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null}}
+  d.append(g,r);go(i);show(d,from,'Photo')};
+ const tile=v=>{
+  const b=button('',()=>v.photo?view(b):play(v,b)),g=el('img');b.className='pi';b.item=v;b.dataset.k=v.photo?'photo':'video';g.alt=v.photo?'Photo from our centre':'';g.loading='lazy';
+  if(v.photo){g.referrerPolicy='no-referrer';g.src=pic(v.id,640);g.onerror=()=>{b.remove();tabs()}}
+  else{ // the tall picture of a Short, cropped to its middle; the usual picture if there is none
+   const usual='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';b.setAttribute('aria-label','Play video: '+v.title);g.src=v.short?'https://i.ytimg.com/vi/'+v.id+'/oardefault.jpg':usual;g.onerror=()=>{if(g.src===usual)g.remove();else g.src=usual}}
+  b.append(g);if(!v.photo)b.append(el('span','','play'));return b};
+ const pick=k=>{[...q('gf').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));[...q('gl').children].forEach(x=>x.hidden=!!k&&x.dataset.k!==k);q('gl').scrollTo({left:0,behavior:'instant'})};
+ const tabs=()=>{const a=[...q('gl').children],n=a.filter(x=>x.dataset.k==='photo').length;q('gf').hidden=!n||n===a.length;if(q('gf').hidden)pick('');q('gl').classList.toggle('one',a.length===1);q('gl').hidden=!a.length};
+ q('gf').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};
+ const list=(f,other)=>fetch(f).then(r=>r.ok?r.json():Promise.reject()).then(d=>d.items.filter(v=>/^[\w-]{11,}$/.test(v.id))).catch(()=>other);
+ Promise.all([list('videos.json',LAST),list('photos.json',[])]).then(([v,p])=>{q('gl').replaceChildren(...[...v,...p.map(x=>({id:x.id,date:x.added,photo:true}))].sort((a,b)=>b.date.localeCompare(a.date)).map(tile));tabs()});
 })();
 // News stories, refreshed daily by GitHub. If they cannot be reached, the ones already on the page stay.
 (()=>{

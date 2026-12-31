@@ -1,4 +1,4 @@
-# Refreshes videos.json (YouTube channel) and photos.json (Google Drive folder) for the "Performances & Events" section.
+# Refreshes videos.json (YouTube channel) and photos.json (Google Drive folder) for the "Photos & Videos" section.
 # To update the website straight away: Actions tab > Videos and photos > Run workflow.
 name: Videos and photos
 on:
