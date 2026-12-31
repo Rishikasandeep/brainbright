@@ -9,7 +9,7 @@
 (()=>{
  document.querySelectorAll('.tiles a').forEach((a,i)=>a.style.setProperty('--n',i));
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const items=[...document.querySelectorAll('.head,.why>div,#courses article,.revs,.rev-ask,.tp,#gl,form#f,.steps li,#main .g>div,.mods>li,.others li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
+ const items=[...document.querySelectorAll('.head,.why>div,#cr,.revs,.rev-ask,.tp,#gl,form#f,.steps li,#main .g>div,.mods>li,.others li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
  // the large top margin also shows cards skipped by a fast scroll or a menu jump
  const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{
   const t=e.target;io.unobserve(t);t.style.setProperty('--n',Math.min(i,5));t.classList.replace('rv','rv-in');
@@ -20,3 +20,15 @@
  const show=e=>e.classList.remove('rv');
  addEventListener('focusin',e=>{const r=e.target.closest('.rv');if(r)show(r)});addEventListener('beforeprint',()=>items.forEach(show));
 })();
+
+// Arrows for the card rows. They move one full set of cards and hide when every card already fits.
+addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.arrows').forEach(a=>{
+ const r=document.getElementById(a.dataset.row),[back,next]=a.querySelectorAll('button'),label=a.querySelector('span');
+ const size=()=>{const c=[...r.children].filter(x=>!x.hidden),w=c.length?c[0].offsetWidth+parseFloat(getComputedStyle(r).columnGap):1;return {all:c.length,w,fit:Math.max(1,Math.floor((r.clientWidth+8)/w))}};
+ const update=()=>{const {all,w,fit}=size(),end=r.scrollLeft+r.clientWidth>r.scrollWidth-8,first=end?Math.max(1,all-fit+1):Math.round(r.scrollLeft/w)+1;
+  a.hidden=all<=fit;back.disabled=r.scrollLeft<8;next.disabled=end;label.textContent=(fit>1?first+'–'+Math.min(all,first+fit-1):first)+' of '+all};
+ const go=d=>{const {w,fit}=size();r.scrollBy({left:d*w*fit})};
+ back.onclick=()=>go(-1);next.onclick=()=>go(1);
+ r.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(r);
+ new MutationObserver(update).observe(r,{childList:true,subtree:true,attributeFilter:['hidden']});update();
+}));
