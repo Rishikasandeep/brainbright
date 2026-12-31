@@ -161,9 +161,9 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 /* Long lists scroll inside the card, so the section keeps its length. The shade shows there is more. */
 #sl,#pl{max-height:396px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8b93b0 transparent}#sl:focus-visible,#pl:focus-visible{outline:3px solid var(--blue,#1d4ed8);outline-offset:-3px}
 .wl.below{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),#0004);mask-image:linear-gradient(#000 calc(100% - 34px),#0004)}
-.morebar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;border:0;border-top:1px solid var(--line);font:inherit;font-weight:700;font-size:.95rem;color:#fff;background:#1d4ed8;cursor:pointer}#plm{background:#0f766e}.morebar[hidden]{display:none}.morebar:hover{filter:brightness(1.12)}.morebar:focus-visible{outline:3px solid #fde047;outline-offset:-4px}.morebar.up svg{transform:rotate(180deg)}
+.morebar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;border:0;border-top:1px solid var(--line);font:inherit;font-weight:700;font-size:.95rem;color:var(--link);background:none;cursor:pointer}.morebar[hidden]{display:none}.morebar:hover{background:var(--soft)}.morebar:focus-visible{outline:3px solid var(--link);outline-offset:-4px}.morebar.up svg{transform:rotate(180deg)}
 @media(prefers-reduced-motion:no-preference){.morebar:not(.up) svg{animation:nudge 1.6s ease-in-out infinite}}@keyframes nudge{50%{transform:translateY(5px)}}
-@media(max-width:860px){#sl,#pl{max-height:min(480px,70vh)}.morebar{border:0;border-radius:14px;margin-top:10px}}
+@media(max-width:860px){#sl,#pl{max-height:min(480px,70vh)}.morebar{border:0;border-radius:14px;margin-top:6px}}
 .wl .is-free{background:#0f766e;color:#fff}.wl .is-paid{background:#fde047;color:#101a33}
 .wl>*{position:relative}.wl>*>*{position:relative;z-index:1}
 @media(max-width:860px){#whatson p.none{background:var(--bg);border:1px solid var(--line);border-radius:16px}.wl>*::before,p.none::before{content:"";position:absolute;right:8px;bottom:6px;width:150px;max-width:50%;height:calc(100% - 12px);background:var(--bp) right bottom/contain no-repeat;opacity:.1;pointer-events:none}.none>*{position:relative}}
