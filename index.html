@@ -562,7 +562,7 @@ const SITE={
  const pick=k=>{[...q('gf').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));[...q('gl').children].forEach(x=>x.hidden=!!k&&x.dataset.k!==k);q('gl').scrollTo({left:0,behavior:'instant'})};
  const tabs=()=>{const a=[...q('gl').children],n=a.filter(x=>x.dataset.k==='photo').length;q('gf').hidden=!n||n===a.length;if(q('gf').hidden)pick('');q('gl').classList.toggle('one',a.length===1);q('gl').hidden=!a.length};
  q('gf').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};
- const list=(f,other)=>fetch(f).then(r=>r.ok?r.json():Promise.reject()).then(d=>d.items.filter(v=>/^[\w-]{11,}$/.test(v.id))).catch(()=>other);
+ const list=(f,other)=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>d.items.filter(v=>/^[\w-]{11,}$/.test(v.id))).catch(()=>other);
  Promise.all([list('videos.json',LAST),list('photos.json',[])]).then(([v,p])=>{q('gl').replaceChildren(...[...v,...p.map(x=>({id:x.id,date:x.added,photo:true}))].sort((a,b)=>b.date.localeCompare(a.date)).map(tile));tabs()});
 })();
 // News stories, refreshed daily by GitHub. If they cannot be reached, the ones already on the page stay.
