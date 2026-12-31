@@ -24,9 +24,10 @@
 // Arrows for the card rows. They move one full set of cards and hide when every card already fits.
 addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.arrows').forEach(a=>{
  const r=document.getElementById(a.dataset.row),[back,next]=a.querySelectorAll('button'),label=a.querySelector('span');
- const size=()=>{const c=[...r.children].filter(x=>!x.hidden),w=c.length?c[0].offsetWidth+parseFloat(getComputedStyle(r).columnGap):1;return {all:c.length,w,fit:Math.max(1,Math.floor((r.clientWidth+8)/w))}};
- const update=()=>{const {all,w,fit}=size(),end=r.scrollLeft+r.clientWidth>r.scrollWidth-8,first=end?Math.max(1,all-fit+1):Math.round(r.scrollLeft/w)+1;
-  a.hidden=all<=fit;back.disabled=r.scrollLeft<8;next.disabled=end;label.textContent=(fit>1?first+'–'+Math.min(all,first+fit-1):first)+' of '+all};
+ const size=()=>{const c=[...r.children].filter(x=>!x.hidden),w=c.length?c[0].offsetWidth+parseFloat(getComputedStyle(r).columnGap):1;const g=getComputedStyle(r),rows=g.display==='grid'?g.gridTemplateRows.split(' ').length:1;
+  return {n:c.length,rows,all:Math.ceil(c.length/rows),w,fit:Math.max(1,Math.floor((r.clientWidth+8)/w))}};
+ const update=()=>{const {n,rows,all,w,fit}=size(),end=r.scrollLeft+r.clientWidth>r.scrollWidth-8,first=end?Math.max(1,all-fit+1):Math.round(r.scrollLeft/w)+1;
+  a.hidden=all<=fit;back.disabled=r.scrollLeft<8;next.disabled=end;label.textContent=(fit*rows>1?(first-1)*rows+1+'–'+Math.min(n,(first+fit-1)*rows):first)+' of '+n};
  const go=d=>{const {w,fit}=size();r.scrollBy({left:d*w*fit})};
  back.onclick=()=>go(-1);next.onclick=()=>go(1);
  r.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(r);

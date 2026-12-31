@@ -5,150 +5,21 @@
    "title": "A planet beyond our solar system may glow like Earth’s northern lights",
    "link": "https://www.snexplores.org/article/radio-waves-exoplanet-aurora-glow",
    "date": "2026-12-17",
-   "art": "space-1"
+   "emoji": "🪐"
   },
   {
    "topic": "Animals",
    "title": "A choir of ancient insects filled Jurassic rainforests with song",
    "link": "https://www.snexplores.org/article/ancient-jurassic-sound-insect-songs",
    "date": "2026-12-11",
-   "art": "animals-1"
+   "emoji": "🪲"
   },
   {
    "topic": "AI",
    "title": "Math’s biggest mystery appears solved — with some help from AI",
    "link": "https://www.snexplores.org/article/ai-solved-riemann-proof-math-mystery",
    "date": "2026-12-18",
-   "art": "ai-1"
-  },
-  {
-   "topic": "Our planet",
-   "title": "Counting Down to 2027: Two",
-   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/",
-   "date": "2026-12-30",
-   "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--two/countdowntwo_iss062e040353.jpg?w=640",
-   "credit": "NASA"
-  },
-  {
-   "topic": "Science",
-   "title": "Experiment: Which materials block a Wi-Fi signal?",
-   "link": "https://www.snexplores.org/article/materials-block-wi-fi-signal",
-   "date": "2026-12-17",
-   "art": "science-1"
-  },
-  {
-   "topic": "Maths",
-   "title": "Scientists Say: Noise",
-   "link": "https://www.snexplores.org/article/scientists-say-noise-definition-pronunciation",
-   "date": "2026-11-23",
-   "art": "maths-1"
-  },
-  {
-   "topic": "Plants",
-   "title": "A true blue rose finally exists",
-   "link": "https://www.snexplores.org/article/true-blue-rose-flower-genes",
-   "date": "2026-12-14",
-   "art": "plants-1"
-  },
-  {
-   "topic": "Fossils",
-   "title": "Four T. rex footprints hint at how fast it traveled",
-   "link": "https://www.snexplores.org/article/footprints-how-fast-t-rex-walked",
-   "date": "2026-11-10",
-   "art": "fossils-1"
-  },
-  {
-   "topic": "Technology",
-   "title": "Dazzling award-winning photos reveal tiny hidden worlds",
-   "link": "https://www.snexplores.org/article/dazzling-science-photos-nikon-2026",
-   "date": "2026-12-01",
-   "art": "technology-1"
-  },
-  {
-   "topic": "Space",
-   "title": "NASA’s IMAP Reveals New Structures at Solar System’s Edge",
-   "link": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
-   "date": "2026-12-08",
-   "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/imap/IMAP_Ribbon_Still.jpg?w=640",
-   "credit": "NASA/Scientific Visualization Studio"
-  },
-  {
-   "topic": "Animals",
-   "title": "Watch these tiny snakes cartwheel to escape danger",
-   "link": "https://www.snexplores.org/article/video-tiny-snakes-cartwheel",
-   "date": "2026-12-09",
-   "art": "animals-2"
-  },
-  {
-   "topic": "AI",
-   "title": "AI players team up and defeat Minecraft’s Ender Dragon",
-   "link": "https://www.snexplores.org/article/ai-defeats-minecraft-ender-dragon",
-   "date": "2026-12-07",
-   "art": "ai-2"
-  },
-  {
-   "topic": "Our planet",
-   "title": "Counting Down to 2027: Three",
-   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
-   "date": "2026-12-29",
-   "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--three/countdown_three_oli_20140906.jpg?w=640",
-   "credit": "NASA Earth Observatory/Jesse Allen"
-  },
-  {
-   "topic": "Science",
-   "title": "Let’s learn about fireworks chemistry",
-   "link": "https://www.snexplores.org/article/lets-learn-about-fireworks-chemistry",
-   "date": "2026-12-08",
-   "art": "science-2"
-  },
-  {
-   "topic": "Maths",
-   "title": "Scientists Say: Fibonacci sequence",
-   "link": "https://www.snexplores.org/article/scientists-say-fibonacci-sequence-definition-pronunciation",
-   "date": "2026-11-02",
-   "art": "maths-2"
-  },
-  {
-   "topic": "Plants",
-   "title": "Scientists Say: Corn Sweat",
-   "link": "https://www.snexplores.org/article/scientists-say-corn-sweat-definition-pronunciation",
-   "date": "2026-07-06",
-   "art": "plants-2"
-  },
-  {
-   "topic": "Fossils",
-   "title": "Let’s learn about trace fossils",
-   "link": "https://www.snexplores.org/article/lets-learn-about-trace-fossils",
-   "date": "2026-09-22",
-   "art": "fossils-2"
-  },
-  {
-   "topic": "Technology",
-   "title": "A new flying drone uses touch to perch like a bird",
-   "link": "https://www.snexplores.org/article/flying-drone-perch-like-bird",
-   "date": "2026-11-18",
-   "art": "technology-2"
-  },
-  {
-   "topic": "Space",
-   "title": "KABOOM! How to study the science of explosions",
-   "link": "https://www.snexplores.org/article/explosion-science",
-   "date": "2026-12-03",
-   "art": "space-2"
-  },
-  {
-   "topic": "Animals",
-   "title": "Scorpion hairs inspired a device that detects breathing problems",
-   "link": "https://www.snexplores.org/article/scorpion-hair-detect-breathing-problems",
-   "date": "2026-12-04",
-   "art": "animals-1"
-  },
-  {
-   "topic": "AI",
-   "title": "Short-term help from AI can come with longer-term costs",
-   "link": "https://www.snexplores.org/article/ai-help-long-term-costs",
-   "date": "2026-12-02",
-   "art": "ai-3"
+   "emoji": "🔍"
   },
   {
    "topic": "Our planet",
@@ -160,59 +31,59 @@
   },
   {
    "topic": "Science",
-   "title": "Scientists Say: Buoyancy",
-   "link": "https://www.snexplores.org/article/scientists-say-buoyancy-definition-pronunciation",
-   "date": "2026-12-07",
-   "art": "science-1"
+   "title": "Experiment: Which materials block a Wi-Fi signal?",
+   "link": "https://www.snexplores.org/article/materials-block-wi-fi-signal",
+   "date": "2026-12-17",
+   "emoji": "📶"
   },
   {
    "topic": "Maths",
-   "title": "Explainer: What is an equation?",
-   "link": "https://www.snexplores.org/article/what-is-math-equation",
-   "date": "2026-10-21",
-   "art": "maths-1"
+   "title": "Scientists Say: Noise",
+   "link": "https://www.snexplores.org/article/scientists-say-noise-definition-pronunciation",
+   "date": "2026-11-23",
+   "emoji": "🎵"
   },
   {
    "topic": "Plants",
-   "title": "Scientists Say: Superbloom",
-   "link": "https://www.snexplores.org/article/scientists-say-superbloom",
-   "date": "2026-06-01",
-   "art": "plants-1"
+   "title": "A true blue rose finally exists",
+   "link": "https://www.snexplores.org/article/true-blue-rose-flower-genes",
+   "date": "2026-12-14",
+   "emoji": "🌹"
   },
   {
    "topic": "Fossils",
-   "title": "Giant school bus–sized octopuses may have once ruled the oceans",
-   "link": "https://www.snexplores.org/article/giant-octopuses-cretaceous-kraken",
-   "date": "2026-07-02",
-   "art": "fossils-1"
+   "title": "Four T. rex footprints hint at how fast it traveled",
+   "link": "https://www.snexplores.org/article/footprints-how-fast-t-rex-walked",
+   "date": "2026-11-10",
+   "emoji": "🦖"
   },
   {
    "topic": "Technology",
-   "title": "Like an armadillo, a new soft robot rolls up to protect itself",
-   "link": "https://www.snexplores.org/article/soft-robot-armadillo-rolls-up",
-   "date": "2026-09-25",
-   "art": "technology-1"
+   "title": "Dazzling award-winning photos reveal tiny hidden worlds",
+   "link": "https://www.snexplores.org/article/dazzling-science-photos-nikon-2026",
+   "date": "2026-12-01",
+   "emoji": "🏅"
   },
   {
    "topic": "Space",
-   "title": "Our solar system may have gotten a big jump-start from magnetism",
-   "link": "https://www.snexplores.org/article/magnetic-field-start-solar-system",
-   "date": "2026-11-30",
-   "art": "space-1"
+   "title": "KABOOM! How to study the science of explosions",
+   "link": "https://www.snexplores.org/article/explosion-science",
+   "date": "2026-12-03",
+   "emoji": "💥"
   },
   {
    "topic": "Animals",
-   "title": "Insects once had 24 legs",
-   "link": "https://www.snexplores.org/article/insects-had-24-legs",
-   "date": "2026-11-25",
-   "art": "animals-2"
+   "title": "Watch these tiny snakes cartwheel to escape danger",
+   "link": "https://www.snexplores.org/article/video-tiny-snakes-cartwheel",
+   "date": "2026-12-09",
+   "emoji": "🐍"
   },
   {
    "topic": "AI",
-   "title": "These 5 quirks reveal how AI doesn’t think like we do",
-   "link": "https://www.snexplores.org/article/5-quirks-how-ai-thinks",
-   "date": "2026-10-29",
-   "art": "ai-4"
+   "title": "AI players team up and defeat Minecraft’s Ender Dragon",
+   "link": "https://www.snexplores.org/article/ai-defeats-minecraft-ender-dragon",
+   "date": "2026-12-07",
+   "emoji": "🎮"
   },
   {
    "topic": "Our planet",
@@ -224,59 +95,59 @@
   },
   {
    "topic": "Science",
-   "title": "Experiment: Construct and test paper rockets",
-   "link": "https://www.snexplores.org/article/paper-rocket-experiment-build-test",
-   "date": "2026-11-17",
-   "art": "science-2"
+   "title": "Let’s learn about fireworks chemistry",
+   "link": "https://www.snexplores.org/article/lets-learn-about-fireworks-chemistry",
+   "date": "2026-12-08",
+   "emoji": "🎆"
   },
   {
    "topic": "Maths",
-   "title": "Let’s learn about origami-inspired science",
-   "link": "https://www.snexplores.org/article/lets-learn-about-origami-inspired-science",
-   "date": "2026-10-06",
-   "art": "maths-2"
+   "title": "Scientists Say: Fibonacci sequence",
+   "link": "https://www.snexplores.org/article/scientists-say-fibonacci-sequence-definition-pronunciation",
+   "date": "2026-11-02",
+   "emoji": "🐚"
   },
   {
    "topic": "Plants",
-   "title": "Scientists Say: Spore",
-   "link": "https://www.snexplores.org/article/scientists-say-spore-definition-pronunciation",
-   "date": "2026-05-18",
-   "art": "plants-2"
+   "title": "Scientists Say: Corn Sweat",
+   "link": "https://www.snexplores.org/article/scientists-say-corn-sweat-definition-pronunciation",
+   "date": "2026-07-06",
+   "emoji": "🌽"
   },
   {
    "topic": "Fossils",
-   "title": "The dawn of animal evolution saw a bizarre array of sea creatures",
-   "link": "https://www.snexplores.org/article/pre-cambrian-sea-animal-evolution",
-   "date": "2026-06-23",
-   "art": "fossils-2"
+   "title": "Let’s learn about trace fossils",
+   "link": "https://www.snexplores.org/article/lets-learn-about-trace-fossils",
+   "date": "2026-09-22",
+   "emoji": "🐾"
   },
   {
    "topic": "Technology",
-   "title": "Explainer: What is bioprinting?",
-   "link": "https://www.snexplores.org/article/explainer-what-is-bioprinting",
-   "date": "2026-08-06",
-   "art": "technology-2"
+   "title": "A new flying drone uses touch to perch like a bird",
+   "link": "https://www.snexplores.org/article/flying-drone-perch-like-bird",
+   "date": "2026-11-18",
+   "emoji": "🐦"
   },
   {
    "topic": "Space",
-   "title": "Several types of black holes exist. Here’s how they differ",
-   "link": "https://www.snexplores.org/article/types-of-black-holes",
-   "date": "2026-11-16",
-   "art": "space-2"
+   "title": "Our solar system may have gotten a big jump-start from magnetism",
+   "link": "https://www.snexplores.org/article/magnetic-field-start-solar-system",
+   "date": "2026-11-30",
+   "emoji": "⭐"
   },
   {
    "topic": "Animals",
-   "title": "Meet the first new living cat species described in more than a century",
-   "link": "https://www.snexplores.org/article/new-living-cat-species",
-   "date": "2026-11-24",
-   "art": "animals-1"
+   "title": "Scorpion hairs inspired a device that detects breathing problems",
+   "link": "https://www.snexplores.org/article/scorpion-hair-detect-breathing-problems",
+   "date": "2026-12-04",
+   "emoji": "🦂"
   },
   {
    "topic": "AI",
-   "title": "Is AI making us dumber? Depends how it’s used",
-   "link": "https://www.snexplores.org/article/ai-making-us-dumber-learn-lose-skills",
-   "date": "2026-10-13",
-   "art": "ai-1"
+   "title": "Short-term help from AI can come with longer-term costs",
+   "link": "https://www.snexplores.org/article/ai-help-long-term-costs",
+   "date": "2026-12-02",
+   "emoji": "🤝"
   },
   {
    "topic": "Our planet",
@@ -287,24 +158,150 @@
   },
   {
    "topic": "Science",
+   "title": "Scientists Say: Buoyancy",
+   "link": "https://www.snexplores.org/article/scientists-say-buoyancy-definition-pronunciation",
+   "date": "2026-12-07",
+   "emoji": "🚢"
+  },
+  {
+   "topic": "Maths",
+   "title": "Explainer: What is an equation?",
+   "link": "https://www.snexplores.org/article/what-is-math-equation",
+   "date": "2026-10-21",
+   "emoji": "🧮"
+  },
+  {
+   "topic": "Plants",
+   "title": "Scientists Say: Superbloom",
+   "link": "https://www.snexplores.org/article/scientists-say-superbloom",
+   "date": "2026-06-01",
+   "emoji": "🌼"
+  },
+  {
+   "topic": "Fossils",
+   "title": "Giant school bus–sized octopuses may have once ruled the oceans",
+   "link": "https://www.snexplores.org/article/giant-octopuses-cretaceous-kraken",
+   "date": "2026-07-02",
+   "emoji": "🐙"
+  },
+  {
+   "topic": "Technology",
+   "title": "Like an armadillo, a new soft robot rolls up to protect itself",
+   "link": "https://www.snexplores.org/article/soft-robot-armadillo-rolls-up",
+   "date": "2026-09-25",
+   "emoji": "🤖"
+  },
+  {
+   "topic": "Space",
+   "title": "Several types of black holes exist. Here’s how they differ",
+   "link": "https://www.snexplores.org/article/types-of-black-holes",
+   "date": "2026-11-16",
+   "emoji": "🌌"
+  },
+  {
+   "topic": "Animals",
+   "title": "Insects once had 24 legs",
+   "link": "https://www.snexplores.org/article/insects-had-24-legs",
+   "date": "2026-11-25",
+   "art": "animals-1"
+  },
+  {
+   "topic": "AI",
+   "title": "These 5 quirks reveal how AI doesn’t think like we do",
+   "link": "https://www.snexplores.org/article/5-quirks-how-ai-thinks",
+   "date": "2026-10-29",
+   "emoji": "🧠"
+  },
+  {
+   "topic": "Our planet",
+   "title": "Scientists Say: Abyssal Zone",
+   "link": "https://www.snexplores.org/article/scientists-say-abyssal-zone-definition-pronunciation",
+   "date": "2026-11-16",
+   "art": "our-planet-2"
+  },
+  {
+   "topic": "Science",
+   "title": "Experiment: Construct and test paper rockets",
+   "link": "https://www.snexplores.org/article/paper-rocket-experiment-build-test",
+   "date": "2026-11-17",
+   "emoji": "🚀"
+  },
+  {
+   "topic": "Maths",
+   "title": "Let’s learn about origami-inspired science",
+   "link": "https://www.snexplores.org/article/lets-learn-about-origami-inspired-science",
+   "date": "2026-10-06",
+   "emoji": "🦢"
+  },
+  {
+   "topic": "Plants",
+   "title": "Scientists Say: Spore",
+   "link": "https://www.snexplores.org/article/scientists-say-spore-definition-pronunciation",
+   "date": "2026-05-18",
+   "emoji": "🍄"
+  },
+  {
+   "topic": "Fossils",
+   "title": "The dawn of animal evolution saw a bizarre array of sea creatures",
+   "link": "https://www.snexplores.org/article/pre-cambrian-sea-animal-evolution",
+   "date": "2026-06-23",
+   "emoji": "🌊"
+  },
+  {
+   "topic": "Technology",
+   "title": "Explainer: What is bioprinting?",
+   "link": "https://www.snexplores.org/article/explainer-what-is-bioprinting",
+   "date": "2026-08-06",
+   "art": "technology-1"
+  },
+  {
+   "topic": "Space",
+   "title": "Scientists Say: Occultation",
+   "link": "https://www.snexplores.org/article/scientists-say-occultation-definition-pronunciation",
+   "date": "2026-11-09",
+   "emoji": "🔭"
+  },
+  {
+   "topic": "Animals",
+   "title": "Meet the first new living cat species described in more than a century",
+   "link": "https://www.snexplores.org/article/new-living-cat-species",
+   "date": "2026-11-24",
+   "emoji": "🐱"
+  },
+  {
+   "topic": "AI",
+   "title": "Is AI making us dumber? Depends how it’s used",
+   "link": "https://www.snexplores.org/article/ai-making-us-dumber-learn-lose-skills",
+   "date": "2026-10-13",
+   "emoji": "🤖"
+  },
+  {
+   "topic": "Our planet",
+   "title": "This teen piloted an underwater robot to study kelp forests",
+   "link": "https://www.snexplores.org/article/underwater-robot-kelp-forests-jic",
+   "date": "2026-11-10",
+   "emoji": "🤖"
+  },
+  {
+   "topic": "Science",
    "title": "Static electricity remains shockingly mysterious",
    "link": "https://www.snexplores.org/article/static-electricity-shock-mysterious",
    "date": "2026-11-05",
-   "art": "science-1"
+   "emoji": "⚡"
   },
   {
    "topic": "Maths",
    "title": "Scientists Say: Paradox",
    "link": "https://www.snexplores.org/article/scientists-say-paradox-definition-pronunciation",
    "date": "2026-09-28",
-   "art": "maths-1"
+   "emoji": "🔍"
   },
   {
    "topic": "Plants",
    "title": "Perfect pitch? Scientists lay new grounds for World Cup ‘26",
    "link": "https://www.snexplores.org/article/turfgrass-soccer-pitch-world-cup-science",
    "date": "2026-05-13",
-   "art": "plants-1"
+   "emoji": "🎵"
   },
   {
    "topic": "Fossils",
@@ -318,210 +315,210 @@
    "title": "Chatty cats and talking dogs could one day ‘speak’ in our language",
    "link": "https://www.snexplores.org/article/talking-animals-speak-language-tech",
    "date": "2026-07-20",
-   "art": "technology-1"
-  },
-  {
-   "topic": "Space",
-   "title": "Scientists Say: Occultation",
-   "link": "https://www.snexplores.org/article/scientists-say-occultation-definition-pronunciation",
-   "date": "2026-11-09",
-   "art": "space-1"
-  },
-  {
-   "topic": "Animals",
-   "title": "Analyze This: Color might explain baboon’s link to Egyptian god",
-   "link": "https://www.snexplores.org/article/baboon-color-egyptian-moon-god",
-   "date": "2026-11-23",
-   "art": "animals-2"
-  },
-  {
-   "topic": "AI",
-   "title": "AI can be a helpful math tutor if used right — and harmful if not",
-   "link": "https://www.snexplores.org/article/ai-math-tutor-learning",
-   "date": "2026-08-19",
-   "art": "ai-2"
-  },
-  {
-   "topic": "Our planet",
-   "title": "Scientists Say: Abyssal Zone",
-   "link": "https://www.snexplores.org/article/scientists-say-abyssal-zone-definition-pronunciation",
-   "date": "2026-11-16",
-   "art": "our-planet-2"
-  },
-  {
-   "topic": "Science",
-   "title": "Let’s learn about how particles act like waves",
-   "link": "https://www.snexplores.org/article/lets-learn-about-how-particles-act-like-waves",
-   "date": "2026-11-03",
-   "art": "science-2"
-  },
-  {
-   "topic": "Maths",
-   "title": "Monkeys might share our instincts for math",
-   "link": "https://www.snexplores.org/article/monkeys-understand-math-shapes",
-   "date": "2026-09-14",
-   "art": "maths-2"
-  },
-  {
-   "topic": "Plants",
-   "title": "Light pollution could be supercharging your pollen allergies",
-   "link": "https://www.snexplores.org/article/light-pollution-pollen-season-allergies",
-   "date": "2026-04-24",
-   "art": "plants-2"
-  },
-  {
-   "topic": "Fossils",
-   "title": "Prehistoric ‘sea’ monster also lurked in rivers, data show",
-   "link": "https://www.snexplores.org/article/mosasaur-tooth-fossil-river",
-   "date": "2026-02-23",
-   "art": "fossils-2"
-  },
-  {
-   "topic": "Technology",
-   "title": "VR can train the human brain to treat wings like real limbs",
-   "link": "https://www.snexplores.org/article/brain-flying-virtual-wings",
-   "date": "2026-07-06",
-   "art": "technology-2"
+   "emoji": "🐶"
   },
   {
    "topic": "Space",
    "title": "Toys inspired this moon rover’s unique design",
    "link": "https://www.snexplores.org/article/toy-inspired-mini-moon-rover",
    "date": "2026-11-02",
-   "art": "space-2"
+   "emoji": "🌙"
   },
   {
    "topic": "Animals",
-   "title": "Meet Swiftiephylus, a group of insects named after Taylor Swift",
-   "link": "https://www.snexplores.org/article/new-taylor-swift-insects",
-   "date": "2026-11-20",
-   "art": "animals-1"
+   "title": "Analyze This: Color might explain baboon’s link to Egyptian god",
+   "link": "https://www.snexplores.org/article/baboon-color-egyptian-moon-god",
+   "date": "2026-11-23",
+   "emoji": "🐒"
   },
   {
    "topic": "AI",
-   "title": "Experiment: Can humans recognize AI-generated images?",
-   "link": "https://www.snexplores.org/article/people-identify-ai-generated-images",
-   "date": "2026-05-22",
-   "art": "ai-3"
-  },
-  {
-   "topic": "Our planet",
-   "title": "This teen piloted an underwater robot to study kelp forests",
-   "link": "https://www.snexplores.org/article/underwater-robot-kelp-forests-jic",
-   "date": "2026-11-10",
-   "art": "our-planet-1"
-  },
-  {
-   "topic": "Science",
-   "title": "Sliding down surfaces can make rainwater corrosive",
-   "link": "https://www.snexplores.org/article/sliding-rainwater-charge-corrosive",
-   "date": "2026-10-20",
-   "art": "science-1"
-  },
-  {
-   "topic": "Maths",
-   "title": "Scientists Say: Symmetry",
-   "link": "https://www.snexplores.org/article/scientists-say-symmetry-definition-pronunciation",
-   "date": "2026-08-31",
-   "art": "maths-1"
-  },
-  {
-   "topic": "Plants",
-   "title": "Microbes that dwell in tree bark devour major climate gases",
-   "link": "https://www.snexplores.org/article/tree-bark-microbes-methane-climate",
-   "date": "2026-03-04",
-   "art": "plants-1"
-  },
-  {
-   "topic": "Fossils",
-   "title": "Let’s learn about Tyrannosaurus rex",
-   "link": "https://www.snexplores.org/article/lets-learn-about-tyrannosaurus-rex",
-   "date": "2026-02-10",
-   "art": "fossils-1"
-  },
-  {
-   "topic": "Technology",
-   "title": "Nature-inspired rocket-nozzle redesign stands by for liftoff",
-   "link": "https://www.snexplores.org/article/aerospike-rocket-nozzle-redesign",
-   "date": "2026-06-03",
-   "art": "technology-1"
-  },
-  {
-   "topic": "Space",
-   "title": "Newfound clouds of missing ‘ordinary’ matter sit outside galaxies",
-   "link": "https://www.snexplores.org/article/missing-matter-clouds-outside-galaxies",
-   "date": "2026-10-19",
-   "art": "space-1"
-  },
-  {
-   "topic": "Animals",
-   "title": "Peru’s penguins are in trouble. A super El Niño could worsen things",
-   "link": "https://www.snexplores.org/article/peru-penguins-el-nino-trouble",
-   "date": "2026-11-19",
-   "art": "animals-2"
-  },
-  {
-   "topic": "AI",
-   "title": "Teen’s new app guards against the rise of villainous AI bots",
-   "link": "https://www.snexplores.org/article/app-guards-against-bad-ai-agents-bots",
-   "date": "2026-05-19",
-   "art": "ai-4"
+   "title": "AI can be a helpful math tutor if used right — and harmful if not",
+   "link": "https://www.snexplores.org/article/ai-math-tutor-learning",
+   "date": "2026-08-19",
+   "emoji": "📚"
   },
   {
    "topic": "Our planet",
    "title": "An avalanche inspired this forecaster to keep others safe",
    "link": "https://www.snexplores.org/article/avalanche-forecaster-snow-science",
    "date": "2026-10-28",
-   "art": "our-planet-2"
+   "emoji": "🏔️"
   },
   {
    "topic": "Science",
-   "title": "Let’s learn about hydrogels",
-   "link": "https://www.snexplores.org/article/lets-learn-about-hydrogels",
-   "date": "2026-10-20",
-   "art": "science-2"
+   "title": "Let’s learn about how particles act like waves",
+   "link": "https://www.snexplores.org/article/lets-learn-about-how-particles-act-like-waves",
+   "date": "2026-11-03",
+   "emoji": "🌊"
   },
   {
    "topic": "Maths",
-   "title": "A geometric pattern lurks in Chinese money plant leaves",
-   "link": "https://www.snexplores.org/article/plant-leaves-veins-geometric-pattern",
-   "date": "2026-07-27",
-   "art": "maths-2"
+   "title": "Monkeys might share our instincts for math",
+   "link": "https://www.snexplores.org/article/monkeys-understand-math-shapes",
+   "date": "2026-09-14",
+   "emoji": "🐒"
   },
   {
    "topic": "Plants",
-   "title": "Scientists Say: Pollination",
-   "link": "https://www.snexplores.org/article/scientists-say-pollination-definition-pronunciation",
-   "date": "2026-02-23",
-   "art": "plants-2"
+   "title": "Light pollution could be supercharging your pollen allergies",
+   "link": "https://www.snexplores.org/article/light-pollution-pollen-season-allergies",
+   "date": "2026-04-24",
+   "emoji": "🤧"
   },
   {
    "topic": "Fossils",
-   "title": "Chicago’s Rat Hole? Science concludes it’s likely not from a rat",
-   "link": "https://www.snexplores.org/article/chicago-rat-hole-likely-squirrel",
-   "date": "2026-02-02",
+   "title": "Prehistoric ‘sea’ monster also lurked in rivers, data show",
+   "link": "https://www.snexplores.org/article/mosasaur-tooth-fossil-river",
+   "date": "2026-02-23",
+   "emoji": "🐉"
+  },
+  {
+   "topic": "Technology",
+   "title": "VR can train the human brain to treat wings like real limbs",
+   "link": "https://www.snexplores.org/article/brain-flying-virtual-wings",
+   "date": "2026-07-06",
+   "emoji": "🧠"
+  },
+  {
+   "topic": "Space",
+   "title": "Newfound clouds of missing ‘ordinary’ matter sit outside galaxies",
+   "link": "https://www.snexplores.org/article/missing-matter-clouds-outside-galaxies",
+   "date": "2026-10-19",
+   "emoji": "🌦️"
+  },
+  {
+   "topic": "Animals",
+   "title": "Meet Swiftiephylus, a group of insects named after Taylor Swift",
+   "link": "https://www.snexplores.org/article/new-taylor-swift-insects",
+   "date": "2026-11-20",
+   "art": "animals-2"
+  },
+  {
+   "topic": "AI",
+   "title": "Experiment: Can humans recognize AI-generated images?",
+   "link": "https://www.snexplores.org/article/people-identify-ai-generated-images",
+   "date": "2026-05-22",
+   "emoji": "🧪"
+  },
+  {
+   "topic": "Our planet",
+   "title": "Circular cities go ‘green’ by reusing things over and over again",
+   "link": "https://www.snexplores.org/article/circular-cities-go-green-reuse-recycle",
+   "date": "2026-10-22",
+   "emoji": "🏙️"
+  },
+  {
+   "topic": "Science",
+   "title": "Sliding down surfaces can make rainwater corrosive",
+   "link": "https://www.snexplores.org/article/sliding-rainwater-charge-corrosive",
+   "date": "2026-10-20",
+   "emoji": "💧"
+  },
+  {
+   "topic": "Maths",
+   "title": "Scientists Say: Symmetry",
+   "link": "https://www.snexplores.org/article/scientists-say-symmetry-definition-pronunciation",
+   "date": "2026-08-31",
+   "emoji": "🦋"
+  },
+  {
+   "topic": "Plants",
+   "title": "Microbes that dwell in tree bark devour major climate gases",
+   "link": "https://www.snexplores.org/article/tree-bark-microbes-methane-climate",
+   "date": "2026-03-04",
+   "emoji": "🌲"
+  },
+  {
+   "topic": "Fossils",
+   "title": "Let’s learn about Tyrannosaurus rex",
+   "link": "https://www.snexplores.org/article/lets-learn-about-tyrannosaurus-rex",
+   "date": "2026-02-10",
    "art": "fossils-2"
   },
   {
    "topic": "Technology",
-   "title": "Pokémon Go players helped build new maps of cities",
-   "link": "https://www.snexplores.org/article/pokemon-go-build-city-maps",
-   "date": "2026-05-19",
-   "art": "technology-2"
+   "title": "Nature-inspired rocket-nozzle redesign stands by for liftoff",
+   "link": "https://www.snexplores.org/article/aerospike-rocket-nozzle-redesign",
+   "date": "2026-06-03",
+   "emoji": "🚀"
   },
   {
    "topic": "Space",
    "title": "Some germs ride a superhighway at the edge of space",
    "link": "https://www.snexplores.org/article/life-stratosphere-edge-of-space",
    "date": "2026-10-08",
-   "art": "space-2"
+   "emoji": "🦠"
+  },
+  {
+   "topic": "Animals",
+   "title": "Peru’s penguins are in trouble. A super El Niño could worsen things",
+   "link": "https://www.snexplores.org/article/peru-penguins-el-nino-trouble",
+   "date": "2026-11-19",
+   "emoji": "🐧"
+  },
+  {
+   "topic": "AI",
+   "title": "Teen’s new app guards against the rise of villainous AI bots",
+   "link": "https://www.snexplores.org/article/app-guards-against-bad-ai-agents-bots",
+   "date": "2026-05-19",
+   "emoji": "🎓"
+  },
+  {
+   "topic": "Our planet",
+   "title": "Scientists Say: Blood Falls",
+   "link": "https://www.snexplores.org/article/scientists-say-blood-falls-definition-pronunciation",
+   "date": "2026-10-19",
+   "emoji": "🌍"
+  },
+  {
+   "topic": "Science",
+   "title": "Let’s learn about hydrogels",
+   "link": "https://www.snexplores.org/article/lets-learn-about-hydrogels",
+   "date": "2026-10-20",
+   "art": "science-1"
+  },
+  {
+   "topic": "Maths",
+   "title": "A geometric pattern lurks in Chinese money plant leaves",
+   "link": "https://www.snexplores.org/article/plant-leaves-veins-geometric-pattern",
+   "date": "2026-07-27",
+   "emoji": "🔷"
+  },
+  {
+   "topic": "Plants",
+   "title": "Scientists Say: Pollination",
+   "link": "https://www.snexplores.org/article/scientists-say-pollination-definition-pronunciation",
+   "date": "2026-02-23",
+   "emoji": "🐝"
+  },
+  {
+   "topic": "Fossils",
+   "title": "Chicago’s Rat Hole? Science concludes it’s likely not from a rat",
+   "link": "https://www.snexplores.org/article/chicago-rat-hole-likely-squirrel",
+   "date": "2026-02-02",
+   "emoji": "🐭"
+  },
+  {
+   "topic": "Technology",
+   "title": "Pokémon Go players helped build new maps of cities",
+   "link": "https://www.snexplores.org/article/pokemon-go-build-city-maps",
+   "date": "2026-05-19",
+   "emoji": "🎮"
+  },
+  {
+   "topic": "Space",
+   "title": "These clues might point to life on other worlds",
+   "link": "https://www.snexplores.org/article/clues-life-venus-mars",
+   "date": "2026-10-08",
+   "emoji": "👽"
   },
   {
    "topic": "Animals",
    "title": "Ocean cold snaps can imperil sea turtles. Rescuers can help",
    "link": "https://www.snexplores.org/article/cold-sea-turtles-rescue",
    "date": "2026-11-12",
-   "art": "animals-1"
+   "emoji": "🐢"
   },
   {
    "topic": "AI",
@@ -532,51 +529,51 @@
   },
   {
    "topic": "Our planet",
-   "title": "Circular cities go ‘green’ by reusing things over and over again",
-   "link": "https://www.snexplores.org/article/circular-cities-go-green-reuse-recycle",
-   "date": "2026-10-22",
-   "art": "our-planet-1"
+   "title": "2026’s El Niño is record-breaking — and it’s not done yet",
+   "link": "https://www.snexplores.org/article/record-breaking-2026-el-nino",
+   "date": "2026-10-05",
+   "emoji": "🌊"
   },
   {
    "topic": "Science",
    "title": "And the science Nobels for 2026 go to …",
    "link": "https://www.snexplores.org/article/science-nobel-prizes-2026",
    "date": "2026-10-12",
-   "art": "science-1"
+   "emoji": "🏅"
   },
   {
    "topic": "Maths",
    "title": "Scientists Say: Topology",
    "link": "https://www.snexplores.org/article/scientists-say-topology-definition-pronunciation",
    "date": "2026-06-15",
-   "art": "maths-1"
+   "emoji": "🍩"
   },
   {
    "topic": "Plants",
    "title": "You need to eat protein — but the right mix really matters",
    "link": "https://www.snexplores.org/article/how-much-protein-eat-quality-mix",
    "date": "2026-02-12",
-   "art": "plants-1"
+   "emoji": "🫘"
   },
   {
    "topic": "Fossils",
    "title": "Here’s why ammolite gems have a rainbow shimmer",
    "link": "https://www.snexplores.org/article/ammolite-gems-rainbow-shimmer",
    "date": "2026-01-20",
-   "art": "fossils-1"
+   "emoji": "💎"
   },
   {
    "topic": "Technology",
    "title": "Would lip-synching make androids seem less creepy?",
    "link": "https://www.snexplores.org/article/lip-synching-android-robots-uncanny",
    "date": "2026-05-11",
-   "art": "technology-1"
+   "emoji": "💬"
   },
   {
    "topic": "Space",
-   "title": "These clues might point to life on other worlds",
-   "link": "https://www.snexplores.org/article/clues-life-venus-mars",
-   "date": "2026-10-08",
+   "title": "Physicists may have finally glimpsed elusive dark matter",
+   "link": "https://www.snexplores.org/article/lz-find-glimpse-dark-matter",
+   "date": "2026-10-07",
    "art": "space-1"
   },
   {
@@ -584,175 +581,175 @@
    "title": "Seals long ago evolved to hear above the water — and below",
    "link": "https://www.snexplores.org/article/seal-ears-hearing-air-underwater",
    "date": "2026-11-09",
-   "art": "animals-2"
+   "emoji": "🦭"
   },
   {
    "topic": "AI",
    "title": "A new shield could guard AI agents against cyberattacks",
    "link": "https://www.snexplores.org/article/ai-agent-shield-prompt-injection-attack",
    "date": "2026-04-28",
-   "art": "ai-2"
-  },
-  {
-   "topic": "Our planet",
-   "title": "Scientists Say: Blood Falls",
-   "link": "https://www.snexplores.org/article/scientists-say-blood-falls-definition-pronunciation",
-   "date": "2026-10-19",
-   "art": "our-planet-2"
-  },
-  {
-   "topic": "Science",
-   "title": "Scientists Say: Antimatter",
-   "link": "https://www.snexplores.org/article/scientists-say-antimatter-definition-pronunciation",
-   "date": "2026-09-21",
-   "art": "science-2"
-  },
-  {
-   "topic": "Maths",
-   "title": "Brain scans offer clues to why math is harder for some kids",
-   "link": "https://www.snexplores.org/article/kids-brain-learning-math-numbers",
-   "date": "2026-05-01",
-   "art": "maths-2"
-  },
-  {
-   "topic": "Plants",
-   "title": "Yum! Flies swarm to a flower that smells like wounded ants",
-   "link": "https://www.snexplores.org/article/flower-smells-like-wounded-ants",
-   "date": "2026-01-30",
-   "art": "plants-2"
-  },
-  {
-   "topic": "Fossils",
-   "title": "Newfound fossil is not a teen T. rex but a whole new species",
-   "link": "https://www.snexplores.org/article/fossil-new-tyrannosaur-not-t-rex",
-   "date": "2026-01-09",
-   "art": "fossils-2"
-  },
-  {
-   "topic": "Technology",
-   "title": "New polish could turn long nails into touchscreen styluses",
-   "link": "https://www.snexplores.org/article/polish-long-nails-touchscreen-stylus",
-   "date": "2026-05-06",
-   "art": "technology-2"
-  },
-  {
-   "topic": "Space",
-   "title": "Physicists may have finally glimpsed elusive dark matter",
-   "link": "https://www.snexplores.org/article/lz-find-glimpse-dark-matter",
-   "date": "2026-10-07",
-   "art": "space-2"
-  },
-  {
-   "topic": "Animals",
-   "title": "Mystery solved? Why ‘sleeping’ ants suddenly explode with activity",
-   "link": "https://www.snexplores.org/article/ants-sudden-activity-bursts",
-   "date": "2026-11-06",
-   "art": "animals-1"
-  },
-  {
-   "topic": "AI",
-   "title": "Sneaky: AI auto-complete may be shaping our views",
-   "link": "https://www.snexplores.org/article/ai-auto-complete-bias-views",
-   "date": "2026-04-20",
-   "art": "ai-3"
-  },
-  {
-   "topic": "Our planet",
-   "title": "2026’s El Niño is record-breaking — and it’s not done yet",
-   "link": "https://www.snexplores.org/article/record-breaking-2026-el-nino",
-   "date": "2026-10-05",
-   "art": "our-planet-1"
-  },
-  {
-   "topic": "Science",
-   "title": "Finally! How to get a truly random number — and prove it",
-   "link": "https://www.snexplores.org/article/quantum-random-number-generator",
-   "date": "2026-09-15",
-   "art": "science-1"
-  },
-  {
-   "topic": "Maths",
-   "title": "Understanding algorithms — and how to make them work for you",
-   "link": "https://www.snexplores.org/article/how-algorithms-work-online-social",
-   "date": "2026-04-02",
-   "art": "maths-1"
-  },
-  {
-   "topic": "Plants",
-   "title": "Let’s learn about autumn leaves",
-   "link": "https://www.snexplores.org/article/lets-learn-about-autumn-leaves",
-   "date": "2025-11-25",
-   "art": "plants-1"
-  },
-  {
-   "topic": "Fossils",
-   "title": "Fossil teeth reveal some dinos were fussy eaters",
-   "link": "https://www.snexplores.org/article/fossil-teeth-calcium-dinos-fussy-eaters",
-   "date": "2025-10-14",
-   "art": "fossils-1"
-  },
-  {
-   "topic": "Technology",
-   "title": "Scientists Say: Boolean",
-   "link": "https://www.snexplores.org/article/scientists-say-boolean-definition-pronunciation",
-   "date": "2026-05-04",
-   "art": "technology-1"
-  },
-  {
-   "topic": "Space",
-   "title": "AI … in space!",
-   "link": "https://www.snexplores.org/article/ai-space-exploration",
-   "date": "2026-09-28",
-   "art": "space-1"
-  },
-  {
-   "topic": "Animals",
-   "title": "Would growing a big heart make the Grinch strong?",
-   "link": "https://www.snexplores.org/article/grinch-heart-size-grow-strong",
-   "date": "2026-11-03",
-   "art": "animals-2"
-  },
-  {
-   "topic": "AI",
-   "title": "AI can now write working genetic instruction books from scratch",
-   "link": "https://www.snexplores.org/article/ai-generated-virus-genome",
-   "date": "2025-12-22",
-   "art": "ai-4"
+   "emoji": "🛡️"
   },
   {
    "topic": "Our planet",
    "title": "Analyze This: Even as Earth’s oceans warm, one spot has gone cold",
    "link": "https://www.snexplores.org/article/cold-spot-atlantic-ocean-amoc",
    "date": "2026-09-30",
-   "art": "our-planet-2"
+   "emoji": "⛄"
+  },
+  {
+   "topic": "Science",
+   "title": "Scientists Say: Antimatter",
+   "link": "https://www.snexplores.org/article/scientists-say-antimatter-definition-pronunciation",
+   "date": "2026-09-21",
+   "emoji": "⚛️"
+  },
+  {
+   "topic": "Maths",
+   "title": "Brain scans offer clues to why math is harder for some kids",
+   "link": "https://www.snexplores.org/article/kids-brain-learning-math-numbers",
+   "date": "2026-05-01",
+   "emoji": "🧠"
+  },
+  {
+   "topic": "Plants",
+   "title": "Yum! Flies swarm to a flower that smells like wounded ants",
+   "link": "https://www.snexplores.org/article/flower-smells-like-wounded-ants",
+   "date": "2026-01-30",
+   "emoji": "🐜"
+  },
+  {
+   "topic": "Fossils",
+   "title": "Newfound fossil is not a teen T. rex but a whole new species",
+   "link": "https://www.snexplores.org/article/fossil-new-tyrannosaur-not-t-rex",
+   "date": "2026-01-09",
+   "emoji": "🎓"
+  },
+  {
+   "topic": "Technology",
+   "title": "New polish could turn long nails into touchscreen styluses",
+   "link": "https://www.snexplores.org/article/polish-long-nails-touchscreen-stylus",
+   "date": "2026-05-06",
+   "emoji": "💅"
+  },
+  {
+   "topic": "Space",
+   "title": "AI … in space!",
+   "link": "https://www.snexplores.org/article/ai-space-exploration",
+   "date": "2026-09-28",
+   "emoji": "🚀"
+  },
+  {
+   "topic": "Animals",
+   "title": "Mystery solved? Why ‘sleeping’ ants suddenly explode with activity",
+   "link": "https://www.snexplores.org/article/ants-sudden-activity-bursts",
+   "date": "2026-11-06",
+   "emoji": "🐜"
+  },
+  {
+   "topic": "AI",
+   "title": "Sneaky: AI auto-complete may be shaping our views",
+   "link": "https://www.snexplores.org/article/ai-auto-complete-bias-views",
+   "date": "2026-04-20",
+   "art": "ai-2"
+  },
+  {
+   "topic": "Our planet",
+   "title": "Seals helped this oceanographer study the Southern Ocean",
+   "link": "https://www.snexplores.org/article/oceanographer-seals-ocean-climate",
+   "date": "2026-09-23",
+   "emoji": "🦭"
+  },
+  {
+   "topic": "Science",
+   "title": "Finally! How to get a truly random number — and prove it",
+   "link": "https://www.snexplores.org/article/quantum-random-number-generator",
+   "date": "2026-09-15",
+   "emoji": "🎲"
+  },
+  {
+   "topic": "Maths",
+   "title": "Understanding algorithms — and how to make them work for you",
+   "link": "https://www.snexplores.org/article/how-algorithms-work-online-social",
+   "date": "2026-04-02",
+   "emoji": "💻"
+  },
+  {
+   "topic": "Plants",
+   "title": "Let’s learn about autumn leaves",
+   "link": "https://www.snexplores.org/article/lets-learn-about-autumn-leaves",
+   "date": "2025-11-25",
+   "emoji": "🍁"
+  },
+  {
+   "topic": "Fossils",
+   "title": "Fossil teeth reveal some dinos were fussy eaters",
+   "link": "https://www.snexplores.org/article/fossil-teeth-calcium-dinos-fussy-eaters",
+   "date": "2025-10-14",
+   "emoji": "🦕"
+  },
+  {
+   "topic": "Technology",
+   "title": "Scientists Say: Boolean",
+   "link": "https://www.snexplores.org/article/scientists-say-boolean-definition-pronunciation",
+   "date": "2026-05-04",
+   "emoji": "💻"
+  },
+  {
+   "topic": "Space",
+   "title": "Plasma whirlpools on the sun could trigger solar flares",
+   "link": "https://www.snexplores.org/article/plasma-whirlpools-sun-solar-flares",
+   "date": "2026-09-11",
+   "emoji": "☀️"
+  },
+  {
+   "topic": "Animals",
+   "title": "Would growing a big heart make the Grinch strong?",
+   "link": "https://www.snexplores.org/article/grinch-heart-size-grow-strong",
+   "date": "2026-11-03",
+   "emoji": "🎵"
+  },
+  {
+   "topic": "AI",
+   "title": "AI can now write working genetic instruction books from scratch",
+   "link": "https://www.snexplores.org/article/ai-generated-virus-genome",
+   "date": "2025-12-22",
+   "emoji": "💻"
+  },
+  {
+   "topic": "Our planet",
+   "title": "A modern ‘snowball’ Earth? What the movies get wrong",
+   "link": "https://www.snexplores.org/article/snowball-earth-ice-age-movies",
+   "date": "2026-09-17",
+   "emoji": "❄️"
   },
   {
    "topic": "Science",
    "title": "Scientists made clocks from an atomic nucleus",
    "link": "https://www.snexplores.org/article/first-atomic-nuclear-clock",
    "date": "2026-08-05",
-   "art": "science-2"
+   "emoji": "⏰"
   },
   {
    "topic": "Maths",
    "title": "Ancient pottery shows the earliest evidence of humans doing math",
    "link": "https://www.snexplores.org/article/ancient-pottery-earliest-math",
    "date": "2026-03-24",
-   "art": "maths-2"
+   "emoji": "🏺"
   },
   {
    "topic": "Plants",
    "title": "Unlock pinecone secrets with this science activity",
    "link": "https://www.snexplores.org/article/pinecone-temperature-seeds-activity",
    "date": "2025-10-07",
-   "art": "plants-2"
+   "art": "plants-1"
   },
   {
    "topic": "Fossils",
    "title": "New clues about dino speed come from birds strutting through mud",
    "link": "https://www.snexplores.org/article/new-clues-about-dino-speed-come-from-birds-strutting-through-mud",
    "date": "2025-08-22",
-   "art": "fossils-2"
+   "emoji": "🐦"
   },
   {
    "topic": "Technology",
@@ -763,9 +760,9 @@
   },
   {
    "topic": "Space",
-   "title": "Plasma whirlpools on the sun could trigger solar flares",
-   "link": "https://www.snexplores.org/article/plasma-whirlpools-sun-solar-flares",
-   "date": "2026-09-11",
+   "title": "This cosmic oddity blurs the line between planet and moon",
+   "link": "https://www.snexplores.org/article/cosmic-oddity-moon-planet-definition",
+   "date": "2026-08-28",
    "art": "space-2"
   },
   {
@@ -773,139 +770,13 @@
    "title": "Giant sea spiders emit eerie glow deep below the ocean waves",
    "link": "https://www.snexplores.org/article/giant-sea-spiders-emit-eerie-glow",
    "date": "2026-10-30",
-   "art": "animals-1"
+   "emoji": "🕷️"
   },
   {
    "topic": "AI",
    "title": "Teen’s software for spotting AI-generated text just got personal",
    "link": "https://www.snexplores.org/article/ai-generated-text-style-isef",
    "date": "2025-05-15",
-   "art": "ai-1"
-  },
-  {
-   "topic": "Our planet",
-   "title": "Seals helped this oceanographer study the Southern Ocean",
-   "link": "https://www.snexplores.org/article/oceanographer-seals-ocean-climate",
-   "date": "2026-09-23",
-   "art": "our-planet-1"
-  },
-  {
-   "topic": "Science",
-   "title": "Scientists Say: Alloy",
-   "link": "https://www.snexplores.org/article/scientists-say-alloy-definition-pronunciation",
-   "date": "2026-08-03",
-   "art": "science-1"
-  },
-  {
-   "topic": "Maths",
-   "title": "Why do objects shatter the same way? Math solves the mystery",
-   "link": "https://www.snexplores.org/article/how-objects-shatter-math-mystery",
-   "date": "2026-03-13",
-   "art": "maths-1"
-  },
-  {
-   "topic": "Plants",
-   "title": "Potatoes and tomatoes share a surprising history",
-   "link": "https://www.snexplores.org/article/potatoes-origin-tomatoes-breeding",
-   "date": "2025-09-23",
-   "art": "plants-1"
-  },
-  {
-   "topic": "Fossils",
-   "title": "Fungi have been ‘zombifying’ insects for 99 million years",
-   "link": "https://www.snexplores.org/article/fungi-zombie-insects-fossil",
-   "date": "2025-08-18",
-   "art": "fossils-1"
-  },
-  {
-   "topic": "Technology",
-   "title": "Teen engineer finds eco-friendly way to fight harmful algal blooms",
-   "link": "https://www.snexplores.org/article/peroxide-fight-algal-blooms",
-   "date": "2026-04-14",
-   "art": "technology-1"
-  },
-  {
-   "topic": "Space",
-   "title": "This cosmic oddity blurs the line between planet and moon",
-   "link": "https://www.snexplores.org/article/cosmic-oddity-moon-planet-definition",
-   "date": "2026-08-28",
-   "art": "space-1"
-  },
-  {
-   "topic": "Animals",
-   "title": "Scientists Say: Sanguivore",
-   "link": "https://www.snexplores.org/article/scientists-say-sanguivore-definition-pronunciation",
-   "date": "2026-10-26",
-   "art": "animals-2"
-  },
-  {
-   "topic": "AI",
-   "title": "AI, make me a video game",
-   "link": "https://www.snexplores.org/article/ai-make-video-games",
-   "date": "2025-05-15",
-   "art": "ai-2"
-  },
-  {
-   "topic": "Our planet",
-   "title": "A modern ‘snowball’ Earth? What the movies get wrong",
-   "link": "https://www.snexplores.org/article/snowball-earth-ice-age-movies",
-   "date": "2026-09-17",
-   "art": "our-planet-2"
-  },
-  {
-   "topic": "Science",
-   "title": "Analyze This: How sea slugs get their flashy colors",
-   "link": "https://www.snexplores.org/article/how-sea-slugs-get-bright-colors",
-   "date": "2026-07-28",
-   "art": "science-2"
-  },
-  {
-   "topic": "Maths",
-   "title": "Ever wonder where our math symbols came from? Here are their stories",
-   "link": "https://www.snexplores.org/article/where-math-symbols-came-from",
-   "date": "2026-02-19",
-   "art": "maths-2"
-  },
-  {
-   "topic": "Plants",
-   "title": "Uncover leaves’ hidden colors in this science activity",
-   "link": "https://www.snexplores.org/article/fall-leaves-color-hidden-leaf-pigment",
-   "date": "2025-09-02",
-   "art": "plants-2"
-  },
-  {
-   "topic": "Fossils",
-   "title": "North American rhinos once gathered in large, hippo-like herds",
-   "link": "https://www.snexplores.org/article/fossil-american-rhino-herds-nebraska",
-   "date": "2025-07-30",
-   "art": "fossils-2"
-  },
-  {
-   "topic": "Technology",
-   "title": "Backyard leafhoppers inspire next-generation cloaking tech",
-   "link": "https://www.snexplores.org/article/leafhoppers-invisibility-cloaking-tech",
-   "date": "2026-04-13",
-   "art": "technology-2"
-  },
-  {
-   "topic": "Space",
-   "title": "Art helped this astrophysicist make sense of math",
-   "link": "https://www.snexplores.org/article/art-helped-this-astrophysicist-make-sense-of-math",
-   "date": "2026-08-24",
-   "art": "space-2"
-  },
-  {
-   "topic": "Animals",
-   "title": "Your skin’s chemistry may affect which mosquitoes you attract",
-   "link": "https://www.snexplores.org/article/skin-chemistry-attract-mosquito-bites",
-   "date": "2026-10-23",
-   "art": "animals-1"
-  },
-  {
-   "topic": "AI",
-   "title": "DeepSeek pioneers a new way for AI to ‘reason’",
-   "link": "https://www.snexplores.org/article/deepseek-ai-reasoning-agents",
-   "date": "2025-03-19",
    "art": "ai-3"
   },
   {
@@ -913,14 +784,140 @@
    "title": "Are major ocean currents moving to turn Earth into a snowball?",
    "link": "https://www.snexplores.org/article/amoc-ocean-current-weakening",
    "date": "2026-09-17",
-   "art": "our-planet-1"
+   "emoji": "🌋"
+  },
+  {
+   "topic": "Science",
+   "title": "Scientists Say: Alloy",
+   "link": "https://www.snexplores.org/article/scientists-say-alloy-definition-pronunciation",
+   "date": "2026-08-03",
+   "art": "science-2"
+  },
+  {
+   "topic": "Maths",
+   "title": "Why do objects shatter the same way? Math solves the mystery",
+   "link": "https://www.snexplores.org/article/how-objects-shatter-math-mystery",
+   "date": "2026-03-13",
+   "emoji": "🔨"
+  },
+  {
+   "topic": "Plants",
+   "title": "Potatoes and tomatoes share a surprising history",
+   "link": "https://www.snexplores.org/article/potatoes-origin-tomatoes-breeding",
+   "date": "2025-09-23",
+   "emoji": "🍅"
+  },
+  {
+   "topic": "Fossils",
+   "title": "Fungi have been ‘zombifying’ insects for 99 million years",
+   "link": "https://www.snexplores.org/article/fungi-zombie-insects-fossil",
+   "date": "2025-08-18",
+   "emoji": "🪲"
+  },
+  {
+   "topic": "Technology",
+   "title": "Teen engineer finds eco-friendly way to fight harmful algal blooms",
+   "link": "https://www.snexplores.org/article/peroxide-fight-algal-blooms",
+   "date": "2026-04-14",
+   "emoji": "🌿"
+  },
+  {
+   "topic": "Space",
+   "title": "Art helped this astrophysicist make sense of math",
+   "link": "https://www.snexplores.org/article/art-helped-this-astrophysicist-make-sense-of-math",
+   "date": "2026-08-24",
+   "emoji": "🎨"
+  },
+  {
+   "topic": "Animals",
+   "title": "Scientists Say: Sanguivore",
+   "link": "https://www.snexplores.org/article/scientists-say-sanguivore-definition-pronunciation",
+   "date": "2026-10-26",
+   "emoji": "🦊"
+  },
+  {
+   "topic": "AI",
+   "title": "AI, make me a video game",
+   "link": "https://www.snexplores.org/article/ai-make-video-games",
+   "date": "2025-05-15",
+   "art": "ai-4"
+  },
+  {
+   "topic": "Our planet",
+   "title": "Let’s learn about humanmade seismic waves",
+   "link": "https://www.snexplores.org/article/lets-learn-about-human-seismic-waves-taylor-swift",
+   "date": "2026-09-08",
+   "emoji": "🌧"
+  },
+  {
+   "topic": "Science",
+   "title": "Analyze This: How sea slugs get their flashy colors",
+   "link": "https://www.snexplores.org/article/how-sea-slugs-get-bright-colors",
+   "date": "2026-07-28",
+   "emoji": "🐌"
+  },
+  {
+   "topic": "Maths",
+   "title": "Ever wonder where our math symbols came from? Here are their stories",
+   "link": "https://www.snexplores.org/article/where-math-symbols-came-from",
+   "date": "2026-02-19",
+   "emoji": "➗"
+  },
+  {
+   "topic": "Plants",
+   "title": "Uncover leaves’ hidden colors in this science activity",
+   "link": "https://www.snexplores.org/article/fall-leaves-color-hidden-leaf-pigment",
+   "date": "2025-09-02",
+   "emoji": "🎨"
+  },
+  {
+   "topic": "Fossils",
+   "title": "North American rhinos once gathered in large, hippo-like herds",
+   "link": "https://www.snexplores.org/article/fossil-american-rhino-herds-nebraska",
+   "date": "2025-07-30",
+   "emoji": "🦏"
+  },
+  {
+   "topic": "Technology",
+   "title": "Backyard leafhoppers inspire next-generation cloaking tech",
+   "link": "https://www.snexplores.org/article/leafhoppers-invisibility-cloaking-tech",
+   "date": "2026-04-13",
+   "emoji": "🪲"
+  },
+  {
+   "topic": "Space",
+   "title": "‘Superpuff‘ planets are as dense as cotton candy",
+   "link": "https://www.snexplores.org/article/superpuff-planets-dense-as-cotton-candy",
+   "date": "2026-08-10",
+   "emoji": "🍭"
+  },
+  {
+   "topic": "Animals",
+   "title": "Your skin’s chemistry may affect which mosquitoes you attract",
+   "link": "https://www.snexplores.org/article/skin-chemistry-attract-mosquito-bites",
+   "date": "2026-10-23",
+   "emoji": "🦟"
+  },
+  {
+   "topic": "AI",
+   "title": "DeepSeek pioneers a new way for AI to ‘reason’",
+   "link": "https://www.snexplores.org/article/deepseek-ai-reasoning-agents",
+   "date": "2025-03-19",
+   "emoji": "💡"
+  },
+  {
+   "topic": "Our planet",
+   "title": "Scientists Say: Virga",
+   "link": "https://www.snexplores.org/article/scientists-say-virga-definition-pronunciation",
+   "date": "2026-09-07",
+   "emoji": "💧"
   },
   {
    "topic": "Science",
    "title": "Physics explains why gold doesn’t ‘rust’",
    "link": "https://www.snexplores.org/article/why-gold-does-not-rust-physics",
    "date": "2026-07-14",
-   "art": "science-1"
+   "emoji": "🪙"
   },
   {
    "topic": "Maths",
@@ -934,63 +931,63 @@
    "title": "DNA reveals the origin of East Asia’s favorite sweet bean",
    "link": "https://www.snexplores.org/article/sweet-red-adzuki-bean-origin-asia-dna",
    "date": "2025-08-25",
-   "art": "plants-1"
+   "emoji": "🧬"
   },
   {
    "topic": "Fossils",
    "title": "The rear end of this ancient wasp was built like a Venus flytrap",
    "link": "https://www.snexplores.org/article/ancient-wasp-venus-flytrap-rear",
    "date": "2025-06-23",
-   "art": "fossils-1"
+   "emoji": "🏺"
   },
   {
    "topic": "Technology",
    "title": "This Band Aid-like device could let you ‘feel’ the virtual world",
    "link": "https://www.snexplores.org/article/touch-virtual-texture-haptic-device",
    "date": "2026-04-08",
-   "art": "technology-1"
+   "emoji": "🥽"
   },
   {
    "topic": "Space",
-   "title": "‘Superpuff‘ planets are as dense as cotton candy",
-   "link": "https://www.snexplores.org/article/superpuff-planets-dense-as-cotton-candy",
-   "date": "2026-08-10",
-   "art": "space-1"
+   "title": "Scientists Say: Event horizon",
+   "link": "https://www.snexplores.org/article/scientists-say-event-horizon-definition-pronunciation",
+   "date": "2026-07-13",
+   "emoji": "🌠"
   },
   {
    "topic": "Animals",
    "title": "Calls of the wild offer sound guidance for protecting animals",
    "link": "https://www.snexplores.org/article/bioacoustic-animal-sounds-conservation",
    "date": "2026-10-15",
-   "art": "animals-2"
+   "emoji": "🦉"
   },
   {
    "topic": "AI",
    "title": "Want your own AI double? There could be big benefits — and risks",
    "link": "https://www.snexplores.org/article/ai-double-digital-clone-benefits-risks",
    "date": "2025-01-23",
-   "art": "ai-4"
+   "emoji": "💬"
   },
   {
    "topic": "Our planet",
-   "title": "Let’s learn about humanmade seismic waves",
-   "link": "https://www.snexplores.org/article/lets-learn-about-human-seismic-waves-taylor-swift",
-   "date": "2026-09-08",
-   "art": "our-planet-2"
+   "title": "Some sea stars channel light like fiber-optic cables",
+   "link": "https://www.snexplores.org/article/some-sea-stars-channel-light-like-fiber-optic-cables",
+   "date": "2026-08-31",
+   "emoji": "⭐"
   },
   {
    "topic": "Science",
    "title": "Trying to break a photon would create a quantum mess",
    "link": "https://www.snexplores.org/article/break-light-photon-quantum-mess",
    "date": "2026-07-09",
-   "art": "science-2"
+   "emoji": "🔬"
   },
   {
    "topic": "Maths",
    "title": "Fractals describe patterns hidden all around us",
    "link": "https://www.snexplores.org/article/fractals-patterns-all-around",
    "date": "2025-12-18",
-   "art": "maths-2"
+   "emoji": "❄️"
   },
   {
    "topic": "Plants",
@@ -1004,266 +1001,266 @@
    "title": "Could Spinosaurus swim? That would make it a game changer",
    "link": "https://www.snexplores.org/article/spinosaurus-swimming-dinosaur-fossils",
    "date": "2025-05-08",
-   "art": "fossils-2"
+   "emoji": "🦴"
   },
   {
    "topic": "Technology",
    "title": "Scientists Say: Technofossil",
    "link": "https://www.snexplores.org/article/scientists-say-technofossil-definition-pronunciation",
    "date": "2026-04-06",
-   "art": "technology-2"
-  },
-  {
-   "topic": "Space",
-   "title": "Scientists Say: Event horizon",
-   "link": "https://www.snexplores.org/article/scientists-say-event-horizon-definition-pronunciation",
-   "date": "2026-07-13",
-   "art": "space-2"
-  },
-  {
-   "topic": "Animals",
-   "title": "Bees may survive a swim by heading for the dark [COMIC]",
-   "link": "https://www.snexplores.org/article/bees-swim-toward-dark-comic",
-   "date": "2026-10-14",
-   "art": "animals-1"
-  },
-  {
-   "topic": "AI",
-   "title": "Google now adds watermarks to all its AI-generated content",
-   "link": "https://www.snexplores.org/article/google-ai-watermarks",
-   "date": "2024-12-11",
-   "art": "ai-1"
-  },
-  {
-   "topic": "Our planet",
-   "title": "Scientists Say: Virga",
-   "link": "https://www.snexplores.org/article/scientists-say-virga-definition-pronunciation",
-   "date": "2026-09-07",
-   "art": "our-planet-1"
-  },
-  {
-   "topic": "Science",
-   "title": "Mystery solved: Why earthquakes haven’t wrecked Egypt’s Great Pyramid",
-   "link": "https://www.snexplores.org/article/egypt-great-pyramid-resist-earthquake",
-   "date": "2026-06-29",
-   "art": "science-1"
-  },
-  {
-   "topic": "Maths",
-   "title": "Scientists Say: Exponent",
-   "link": "https://www.snexplores.org/article/scientists-say-exponent-definition-pronunciation",
-   "date": "2025-12-09",
-   "art": "maths-1"
-  },
-  {
-   "topic": "Plants",
-   "title": "Eco-friendly sunscreen? That’s bananas!",
-   "link": "https://www.snexplores.org/article/eco-friendly-sunscreen-bananas",
-   "date": "2025-06-04",
-   "art": "plants-1"
-  },
-  {
-   "topic": "Fossils",
-   "title": "Dinosaurs are still alive. Today, we call them birds",
-   "link": "https://www.snexplores.org/article/birds-living-dinosaurs",
-   "date": "2025-03-27",
-   "art": "fossils-1"
-  },
-  {
-   "topic": "Technology",
-   "title": "At least half of U.S. teens use chatbots for homework and more",
-   "link": "https://www.snexplores.org/article/teen-chatbot-use-homework",
-   "date": "2026-04-03",
-   "art": "technology-1"
+   "emoji": "💡"
   },
   {
    "topic": "Space",
    "title": "Analyze This: A rocket reentry spiked metal levels in the atmosphere",
    "link": "https://www.snexplores.org/article/space-junk-metal-pollution-atmosphere",
    "date": "2026-06-24",
-   "art": "space-1"
+   "emoji": "⚛️"
   },
   {
    "topic": "Animals",
-   "title": "Scientists Say: Theropod",
-   "link": "https://www.snexplores.org/article/scientists-say-theropod-definition-pronunciation",
-   "date": "2026-10-12",
-   "art": "animals-2"
+   "title": "Bees may survive a swim by heading for the dark [COMIC]",
+   "link": "https://www.snexplores.org/article/bees-swim-toward-dark-comic",
+   "date": "2026-10-14",
+   "emoji": "🐝"
   },
   {
    "topic": "AI",
-   "title": "Explainer: What is generative AI?",
-   "link": "https://www.snexplores.org/article/what-is-generative-ai-explainer",
-   "date": "2024-10-09",
-   "art": "ai-2"
-  },
-  {
-   "topic": "Our planet",
-   "title": "Some sea stars channel light like fiber-optic cables",
-   "link": "https://www.snexplores.org/article/some-sea-stars-channel-light-like-fiber-optic-cables",
-   "date": "2026-08-31",
-   "art": "our-planet-2"
-  },
-  {
-   "topic": "Science",
-   "title": "Scientists Say: Metal-Organic Framework",
-   "link": "https://www.snexplores.org/article/scientists-say-metal-organic-framework-definition-pronunciation",
-   "date": "2026-05-25",
-   "art": "science-2"
-  },
-  {
-   "topic": "Maths",
-   "title": "Comb-like wings help the tiniest insects swim through ‘syrupy’ air",
-   "link": "https://www.snexplores.org/article/tiny-insects-fly-comb-wings",
-   "date": "2025-10-08",
-   "art": "maths-2"
-  },
-  {
-   "topic": "Plants",
-   "title": "Magnets mimic gravity’s guiding hand for plants growing in space",
-   "link": "https://www.snexplores.org/article/magnets-gravity-plants-in-space",
-   "date": "2025-05-30",
-   "art": "plants-2"
-  },
-  {
-   "topic": "Fossils",
-   "title": "What is a dinosaur?",
-   "link": "https://www.snexplores.org/article/what-is-a-dinosaur",
-   "date": "2025-03-27",
-   "art": "fossils-2"
-  },
-  {
-   "topic": "Technology",
-   "title": "These smart robots are smaller than a grain of salt",
-   "link": "https://www.snexplores.org/article/smallest-autonomous-smart-robots",
-   "date": "2026-03-23",
-   "art": "technology-2"
-  },
-  {
-   "topic": "Space",
-   "title": "Scientists Say: Snow line",
-   "link": "https://www.snexplores.org/article/scientists-say-snow-line-definition-pronunciation",
-   "date": "2026-06-22",
-   "art": "space-2"
-  },
-  {
-   "topic": "Animals",
-   "title": "Anger or fear? Dogs may be able to read it on your face",
-   "link": "https://www.snexplores.org/article/dogs-read-anger-fear-emotion-human-faces",
-   "date": "2026-10-09",
-   "art": "animals-1"
-  },
-  {
-   "topic": "AI",
-   "title": "Two AI trailblazers win the 2024 Nobel Prize in physics",
-   "link": "https://www.snexplores.org/article/ai-machine-learning-physics-2024-nobel",
-   "date": "2024-10-08",
-   "art": "ai-3"
+   "title": "Google now adds watermarks to all its AI-generated content",
+   "link": "https://www.snexplores.org/article/google-ai-watermarks",
+   "date": "2024-12-11",
+   "emoji": "🎨"
   },
   {
    "topic": "Our planet",
    "title": "Meet the world’s biggest waves — and the mysteries behind them",
    "link": "https://www.snexplores.org/article/worlds-biggest-waves-mysteries",
    "date": "2026-08-27",
-   "art": "our-planet-1"
+   "emoji": "🌈"
   },
   {
    "topic": "Science",
-   "title": "Exploding black holes could solve a big cosmic mystery",
-   "link": "https://www.snexplores.org/article/antimatter-exploding-black-holes",
-   "date": "2026-05-21",
-   "art": "science-1"
+   "title": "Mystery solved: Why earthquakes haven’t wrecked Egypt’s Great Pyramid",
+   "link": "https://www.snexplores.org/article/egypt-great-pyramid-resist-earthquake",
+   "date": "2026-06-29",
+   "emoji": "🔺"
   },
   {
    "topic": "Maths",
-   "title": "Physics explains how rose petals get their iconic shape",
-   "link": "https://www.snexplores.org/article/rose-petals-shape-geometry-physics",
-   "date": "2025-09-15",
-   "art": "maths-1"
+   "title": "Scientists Say: Exponent",
+   "link": "https://www.snexplores.org/article/scientists-say-exponent-definition-pronunciation",
+   "date": "2025-12-09",
+   "art": "maths-2"
   },
   {
    "topic": "Plants",
-   "title": "For some trees, acting as lightning rods helps them survive",
-   "link": "https://www.snexplores.org/article/lightning-rod-trees-survival",
-   "date": "2025-05-20",
-   "art": "plants-1"
+   "title": "Eco-friendly sunscreen? That’s bananas!",
+   "link": "https://www.snexplores.org/article/eco-friendly-sunscreen-bananas",
+   "date": "2025-06-04",
+   "emoji": "☀️"
   },
   {
    "topic": "Fossils",
-   "title": "This paleontologist solved a nearly 50-year-old dino mystery",
-   "link": "https://www.snexplores.org/article/paleontologist-arkansas-dinosaur-fossil",
-   "date": "2025-03-26",
-   "art": "fossils-1"
+   "title": "Dinosaurs are still alive. Today, we call them birds",
+   "link": "https://www.snexplores.org/article/birds-living-dinosaurs",
+   "date": "2025-03-27",
+   "emoji": "🐚"
   },
   {
    "topic": "Technology",
-   "title": "This engineer designed a device to make farm work easier",
-   "link": "https://www.snexplores.org/article/engineer-fruit-picking-farm-device",
-   "date": "2026-03-18",
-   "art": "technology-1"
+   "title": "At least half of U.S. teens use chatbots for homework and more",
+   "link": "https://www.snexplores.org/article/teen-chatbot-use-homework",
+   "date": "2026-04-03",
+   "emoji": "🎓"
   },
   {
    "topic": "Space",
-   "title": "Could a storm last forever?",
-   "link": "https://www.snexplores.org/article/forever-storms-zelda-weather",
+   "title": "Scientists Say: Snow line",
+   "link": "https://www.snexplores.org/article/scientists-say-snow-line-definition-pronunciation",
    "date": "2026-06-22",
-   "art": "space-1"
+   "emoji": "❄️"
   },
   {
    "topic": "Animals",
-   "title": "Farting fish and tooting manatees — how some animals use gas",
-   "link": "https://www.snexplores.org/article/animal-farting-fish-manatee-gas",
-   "date": "2026-10-01",
-   "art": "animals-2"
+   "title": "Scientists Say: Theropod",
+   "link": "https://www.snexplores.org/article/scientists-say-theropod-definition-pronunciation",
+   "date": "2026-10-12",
+   "emoji": "🦖"
   },
   {
    "topic": "AI",
-   "title": "The brain of a tiny worm inspired a new type of AI",
-   "link": "https://www.snexplores.org/article/the-brain-of-a-tiny-worm-inspired-a-new-type-of-ai-liquid-neural-network",
-   "date": "2024-09-16",
-   "art": "ai-4"
+   "title": "Explainer: What is generative AI?",
+   "link": "https://www.snexplores.org/article/what-is-generative-ai-explainer",
+   "date": "2024-10-09",
+   "emoji": "🤖"
   },
   {
    "topic": "Our planet",
    "title": "How to lessen your pet’s impacts on the planet",
    "link": "https://www.snexplores.org/article/greener-pets-less-impact-environment",
    "date": "2026-08-20",
-   "art": "our-planet-2"
+   "emoji": "🐶"
+  },
+  {
+   "topic": "Science",
+   "title": "Scientists Say: Metal-Organic Framework",
+   "link": "https://www.snexplores.org/article/scientists-say-metal-organic-framework-definition-pronunciation",
+   "date": "2026-05-25",
+   "emoji": "🧪"
+  },
+  {
+   "topic": "Maths",
+   "title": "Comb-like wings help the tiniest insects swim through ‘syrupy’ air",
+   "link": "https://www.snexplores.org/article/tiny-insects-fly-comb-wings",
+   "date": "2025-10-08",
+   "emoji": "🪲"
+  },
+  {
+   "topic": "Plants",
+   "title": "Magnets mimic gravity’s guiding hand for plants growing in space",
+   "link": "https://www.snexplores.org/article/magnets-gravity-plants-in-space",
+   "date": "2025-05-30",
+   "emoji": "🧲"
+  },
+  {
+   "topic": "Fossils",
+   "title": "What is a dinosaur?",
+   "link": "https://www.snexplores.org/article/what-is-a-dinosaur",
+   "date": "2025-03-27",
+   "emoji": "🪨"
+  },
+  {
+   "topic": "Technology",
+   "title": "These smart robots are smaller than a grain of salt",
+   "link": "https://www.snexplores.org/article/smallest-autonomous-smart-robots",
+   "date": "2026-03-23",
+   "emoji": "🔋"
+  },
+  {
+   "topic": "Space",
+   "title": "Could a storm last forever?",
+   "link": "https://www.snexplores.org/article/forever-storms-zelda-weather",
+   "date": "2026-06-22",
+   "emoji": "🌀"
+  },
+  {
+   "topic": "Animals",
+   "title": "Anger or fear? Dogs may be able to read it on your face",
+   "link": "https://www.snexplores.org/article/dogs-read-anger-fear-emotion-human-faces",
+   "date": "2026-10-09",
+   "emoji": "🐶"
+  },
+  {
+   "topic": "AI",
+   "title": "Two AI trailblazers win the 2024 Nobel Prize in physics",
+   "link": "https://www.snexplores.org/article/ai-machine-learning-physics-2024-nobel",
+   "date": "2024-10-08",
+   "emoji": "🏅"
+  },
+  {
+   "topic": "Our planet",
+   "title": "Scientists Say: Fjord",
+   "link": "https://www.snexplores.org/article/scientists-say-fjord-definition-pronunciation",
+   "date": "2026-07-27",
+   "emoji": "🏝"
+  },
+  {
+   "topic": "Science",
+   "title": "Exploding black holes could solve a big cosmic mystery",
+   "link": "https://www.snexplores.org/article/antimatter-exploding-black-holes",
+   "date": "2026-05-21",
+   "emoji": "🌌"
+  },
+  {
+   "topic": "Maths",
+   "title": "Physics explains how rose petals get their iconic shape",
+   "link": "https://www.snexplores.org/article/rose-petals-shape-geometry-physics",
+   "date": "2025-09-15",
+   "emoji": "🌹"
+  },
+  {
+   "topic": "Plants",
+   "title": "For some trees, acting as lightning rods helps them survive",
+   "link": "https://www.snexplores.org/article/lightning-rod-trees-survival",
+   "date": "2025-05-20",
+   "emoji": "⚡"
+  },
+  {
+   "topic": "Fossils",
+   "title": "This paleontologist solved a nearly 50-year-old dino mystery",
+   "link": "https://www.snexplores.org/article/paleontologist-arkansas-dinosaur-fossil",
+   "date": "2025-03-26",
+   "emoji": "🔍"
+  },
+  {
+   "topic": "Technology",
+   "title": "This engineer designed a device to make farm work easier",
+   "link": "https://www.snexplores.org/article/engineer-fruit-picking-farm-device",
+   "date": "2026-03-18",
+   "emoji": "🚜"
+  },
+  {
+   "topic": "Space",
+   "title": "A small object beyond Pluto may have a thin atmosphere",
+   "link": "https://www.snexplores.org/article/object-beyond-pluto-atmosphere",
+   "date": "2026-06-15",
+   "emoji": "☄️"
+  },
+  {
+   "topic": "Animals",
+   "title": "Farting fish and tooting manatees — how some animals use gas",
+   "link": "https://www.snexplores.org/article/animal-farting-fish-manatee-gas",
+   "date": "2026-10-01",
+   "emoji": "🐟"
+  },
+  {
+   "topic": "AI",
+   "title": "The brain of a tiny worm inspired a new type of AI",
+   "link": "https://www.snexplores.org/article/the-brain-of-a-tiny-worm-inspired-a-new-type-of-ai-liquid-neural-network",
+   "date": "2024-09-16",
+   "emoji": "🤖"
+  },
+  {
+   "topic": "Our planet",
+   "title": "A ‘super’ El Niño appears to be emerging. What’s the big deal?",
+   "link": "https://www.snexplores.org/article/super-el-nino-climate",
+   "date": "2026-07-22",
+   "emoji": "🌍"
   },
   {
    "topic": "Science",
    "title": "Origami research takes top prize at 2026 Regeneron ISEF competition",
    "link": "https://www.snexplores.org/article/2026-regeneron-isef-winners-origami",
    "date": "2026-05-18",
-   "art": "science-2"
+   "emoji": "🦢"
   },
   {
    "topic": "Maths",
    "title": "Scientists Say: Quantitative and Qualitative",
    "link": "https://www.snexplores.org/article/scientists-say-quantitative-and-qualitative-definition-pronunciation",
    "date": "2025-09-15",
-   "art": "maths-2"
+   "emoji": "🔢"
   },
   {
    "topic": "Plants",
    "title": "Let’s learn about plant movement",
    "link": "https://www.snexplores.org/article/lets-learn-about-plant-movement",
    "date": "2025-05-13",
-   "art": "plants-2"
+   "emoji": "🌱"
   },
   {
    "topic": "Fossils",
    "title": "50 years on, Lucy offers lessons for achieving fossil fame",
    "link": "https://www.snexplores.org/article/lucy-fossil-50-years-human-evolution",
    "date": "2024-12-05",
-   "art": "fossils-2"
+   "emoji": "⛏"
   },
   {
    "topic": "Technology",
    "title": "Build your own seismograph with this science activity",
    "link": "https://www.snexplores.org/article/build-seismograph-earthquake",
    "date": "2026-03-09",
-   "art": "technology-2"
+   "emoji": "🌋"
   }
  ]
 }
