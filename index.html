@@ -150,7 +150,7 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 .wl{display:grid;gap:14px}.ph{display:none}
 #sl .card,.pcard{display:grid;grid-template-columns:48px 1fr auto;gap:4px 14px;align-items:center;padding:12px 16px}.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px}#sl .btn,.wl .pact{align-self:center}
 .wl>*>div:nth-child(2){min-width:0;display:grid;gap:1px;justify-items:start}.wl h3{font-size:1.04rem;line-height:1.35}.wl .tag{margin:0;padding:1px 9px;font-size:.74rem}.wl strong{font-size:.9rem;line-height:1.45}#sl .card p,.pcard p{font-size:.86rem;line-height:1.45}.wl .btn{min-height:40px;padding:7px 16px;font-size:.92rem}.wl p:empty{display:none}
-.day{align-self:start;display:grid;justify-items:center;padding:6px 0;border-radius:10px;background:#1d4ed8;color:#fff;font-size:.78rem;font-weight:700;line-height:1.2}.day b{font-size:1.25rem;line-height:1.1}#pl .day{background:#0f766e}.day:empty{visibility:hidden}
+.dcol{align-self:start;display:grid;gap:5px}.wl .dcol .tag{padding:1px 0;text-align:center}.day{display:grid;justify-items:center;padding:6px 0;border-radius:10px;background:#1d4ed8;color:#fff;font-size:.78rem;font-weight:700;line-height:1.2}.day b{font-size:1.25rem;line-height:1.1}#pl .day{background:#0f766e}.day:empty{visibility:hidden}
 .pact{width:auto;flex-direction:column;align-items:stretch;gap:2px}.pact .btn{flex:none}.more{display:grid;place-items:center;min-height:28px;padding:0 6px;color:var(--link);font-weight:700;font-size:.86rem;white-space:nowrap}
 #contact .two{grid-template-columns:.9fr 1.1fr;align-items:center}#contact form{grid-template-columns:1fr 1fr;align-items:end}#contact form>.btn,#contact form>p{grid-column:1/-1}#contact form>p:empty{display:none}
 #contact .visit{grid-template-columns:.9fr 1.1fr;gap:20px 56px;align-items:center;margin-top:36px}#visit{scroll-margin-top:16px}#visit::before{content:"";grid-column:1/-1;height:2px;margin-bottom:16px;border-radius:2px;background:#7c3aed59}.map{min-height:0;height:220px;background:var(--bg)}.map iframe{height:100%}.visit h3{font-size:1.35rem}
@@ -159,7 +159,7 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 #p-sessions{--bp:url(bg-sessions.webp)}#p-events{--bp:url(bg-programmes.webp)}
 #whatson p.none{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:1;margin:0;padding:30px 24px;text-align:center;color:var(--mute);line-height:1.55}.none b{color:var(--ink);font-size:1.12rem}.none span{max-width:40ch}.none .btn{min-height:44px;margin-top:8px;padding:9px 20px}.none .more{min-height:40px}
 /* Long lists scroll inside the card, so the section keeps its length. The shade shows there is more. */
-#sl,#pl{max-height:384px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8b93b0 transparent}#sl:focus-visible,#pl:focus-visible{outline:3px solid var(--blue,#1d4ed8);outline-offset:-3px}
+#sl,#pl{max-height:396px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8b93b0 transparent}#sl:focus-visible,#pl:focus-visible{outline:3px solid var(--blue,#1d4ed8);outline-offset:-3px}
 .wl.below{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),#0004);mask-image:linear-gradient(#000 calc(100% - 34px),#0004)}
 .morebar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;border:0;border-top:1px solid var(--line);font:inherit;font-weight:700;font-size:.95rem;color:#fff;background:#1d4ed8;cursor:pointer}#plm{background:#0f766e}.morebar[hidden]{display:none}.morebar:hover{filter:brightness(1.12)}.morebar:focus-visible{outline:3px solid #fde047;outline-offset:-4px}.morebar.up svg{transform:rotate(180deg)}
 @media(prefers-reduced-motion:no-preference){.morebar:not(.up) svg{animation:nudge 1.6s ease-in-out infinite}}@keyframes nudge{50%{transform:translateY(5px)}}
@@ -437,6 +437,8 @@ let opener=null;
 const registerFor=x=>{const q=i=>document.getElementById(i),f=q('rf');opener=document.activeElement;f.reset();f.elements.eventId.value=x.id;q('rt').textContent='Register for '+x.title;q('rm').textContent='';f.classList.remove('done');f.querySelector('button').disabled=false;q('dlg').showModal();q('dlg').scrollTop=0};
 const asked=(id,open)=>{if(new URLSearchParams(location.search).get('register')===id){history.replaceState(null,'',location.pathname+location.hash);setTimeout(open)}};
 const typeTag=paid=>{const t=document.createElement('span');t.textContent=paid?'Paid':'Free';t.className='tag '+(paid?'is-paid':'is-free');return t};
+// The date box, with the Free or Paid tag below it.
+const dateCol=(date,paid)=>{const d=document.createElement('div');d.className='dcol';d.append(dateBox(date));if(typeof paid==='boolean')d.append(typeTag(paid));return d};
 (()=>{
 const q=i=>document.getElementById(i),f=q('rf'),el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
 async function load(){
@@ -452,9 +454,9 @@ async function load(){
    const b=el(out?'a':'button',s.full?'Full':out?form?'Register now':'Ask us':'Register');b.className='btn';
    if(out){b.href=form||'https://wa.me/919886767729?text='+encodeURIComponent('Hello AS Brain Bright Centre, I would like to join the paid online session: '+s.title+' ('+shortDate(s.date)+').');b.target='_blank';b.rel='noopener'}else b.disabled=s.full;
    if(!out)b.onclick=()=>registerFor(s);
-   const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));if(typeof s.paid==='boolean')ttl.append(typeTag(s.paid));
+   const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));
    i.append(ttl,el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),el('p',[String(s.description||'').trim().split('\n')[0],s.paid?s.fee?'Fee\u00a0₹'+Number(s.fee).toLocaleString('en-IN'):'Ask us for the fee':''].filter(Boolean).join(' · ')));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);
-   c.append(dateBox(s.date),i,act);if(!out&&!s.full)asked(s.id,()=>registerFor(s));return c}));
+   c.append(dateCol(s.date,s.paid),i,act);if(!out&&!s.full)asked(s.id,()=>registerFor(s));return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
 f.onsubmit=async e=>{
@@ -484,9 +486,9 @@ load();
   comingUp(list.map(p=>({href:page(p),title:p.title,when:p.dates+(p.lastDate?', register by '+p.lastDate:'')})));
   q('pl').replaceChildren(...list.map(p=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
-   const top=el('div','','ttl');top.append(t);if(typeof p.paid==='boolean')top.append(typeTag(p.paid));
+   const top=el('div','','ttl');top.append(t);
    i.append(top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),el('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,p.fee?'Fee\u00a0₹'+Number(p.fee).toLocaleString('en-IN'):p.paid?'Ask us for the fee':'Free',p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
-   c.append(dateBox(p.dates),i,act);
+   c.append(dateCol(p.dates,p.paid),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
    else if(p.paid===false){const b=el('button','Register','btn');b.type='button';b.setAttribute('aria-label','Register for '+p.title);b.onclick=()=>registerFor(p);act.prepend(b);asked(p.id,()=>registerFor(p))}
    return c}));
