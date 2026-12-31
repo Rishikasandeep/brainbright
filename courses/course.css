@@ -52,3 +52,12 @@ footer{background:#17153d;color:#d7dcf0;padding:24px 0;font-size:.9rem}footer .w
 @media(prefers-reduced-motion:reduce){.mods summary::after{transition:none}}
 .sudoku{display:grid;grid-template-columns:repeat(4,1fr);width:184px;margin:16px 0;border:3px solid #101a33;border-radius:8px;overflow:hidden}.sudoku>*{display:grid;place-items:center;aspect-ratio:1;border:1px solid #b9c1d6;font:700 1.25rem 'Plus Jakarta Sans',sans-serif}.sudoku b{background:#fcd34d}.sudoku>:nth-child(4n+2){border-right:3px solid #101a33}.sudoku>:nth-child(n+5):nth-child(-n+8){border-bottom:3px solid #101a33}
 .board{display:grid;grid-template-columns:repeat(5,1fr);width:190px;margin:16px 0;border:3px solid #5b3413;border-radius:8px;overflow:hidden}.board>*{display:grid;place-items:center;aspect-ratio:1;background:#f3e0c2}.board>:nth-child(even){background:#c08a55}.board b{font-size:1.7rem;line-height:1;font-weight:400}.board .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:#1e1b4b}
+/* Phone menu and quick contact bar */
+.mnav,.quick{display:none}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;display:grid;place-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:.95rem}.mnav summary::-webkit-details-marker{display:none}
+.mnav div{position:absolute;left:0;right:0;top:100%;padding:8px 20px 16px;background:var(--bg);box-shadow:0 14px 24px #1e1b4b26}.mnav div a{display:block;padding:12px 0}
+@media(max-width:860px){.mnav{display:block;margin-left:8px}}
+@media(max-width:560px){header .btn{display:none}
+.quick{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+.quick a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0f766e;color:#fff;font-size:1.4rem;box-shadow:0 8px 20px #0000002e}.quick .demo{width:auto;border-radius:999px;background:#b45309;font-size:1rem;font-weight:700;text-decoration:none}.quick svg{height:1em;width:1.25em}
+body:has(.quick) footer{padding-bottom:88px}}
