@@ -74,7 +74,7 @@ article:hover{border-color:var(--c)}article .ic,.why .ic{background:var(--c);col
 article .in a{color:var(--link)}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:40px;padding:5px 14px}.hero .eyebrow{background:#ffffff1f;border-color:#ffffff40}
 h2{text-wrap:balance}
-#courses{background:linear-gradient(180deg,#f59e0b12,transparent 45%)}#sessions{background:linear-gradient(135deg,#1d4ed81a,#7c3aed1f)}#testimonials{background:linear-gradient(135deg,#ec48991a,#f59e0b1f)}#contact{background:linear-gradient(135deg,#06b6d41a,#7c3aed14)}
+#courses{background:linear-gradient(180deg,#f59e0b12,transparent 45%)}#testimonials{background:linear-gradient(135deg,#ec48991a,#f59e0b1f)}#contact{background:linear-gradient(135deg,#06b6d41a,#7c3aed14)}
 .q{font-size:1.8rem;color:#db2777}
 .steps li:nth-child(2)::before{background:#0f766e;color:#fff}.steps li:nth-child(3)::before{background:#7c3aed;color:#fff}
 
@@ -99,7 +99,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 #dx{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
 #dlg form{border:0;border-radius:0;box-shadow:none;padding:18px 20px 24px;gap:12px}
 #rf.done label,#rf.done .btn{display:none}#rf.done #rm{font-size:1.15rem;font-weight:700;text-align:center;padding:16px 0}
-#events{background:linear-gradient(135deg,#0f766e1a,#f59e0b1a)}#ps{color:var(--mute);margin-bottom:16px}#ps:empty{display:none}
+#ps{color:var(--mute);margin-bottom:16px}#ps:empty{display:none}
 .nc{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 2px #101a330a,0 6px 20px #101a330d}.nc.c8{--c:#4338ca}.nc{overflow:hidden}.nc img{display:block;width:calc(100% + 44px);max-width:none;height:auto;aspect-ratio:320/170;object-fit:cover;margin:-22px -22px 2px;background:var(--c)}.nt{align-self:flex-start;background:var(--c);color:#fff;font-size:.82rem;font-weight:700;border-radius:20px;padding:4px 12px}.nc h3{font-size:1.05rem;line-height:1.4}.nc p{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--mute);font-size:.86rem}.nc time{font-weight:600}.nc small{flex-basis:100%;font-size:.76rem}.gbar.topics{flex-wrap:nowrap}.gbar.topics .chips{min-width:0}.gbar.topics .chips button{padding:9px 14px}.gbar.topics .arrows{flex:none}@media(max-width:1179px){.gbar.topics{flex-direction:column;align-items:stretch}.gbar.topics .arrows{align-self:flex-end}}@media(max-width:560px){.gbar.topics .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:4px 20px 8px;scrollbar-width:none}.gbar.topics .chips button{flex:none;padding:9px 14px}}.nc a{color:inherit;text-decoration:none}.nc a::after{content:"";position:absolute;inset:0;border-radius:16px}.nc a:hover{text-decoration:underline}.nc a:focus-visible{outline:none}.nc a:focus-visible::after{outline:3px solid var(--link);outline-offset:-3px}#news .head{margin-bottom:20px}
 .pcard{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:26px;min-width:0}.pcard p{white-space:pre-line;color:var(--mute)}
 .tag{background:#0f766e;color:#fff;border-radius:40px;padding:3px 12px;font-size:.8rem;font-weight:700}
@@ -130,6 +130,33 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 .cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
 </style>
 <link rel="stylesheet" href="site.css?v=7">
+<style>
+/* Homepage layout: keeps the page short. Loaded after site.css so it can adjust the shared cards. */
+section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
+#whatson{position:relative;background:linear-gradient(135deg,#1d4ed81a,#7c3aed1f)}.spot{position:absolute;inset:0;pointer-events:none}#whatson .w{position:relative}
+.tabs{display:inline-flex;gap:4px;padding:5px;margin-bottom:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.tabs button{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:none;color:var(--ink);font:700 1rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}.tabs button:hover{color:var(--link)}.tabs button[aria-selected=true]{background:#312e81;color:#fff}
+.tabs span{min-width:24px;padding:1px 7px;border-radius:20px;background:var(--soft);color:var(--ink);font-size:.82rem;text-align:center}.tabs span:empty{display:none}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wl>:only-child{grid-column:1/-1}
+#sl .card,.pcard{display:grid;grid-template-columns:64px 1fr auto;gap:4px 18px;align-items:start;padding:18px}#sl .btn,.wl .pact{align-self:center}
+.wl>*>div:nth-child(2){min-width:0;display:grid;gap:3px;justify-items:start}.wl h3{font-size:1.1rem}.wl .tag{margin-bottom:5px}.wl strong{font-size:.95rem}#sl .card p,.pcard p{font-size:.92rem;line-height:1.5}.wl p:empty{display:none}
+.day{align-self:start;display:grid;justify-items:center;padding:9px 0 8px;border-radius:12px;background:#1d4ed8;color:#fff;font-size:.86rem;font-weight:700;line-height:1.2}.day b{font-size:1.5rem;line-height:1.1}#pl .day{background:#0f766e}.day:empty{visibility:hidden}
+.pact{width:auto;flex-direction:column;align-items:stretch;gap:4px}.pact .btn{flex:none}.more{display:grid;place-items:center;min-height:40px;padding:0 8px;color:var(--link);font-weight:700;font-size:.95rem;white-space:nowrap}
+#contact .two{grid-template-columns:.9fr 1.1fr;align-items:center}#contact form{grid-template-columns:1fr 1fr;align-items:end}#contact form>.btn,#contact form>p{grid-column:1/-1}#contact form>p:empty{display:none}
+#contact .visit{grid-template-columns:.9fr 1.1fr;gap:20px 56px;align-items:center;margin-top:32px}#visit{scroll-margin-top:16px}.map{min-height:0;height:220px;background:var(--bg)}.map iframe{height:100%}.visit h3{font-size:1.35rem}
+.tpmore,.faqmore{display:none;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--link);font:700 .98rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+@media(max-width:980px){.wl,#contact .two,#contact .visit{grid-template-columns:1fr}#contact .two{gap:26px}}
+@media(max-width:760px){.faq-cols.short details:nth-of-type(n+5),.faq-cols.short>div:last-child details{display:none}.faqmore{display:block}}
+@media(max-width:560px){
+#home .tiles{display:none}
+.tabs{display:flex}.tabs button{flex:1 0 auto;justify-content:center;gap:6px;padding:8px 5px;font-size:.86rem;white-space:nowrap}.tabs svg{display:none}
+#sl .card,.pcard{grid-template-columns:54px 1fr;gap:12px 14px;padding:16px;align-items:start}#sl .btn,.pact{grid-column:2}#sl .btn{justify-self:start}.pact{flex-direction:row;align-items:center;gap:8px}.wl .btn{min-height:44px;padding:9px 20px}
+#contact form{grid-template-columns:1fr}.map{height:200px}
+#courses .g{grid-template-columns:1fr 1fr;gap:10px}#courses article{flex-direction:column;gap:10px;padding:14px}#courses .ic{width:40px;height:40px}#courses .in>p,#courses .cl2 a:first-child{display:none}#courses .in{gap:2px;width:100%;justify-content:space-between}#courses h3{font-size:1rem}#courses h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}#courses .cl2{position:relative;z-index:1}#courses .cl2 a{min-height:44px;display:flex;align-items:center}
+.tpmore{display:block;grid-column:1/-1}.tp{grid-template:"photo name" auto "bio bio" auto "info info" auto "more more" auto/104px 1fr}.tpmore{grid-area:more}
+.tp.short .tp-bio p:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tp.short .tpquote,.tp.short .info{display:none}
+}
+</style>
 <script src="site.js?v=5" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -157,12 +184,16 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 <p class="tpnote">Sample details: to be confirmed</p></div>
 <div class="tp-bio"><p>Sneha believes children learn best when they feel relaxed and curious. She keeps her lessons hands-on, with short activities, regular practice and plenty of encouragement. She started the centre to help every child build strong skills and the confidence to use them.</p>
 <p class="tpquote">“Every child can shine with a little patience and practice.”</p></div>
+<button type="button" class="tpmore" hidden>Read more</button>
 <dl class="info"><dt>Qualification</dt><dd>M.Sc. Mathematics, B.Ed.</dd><dt>Experience</dt><dd>10 years of teaching</dd><dt>Teaches</dt><dd>Vedic Maths, English Grammar and Cursive Handwriting</dd><dt>Languages</dt><dd>English, Kannada and Hindi</dd><dt>Age groups</dt><dd>6 to 15 years</dd><dt>Class size</dt><dd>Up to 8 children per batch</dd><dt>Class mode</dt><dd>Online and at the centre</dd><dt>Enjoys</dt><dd>Calligraphy, puzzles and storytelling</dd></dl>
 </div></div></section>
 <section id="gallery"><div class="w"><div class="head"><span class="eyebrow">Photos and videos</span><h2>Performances &amp; Events</h2><p id="gn"></p></div>
 <div class="gbar"><div class="chips" id="gf"><button data-k="" aria-pressed="true">All</button><button data-k="performance" aria-pressed="false">Performances</button><button data-k="event" aria-pressed="false">Events</button><button data-k="class" aria-pressed="false">Classes</button></div><div class="arrows" data-row="gl" hidden><span></span><button type="button" aria-label="Previous photos and videos"></button><button type="button" aria-label="Next photos and videos"></button></div></div>
 <div class="row4" id="gl" role="region" aria-label="Photos and videos" tabindex="0"></div></div></section>
-<section id="sessions" class="soft"><div class="w"><div class="head"><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128 0c17.7 0 32 14.3 32 32V64H288V32c0-17.7 14.3-32 32-32s32 14.3 32 32V64h48c26.5 0 48 21.5 48 48v48H0V112C0 85.5 21.5 64 48 64H96V32c0-17.7 14.3-32 32-32zM0 192H448V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V192zm64 80v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm128 0v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H208c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H336zM64 400v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H208zm112 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H336c-8.8 0-16 7.2-16 16z"/></svg> Register online</span><h2>Upcoming Online Sessions</h2><p>Pick a session and register. Details are sent to your email.</p></div><p id="ss" aria-live="polite">Loading sessions…</p><div class="g" id="sl"></div>
+<section id="whatson"><span id="sessions" class="spot"></span><span id="events" class="spot"></span><div class="w"><div class="head"><span class="eyebrow">Learn, Play and Compete</span><h2>What’s On</h2><p>Join a live online session, or register for a camp, exam or activity.</p></div>
+<div class="tabs" role="tablist" aria-label="What’s On"><button type="button" role="tab" id="t-sessions" aria-controls="p-sessions" aria-selected="true"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128 0c17.7 0 32 14.3 32 32V64H288V32c0-17.7 14.3-32 32-32s32 14.3 32 32V64h48c26.5 0 48 21.5 48 48v48H0V112C0 85.5 21.5 64 48 64H96V32c0-17.7 14.3-32 32-32zM0 192H448V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V192zm64 80v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm128 0v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H208c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V272c0-8.8-7.2-16-16-16H336zM64 400v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H208zm112 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16V400c0-8.8-7.2-16-16-16H336c-8.8 0-16 7.2-16 16z"/></svg> Online Sessions <span></span></button><button type="button" role="tab" id="t-events" aria-controls="p-events" aria-selected="false" tabindex="-1"><svg class="svg-inline--fa" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M400 0H176c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8H24C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9H192c-17.7 0-32 14.3-32 32s14.3 32 32 32H384c17.7 0 32-14.3 32-32s-14.3-32-32-32H357.9C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24H446.4c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112h84.4c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6h84.4c-5.1 66.3-31.1 111.2-63 142.3z"/></svg> Camps and Exams <span></span></button></div>
+<div id="p-sessions" role="tabpanel" aria-labelledby="t-sessions"><p id="ss" aria-live="polite">Loading sessions…</p><div class="wl" id="sl"></div></div>
+<div id="p-events" role="tabpanel" aria-labelledby="t-events" hidden><p id="ps" aria-live="polite">Loading events…</p><div class="wl" id="pl"></div></div>
 <dialog id="dlg" aria-labelledby="rt"><div class="dhead"><h3 id="rt"></h3><button type="button" id="dx" aria-label="Close">&times;</button></div><form id="rf"><input type="hidden" name="eventId">
 <label>Parent name<input name="parent" autocomplete="name" required maxlength="80"></label>
 <label>Student name<input name="student" required maxlength="80"></label>
@@ -173,21 +204,9 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 <label class="check"><input type="checkbox" required>I am the parent or guardian (or an adult registering myself) and agree to receive details of this session by email and WhatsApp.</label>
 <a class="linkbtn" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
 <button class="btn">Register</button><p id="rm" role="status"></p></form></dialog></div></section>
-<section id="events"><div class="w"><div class="head"><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M400 0H176c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8H24C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9H192c-17.7 0-32 14.3-32 32s14.3 32 32 32H384c17.7 0 32-14.3 32-32s-14.3-32-32-32H357.9C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24H446.4c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112h84.4c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6h84.4c-5.1 66.3-31.1 111.2-63 142.3z"/></svg> Learn, Play and Compete</span><h2>Events and Programmes</h2><p>Summer camps, test exams and other activities. Open an event for full details, or press Register to go straight to the form.</p></div><p id="ps" aria-live="polite">Loading events…</p><div class="g" id="pl"></div></div></section>
 <section id="faq" class="soft" aria-labelledby="fq"><div class="w faq"><div class="head"><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM169.8 165.3c7.9-22.3 29.1-37.3 52.8-37.3h58.3c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24V250.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1H222.6c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg> Help</span><h2 id="fq">Frequently Asked Questions</h2></div>
-<div class="faq-cols"><div><details><summary>What age can join?</summary><p>Children aged 6 and above.</p></details><details><summary>Are classes online?</summary><p>Yes. Both live online and in-centre classes are available.</p></details><details><summary>Is study material provided?</summary><p>Yes, worksheets, practice books and guides are included.</p></details><details><summary>Where is the centre?</summary><p>“Adi’s Villa” # 50, 1st Main Road, KEB Road, Ittamadu, BSK 3rd Stage, Bengaluru 560 085.</p></details><details><summary>Can we try a class first?</summary><p>Yes. Use Book a Free Demo and we will contact you.</p></details></div>
-<div><details><summary>How do I register for an online session?</summary><p>Choose it under Upcoming Online Sessions and press Register. The details are sent to your email, so check your spam folder too.</p></details><details><summary>When is a camp or exam registration confirmed?</summary><p>After we have checked your payment. We then email your confirmation.</p></details><details><summary>What is needed for online classes?</summary><p>A phone, tablet or computer with an internet connection.</p></details><details><summary>What are the fees and timings?</summary><p>Call or WhatsApp +91 98867 67729 for current details.</p></details><a class="faq-ask" href="https://wa.me/919886767729?text=Hello%20AS%20Brain%20Bright%20Centre%2C%20I%20have%20a%20question%3A%20" target="_blank" rel="noopener">Have another question? Ask us on WhatsApp</a></div></div></div></section>
-<section id="contact"><div class="w two"><div><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></svg> Admissions</span><h2>Contact Us</h2><p style="margin-top:12px">Send an enquiry, or call or WhatsApp <a href="tel:+919886767729">+91 98867 67729</a>.</p>
-<ol class="steps"><li><strong>Send an enquiry</strong><span>Use the form, call or WhatsApp.</span></li><li><strong>Attend a free demo</strong><span>Online or at the centre.</span></li><li><strong>Join a batch</strong><span>Ask us about timings and fees.</span></li></ol></div><form id="f">
-<label>Student name<input id="sn" required></label>
-<label>Parent phone or WhatsApp<input id="ph" type="tel" autocomplete="tel" required></label>
-<label>Course<select id="co"><option>Vedic Maths</option><option>Brain Quest (GK)</option><option>English Grammar</option><option>Cursive Handwriting</option><option>Brush Pen Calligraphy</option><option>Rubik’s Cube</option><option>Sudoku</option><option>Phonics</option></select></label>
-<label>Class mode<select id="mo"><option>Offline (in centre)</option><option>Live online</option></select></label>
-<button class="btn"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></svg>&nbsp; Submit Enquiry</button>
-<input class="trap" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<p>We use these details only to respond to you. <a class="linkbtn" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
-<p id="es" role="status"></p>
-</form></div></section>
+<div class="faq-cols"><div><details><summary>What age can join?</summary><p>Children aged 6 and above.</p></details><details><summary>Are classes online?</summary><p>Yes. Both live online and in-centre classes are available.</p></details><details><summary>Is study material provided?</summary><p>Yes, worksheets, practice books and guides are included.</p></details><details><summary>Where is the centre?</summary><p>“Adi’s Villa” # 50, 1st Main Road, KEB Road, Ittamadu, BSK 3rd Stage, Bengaluru 560 085.</p></details><details><summary>Can we try a class first?</summary><p>Yes. Use Book a Free Demo and we will contact you.</p></details><button type="button" class="faqmore" hidden>Show all questions</button></div>
+<div><details><summary>How do I register for an online session?</summary><p>Open What’s On, choose it under Online Sessions and press Register. The details are sent to your email, so check your spam folder too.</p></details><details><summary>When is a camp or exam registration confirmed?</summary><p>After we have checked your payment. We then email your confirmation.</p></details><details><summary>What is needed for online classes?</summary><p>A phone, tablet or computer with an internet connection.</p></details><details><summary>What are the fees and timings?</summary><p>Call or WhatsApp +91 98867 67729 for current details.</p></details><a class="faq-ask" href="https://wa.me/919886767729?text=Hello%20AS%20Brain%20Bright%20Centre%2C%20I%20have%20a%20question%3A%20" target="_blank" rel="noopener">Have another question? Ask us on WhatsApp</a></div></div></div></section>
 <!-- KIDS NEWS: the headlines come from news.json, which GitHub refreshes once a day (see .github/workflows/news.yml). The ones below show if that file cannot be reached. -->
 <section id="news"><div class="w"><div class="head"><span class="eyebrow">Beyond the classroom</span><h2>News for Curious Kids</h2><p>Choose a topic and tap a story to read it on its own website. Best for ages 9 and above.</p></div>
 <div class="gbar topics"><div class="chips" id="nf" role="group" aria-label="News topics"><button type="button" data-t="" aria-pressed="true">All</button><button type="button" data-t="AI" aria-pressed="false">AI</button><button type="button" data-t="Space" aria-pressed="false">Space</button><button type="button" data-t="Animals" aria-pressed="false">Animals</button><button type="button" data-t="Science" aria-pressed="false">Science</button><button type="button" data-t="Our planet" aria-pressed="false">Our planet</button><button type="button" data-t="Plants" aria-pressed="false">Plants</button><button type="button" data-t="Fossils" aria-pressed="false">Fossils</button><button type="button" data-t="Technology" aria-pressed="false">Technology</button><button type="button" data-t="Maths" aria-pressed="false">Maths</button></div><div class="arrows" data-row="nl" hidden><span></span><button type="button" aria-label="Previous stories"></button><button type="button" aria-label="Next stories"></button></div></div>
@@ -275,7 +294,18 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 </div>
 <div class="rev-ask"><div><h3>Is your child learning with us?</h3><p>Tell other parents how it is going. We ask before we publish any review.</p></div><a class="btn" href="https://wa.me/919886767729?text=Hello%20AS%20Brain%20Bright%20Centre%2C%20I%20would%20like%20to%20share%20a%20review.%0A%0ACourse%3A%20%0AMy%20child%E2%80%99s%20age%3A%20%0AMy%20review%3A%20%0A%0AYou%20may%20show%20this%20on%20your%20website%20without%20our%20names%3A%20Yes%20/%20No" target="_blank" rel="noopener"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg> Share your review</a></div>
 </div></section>
-<section id="visit" aria-labelledby="vh"><div class="w visit"><div><h2 id="vh">Visit Our Centre</h2><p>“Adi’s Villa” # 50, 1st Main Road, KEB Road, Ittamadu, BSK 3rd Stage, Bengaluru 560 085</p><p id="hours" hidden></p><p><a href="https://www.google.com/maps/search/?api=1&query=AS%20Brain%20Bright%20Centre%2C%2050%2C%201st%20Main%20Road%2C%20KEB%20Road%2C%20Ittamadu%2C%20BSK%203rd%20Stage%2C%20Bengaluru%20560%20085" target="_blank" rel="noopener">Open in Google Maps</a></p></div><div class="map" id="map"><iframe title="Map to AS Brain Bright Centre" src="https://www.google.com/maps?output=embed&amp;q=50%2C%201st%20Main%20Road%2C%20KEB%20Road%2C%20Ittamadu%2C%20BSK%203rd%20Stage%2C%20Bengaluru%20560085" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
+<section id="contact"><div class="w two"><div><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></svg> Admissions</span><h2>Contact Us</h2><p style="margin-top:12px">Send an enquiry, or call or WhatsApp <a href="tel:+919886767729">+91 98867 67729</a>.</p>
+<ol class="steps"><li><strong>Send an enquiry</strong><span>Use the form, call or WhatsApp.</span></li><li><strong>Attend a free demo</strong><span>Online or at the centre.</span></li><li><strong>Join a batch</strong><span>Ask us about timings and fees.</span></li></ol></div><form id="f">
+<label>Student name<input id="sn" required></label>
+<label>Parent phone or WhatsApp<input id="ph" type="tel" autocomplete="tel" required></label>
+<label>Course<select id="co"><option>Vedic Maths</option><option>Brain Quest (GK)</option><option>English Grammar</option><option>Cursive Handwriting</option><option>Brush Pen Calligraphy</option><option>Rubik’s Cube</option><option>Sudoku</option><option>Phonics</option></select></label>
+<label>Class mode<select id="mo"><option>Offline (in centre)</option><option>Live online</option></select></label>
+<button class="btn"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480V396.4c0-4 1.5-7.8 4.2-10.7L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></svg>&nbsp; Submit Enquiry</button>
+<input class="trap" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p>We use these details only to respond to you. <a class="linkbtn" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+<p id="es" role="status"></p>
+</form></div>
+<div class="w visit" id="visit" role="group" aria-labelledby="vh"><div><h3 id="vh">Visit Our Centre</h3><p>“Adi’s Villa” # 50, 1st Main Road, KEB Road, Ittamadu, BSK 3rd Stage, Bengaluru 560 085</p><p id="hours" hidden></p><p><a href="https://www.google.com/maps/search/?api=1&query=AS%20Brain%20Bright%20Centre%2C%2050%2C%201st%20Main%20Road%2C%20KEB%20Road%2C%20Ittamadu%2C%20BSK%203rd%20Stage%2C%20Bengaluru%20560%20085" target="_blank" rel="noopener">Open in Google Maps</a></p></div><div class="map" id="map"><iframe title="Map to AS Brain Bright Centre" src="https://www.google.com/maps?output=embed&amp;q=50%2C%201st%20Main%20Road%2C%20KEB%20Road%2C%20Ittamadu%2C%20BSK%203rd%20Stage%2C%20Bengaluru%20560085" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
 </main>
 <footer class="sf"><div class="w"><div class="sf-cols">
 <div><div class="sf-brand"><img class="lg" src="courses/logo.jpeg" width="46" height="46" alt="">AS Brain Bright Centre</div>
@@ -304,7 +334,7 @@ $('f').onsubmit=async e=>{
 $('filter').onclick=e=>{const f=e.target.dataset.f;if(f==null)return;[...$('filter').children].forEach(b=>b.setAttribute('aria-pressed',b==e.target));document.querySelectorAll('article').forEach(a=>a.hidden=!!f&&a.dataset.g!=f)};
 const links=[...document.querySelectorAll('.sh-nav>a')];
 addEventListener('scroll',()=>{const d=document.documentElement,y=scrollY;$('bar').style.width=100*y/(d.scrollHeight-innerHeight)+'%';$('top').hidden=y<600;
-links.forEach(a=>{const r=document.querySelector(a.hash)?.getBoundingClientRect();if(!r)return;r.top<200&&r.bottom>200?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})},{passive:true});
+links.forEach(a=>{const r=document.querySelector(a.hash)?.getBoundingClientRect();if(!r)return;r.top<200&&r.bottom>200&&document.getElementById('t-'+a.hash.slice(1))?.getAttribute('aria-selected')!=='false'?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})},{passive:true});
 $('top').onclick=()=>scrollTo({top:0});
 </script>
 <script>
@@ -317,7 +347,7 @@ const API_URL='https://script.google.com/macros/s/AKfycbz9UfbB3-urGLymUvsMvm1CsG
  ['wheel','touchstart','pointerdown','keydown'].forEach(t=>addEventListener(t,()=>target=null,{passive:true,capture:true}));
  addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l)aim(l.hash)});
  const o=new ResizeObserver(()=>{if(target&&performance.now()<until)target.scrollIntoView()});
- ['sl','pl','rv'].forEach(i=>o.observe(document.getElementById(i)));
+ o.observe(document.querySelector('main'));
 })();
 // "Coming up" strip under the menu. It shows a general message while the sheet loads, and hides if there are no open events.
 const comingUp=(()=>{
@@ -341,6 +371,18 @@ const comingUp=(()=>{
  calm.addEventListener('change',draw);document.fonts?.ready.then(draw);
  return list=>{all=list;box.hidden=!list.length;draw()};
 })();
+// What's On: two tabs. Links to #sessions or #events, from any page, open the matching tab. The counts come from the sheet.
+const whatsOn=(()=>{
+ const tabs=['sessions','events'].map(n=>document.getElementById('t-'+n)),count={};let chosen=false;
+ const open=(t,mine)=>{if(mine)chosen=true;tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});dispatchEvent(new Event('scroll'))};
+ const from=hash=>{const t=tabs.find(x=>'#'+x.id.slice(2)===hash);if(t)open(t,true)};
+ tabs.forEach((t,i)=>{t.onclick=()=>open(t,true);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();open(tabs[1-i],true);tabs[1-i].focus()}}});
+ addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l)from(l.hash)},true);addEventListener('hashchange',()=>from(location.hash));from(location.hash);
+ return (name,n)=>{count[name]=n;document.querySelector('#t-'+name+' span').textContent=n?n:'';if(!chosen&&count.sessions===0&&count.events)open(tabs[1])};
+})();
+// The day and month from a date such as "Thursday, 7 January 2027", for the coloured date box
+const dateBox=t=>{const m=String(t||'').match(/(\d{1,2})\s+([A-Za-z]{3})/),d=document.createElement('div'),b=document.createElement('b');d.className='day';d.setAttribute('aria-hidden','true');if(m){b.textContent=m[1];d.append(b,m[2])}return d};
+const together=t=>String(t||'').trim().replace(/\s+/g,'\u00a0'); // keeps a time on one line
 const noIST=t=>String(t||'').replace(/\s*\(?ist\)?\s*$/i,''); // the site adds IST itself
 (()=>{
 const q=i=>document.getElementById(i),f=q('rf'),el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
@@ -348,12 +390,13 @@ async function load(){
  if(!API_URL){q('ss').textContent='No events are being conducted at this time.';return}
  try{
   const list=await (await fetch(API_URL)).json();
+  whatsOn('sessions',list.length);
   q('ss').textContent=list.length?'':'No events are being conducted at this time.';
   q('sl').replaceChildren(...list.map(s=>{
    const c=el('div','');c.className='card';
    const b=el('button',s.full?'Session full':'Register');b.className='btn';b.disabled=s.full;
    b.onclick=()=>{f.reset();f.elements.eventId.value=s.id;q('rt').textContent='Register for '+s.title;q('rm').textContent='';f.classList.remove('done');f.querySelector('button').disabled=false;q('dlg').showModal();q('dlg').scrollTop=0};
-   c.append(el('h3',s.title),el('strong',s.date+', '+noIST(s.time)+' IST'),el('p',s.description));if(s.left>0)c.append(el('p',s.left+(s.left===1?' seat left':' seats left')));c.append(b);return c}));
+   const i=el('div','');i.append(el('h3',s.title),el('strong',s.date+', '+together(noIST(s.time)+' IST')),el('p',s.description));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',b.textContent+': '+s.title);c.append(dateBox(s.date),i,b);return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
 f.onsubmit=async e=>{
@@ -376,14 +419,15 @@ load();
  try{
   const list=(await (await fetch(API_URL+'?list=programmes')).json()).programmes;
   if(!Array.isArray(list))throw 0;
+  whatsOn('events',list.length);
   q('ps').textContent=list.length?'':'No events are being conducted at this time.';
   try{sessionStorage.setItem('programmes',JSON.stringify(list))}catch(e){}
   const page=p=>'events.html?id='+encodeURIComponent(p.id);
   comingUp(list.map(p=>({href:page(p),title:p.title,when:p.dates+(p.lastDate?', register by '+p.lastDate:'')})));
   q('pl').replaceChildren(...list.map(p=>{
-   const c=el('div','','pcard'),d=el('dl'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','btn ghost');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
-   for(const [k,v] of [['Dates',p.dates],['Time',p.time],['Venue',p.venue],['Fee',p.fee?'₹'+p.fee:'Free'],['Register by',p.lastDate],['Seats left',p.left]])if(v)d.append(el('dt',k),el('dd',v));
-   c.append(el('span',p.category,'tag'),t,el('p',String(p.description||'').trim().split('\n')[0]),d,act);
+   const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
+   i.append(el('span',p.category,'tag'),t,el('strong',[p.dates,together(p.time)].filter(Boolean).join(', ')),el('p',String(p.description||'').trim().split('\n')[0]),el('p',[p.venue,p.fee?'Fee ₹'+Number(p.fee).toLocaleString('en-IN'):'Free',p.lastDate&&'Register by '+p.lastDate,p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
+   c.append(dateBox(p.dates),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
    return c}));
  }catch(e){q('ps').textContent='Events could not load. Please refresh, or call +91 98867 67729.'}
@@ -406,6 +450,14 @@ const SITE={
   'Phonics':{age:'',length:'',days:'',fees:'',learn:''}
  }
 };
+// On phones, the mentor's details and the later questions open with a button
+(()=>{
+ const tp=document.getElementById('teacher'),more=tp.querySelector('.tpmore'),faq=document.querySelector('.faq-cols'),all=faq.querySelector('.faqmore');
+ tp.classList.add('short');more.hidden=false;more.setAttribute('aria-expanded','false');
+ more.onclick=()=>{const s=tp.classList.toggle('short');more.setAttribute('aria-expanded',!s);more.textContent=s?'Read more':'Show less'};
+ faq.classList.add('short');all.hidden=false;
+ all.onclick=()=>{faq.classList.remove('short');all.hidden=true;faq.querySelectorAll('summary')[4].focus()};
+})();
 (()=>{
  const q=i=>document.getElementById(i),el=(t,x)=>{const n=document.createElement(t);n.textContent=x||'';return n};
  const labels={age:'Age group',length:'Class length',days:'Days',fees:'Fees',learn:'You will learn'};
@@ -447,7 +499,7 @@ const GALLERY=[
  if(!GALLERY.length){q('gallery').remove();document.querySelectorAll('a[href="#gallery"]').forEach(a=>a.remove());return}
  q('gn').textContent=GALLERY.some(i=>i.sample)?'Videos of our students’ performances and events are coming soon. Until then, enjoy these sample lessons from YouTube.':'Watch our students perform, and see highlights from our events and programmes.';
  const cards=[...document.querySelectorAll('#courses article')],TYPES={performance:['Performance','c1','star'],event:['Event','c3','trophy'],class:['Class','c0','']};
- const icon=n=>{if(n==='trophy')return document.querySelector('#events .eyebrow svg').cloneNode(true);const t=document.createElement('template');t.innerHTML='<svg class="svg-inline--fa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500l3.200 6.600 7.300 1-5.300 5.100 1.300 7.200L12 18l-6.500 3.400 1.300-7.200L1.500 9.100l7.300-1z"/></svg>';return t.content.firstChild};
+ const icon=n=>{if(n==='trophy')return document.querySelector('#t-events svg').cloneNode(true);const t=document.createElement('template');t.innerHTML='<svg class="svg-inline--fa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.500l3.200 6.600 7.300 1-5.300 5.100 1.300 7.200L12 18l-6.500 3.400 1.300-7.200L1.500 9.100l7.300-1z"/></svg>';return t.content.firstChild};
  q('gl').append(...GALLERY.map(i=>{
   const T=TYPES[i.type]||TYPES.class,card=cards.find(a=>a.querySelector('h3').textContent===i.course),f=el('figure','','gi '+(card?card.classList[0]:T[1])),c=el('figcaption'),v='video' in i;
   f.dataset.k=TYPES[i.type]?i.type:'class';
