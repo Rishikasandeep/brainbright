@@ -157,8 +157,9 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 .tpmore,.faqmore{display:none;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--link);font:700 .98rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 /* What's On: a soft picture behind each list, in each panel on wide screens and in each card on phones */
 #p-sessions{--bp:url(bg-sessions.webp)}#p-events{--bp:url(bg-programmes.webp)}
+#whatson p.none{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:1;margin:0;padding:30px 24px;text-align:center;color:var(--mute);line-height:1.55}.none b{color:var(--ink);font-size:1.12rem}.none span{max-width:40ch}.none .btn{min-height:44px;margin-top:8px;padding:9px 20px}.none .more{min-height:40px}
 .wl>*{position:relative}.wl>*>*{position:relative;z-index:1}
-@media(max-width:860px){.wl>*::before{content:"";position:absolute;right:8px;bottom:6px;width:150px;max-width:50%;height:calc(100% - 12px);background:var(--bp) right bottom/contain no-repeat;opacity:.1;pointer-events:none}}
+@media(max-width:860px){#whatson p.none{background:var(--bg);border:1px solid var(--line);border-radius:16px}.wl>*::before,p.none::before{content:"";position:absolute;right:8px;bottom:6px;width:150px;max-width:50%;height:calc(100% - 12px);background:var(--bp) right bottom/contain no-repeat;opacity:.1;pointer-events:none}.none>*{position:relative}}
 /* What's On: two panels side by side on computers and tablets. Phones use the tabs. */
 @media(min-width:861px){
 .tabs{display:none}.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panels>div{display:flex;flex-direction:column;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px #101a330a,0 6px 20px #101a330d}
@@ -404,6 +405,13 @@ const whatsOn=(()=>{
  wide.addEventListener('change',()=>open(now));open(now);
  return (name,n)=>{count[name]=n;document.querySelectorAll('#t-'+name+' span,#h-'+name+' span').forEach(s=>s.textContent=n||'');if(!chosen&&count.sessions===0&&count.events)open(tabs[1])};
 })();
+// The message shown when a list is empty. Change the wording here.
+const EMPTY={sessions:['No online sessions right now','New sessions will appear here as soon as they are planned. You can still book a free demo for any course.','Hello AS Brain Bright Centre, please tell me when the next online session is planned.'],
+ events:['No special programmes right now','New programmes will appear here as soon as registration opens. Message us and we will tell you about the next one.','Hello AS Brain Bright Centre, please tell me about your next special programme.']};
+const listNote=(p,name,n)=>{p.textContent='';p.classList.toggle('none',!n);if(n)return;
+ const [title,text,msg]=EMPTY[name],add=(t,x,c,u)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;if(u)e.href=u;p.append(e,' ');return e};
+ add('b',title);add('span',text);if(name==='sessions')add('a','Book a Free Demo','btn','#contact');
+ const w=add('a','Ask on WhatsApp',name==='sessions'?'more':'btn','https://wa.me/919886767729?text='+encodeURIComponent(msg));w.target='_blank';w.rel='noopener';w.setAttribute('aria-label','Ask on WhatsApp (opens in a new tab)')};
 // The day and month from a date such as "Thursday, 7 January 2027", for the coloured date box
 const dateBox=t=>{const m=String(t||'').match(/(\d{1,2})\s+([A-Za-z]{3})/),d=document.createElement('div'),b=document.createElement('b');d.className='day';d.setAttribute('aria-hidden','true');if(m){b.textContent=m[1];d.append(b,m[2])}return d};
 const together=t=>String(t||'').trim().replace(/\s+/g,'\u00a0'); // keeps a time on one line
@@ -413,11 +421,11 @@ const noIST=t=>String(t||'').replace(/\s*\(?ist\)?\s*$/i,''); // the site adds I
 (()=>{
 const q=i=>document.getElementById(i),f=q('rf'),el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
 async function load(){
- if(!API_URL){q('ss').textContent='No events are being conducted at this time.';return}
+ if(!API_URL){listNote(q('ss'),'sessions',0);return}
  try{
   const list=await (await fetch(API_URL)).json();
   whatsOn('sessions',list.length);
-  q('ss').textContent=list.length?'':'No events are being conducted at this time.';
+  listNote(q('ss'),'sessions',list.length);
   q('sl').replaceChildren(...list.map(s=>{
    const c=el('div','');c.className='card';
    const b=el('button',s.full?'Session full':'Register');b.className='btn';b.disabled=s.full;
@@ -446,7 +454,7 @@ load();
   const list=(await (await fetch(API_URL+'?list=programmes')).json()).programmes;
   if(!Array.isArray(list))throw 0;
   whatsOn('events',list.length);
-  q('ps').textContent=list.length?'':'No events are being conducted at this time.';
+  listNote(q('ps'),'events',list.length);
   try{sessionStorage.setItem('programmes',JSON.stringify(list))}catch(e){}
   const page=p=>'events.html?id='+encodeURIComponent(p.id);
   comingUp(list.map(p=>({href:page(p),title:p.title,when:p.dates+(p.lastDate?', register by '+p.lastDate:'')})));
