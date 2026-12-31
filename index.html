@@ -426,6 +426,11 @@ const together=t=>String(t||'').trim().replace(/\s+(?!to\b)/g,'\u00a0'); // keep
 // "Thursday, 7 January 2027" becomes "Thu, 7 Jan 2027", and "10 Apr 2027 to 20 Apr 2027" becomes "10 to 20 Apr 2027"
 const shortDate=t=>String(t||'').replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/,'$1').replace(/(\d{1,2} [A-Z][a-z]{2})[a-z]*(?= \d{4})/g,'$1').replace(/^(\d{1,2}) ([A-Za-z]{3} \d{4}) to (\d{1,2} \2)$/,'$1 to $3');
 const noIST=t=>String(t||'').replace(/\s*\(?\bist\b\)?/gi,'').trim(); // the site adds IST itself
+// Opens the form on this site, for free sessions and free programmes. A details page can ask for it with ?register=ID.
+let opener=null;
+const registerFor=x=>{const q=i=>document.getElementById(i),f=q('rf');opener=document.activeElement;f.reset();f.elements.eventId.value=x.id;q('rt').textContent='Register for '+x.title;q('rm').textContent='';f.classList.remove('done');f.querySelector('button').disabled=false;q('dlg').showModal();q('dlg').scrollTop=0};
+const asked=(id,open)=>{if(new URLSearchParams(location.search).get('register')===id){history.replaceState(null,'',location.pathname+location.hash);setTimeout(open)}};
+const typeTag=paid=>{const t=document.createElement('span');t.textContent=paid?'Paid':'Free';t.className='tag '+(paid?'is-paid':'is-free');return t};
 (()=>{
 const q=i=>document.getElementById(i),f=q('rf'),el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
 async function load(){
@@ -440,10 +445,10 @@ async function load(){
    const form=/^https:\/\/(docs\.google\.com|forms\.gle)\//.test(s.url||'')?s.url:'',out=s.paid&&!s.full;
    const b=el(out?'a':'button',s.full?'Full':out?form?'Register now':'Ask us':'Register');b.className='btn';
    if(out){b.href=form||'https://wa.me/919886767729?text='+encodeURIComponent('Hello AS Brain Bright Centre, I would like to join the paid online session: '+s.title+' ('+shortDate(s.date)+').');b.target='_blank';b.rel='noopener'}else b.disabled=s.full;
-   if(!out)b.onclick=()=>{f.reset();f.elements.eventId.value=s.id;q('rt').textContent='Register for '+s.title;q('rm').textContent='';f.classList.remove('done');f.querySelector('button').disabled=false;q('dlg').showModal();q('dlg').scrollTop=0};
-   const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));if(typeof s.paid==='boolean'){const t=el('span',s.paid?'Paid':'Free');t.className='tag '+(s.paid?'is-paid':'is-free');ttl.append(t)}
+   if(!out)b.onclick=()=>registerFor(s);
+   const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));if(typeof s.paid==='boolean')ttl.append(typeTag(s.paid));
    i.append(ttl,el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),el('p',[String(s.description||'').trim().split('\n')[0],s.paid?s.fee?'Fee\u00a0₹'+Number(s.fee).toLocaleString('en-IN'):'Ask us for the fee':''].filter(Boolean).join(' · ')));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);
-   c.append(dateBox(s.date),i,act);if(!out&&!s.full&&new URLSearchParams(location.search).get('register')===s.id){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>b.click())}return c}));
+   c.append(dateBox(s.date),i,act);if(!out&&!s.full)asked(s.id,()=>registerFor(s));return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
 f.onsubmit=async e=>{
@@ -456,7 +461,7 @@ f.onsubmit=async e=>{
  b.disabled=false;
 };
 q('dx').onclick=()=>q('dlg').close();
-q('dlg').onclose=()=>{if(!document.activeElement||document.activeElement===document.body)q('sl').querySelector('button:not(:disabled)')?.focus({preventScroll:true})};
+q('dlg').onclose=()=>{if(!document.activeElement||document.activeElement===document.body)(opener?.isConnected&&opener!==document.body?opener:q('sl').querySelector('button:not(:disabled)'))?.focus({preventScroll:true})};
 load();
 })();
 </script>
@@ -473,10 +478,11 @@ load();
   comingUp(list.map(p=>({href:page(p),title:p.title,when:p.dates+(p.lastDate?', register by '+p.lastDate:'')})));
   q('pl').replaceChildren(...list.map(p=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
-   const top=el('div','','ttl');top.append(t);if(p.category)top.append(el('span',p.category,'tag'));
-   i.append(top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),el('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,p.fee?'Fee\u00a0₹'+Number(p.fee).toLocaleString('en-IN'):'Free',p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
+   const top=el('div','','ttl');top.append(t);if(p.category)top.append(el('span',p.category,'tag'));if(typeof p.paid==='boolean')top.append(typeTag(p.paid));
+   i.append(top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),el('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,p.fee?'Fee\u00a0₹'+Number(p.fee).toLocaleString('en-IN'):p.paid?'Ask us for the fee':'Free',p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
    c.append(dateBox(p.dates),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
+   else if(p.paid===false){const b=el('button','Register','btn');b.type='button';b.setAttribute('aria-label','Register for '+p.title);b.onclick=()=>registerFor(p);act.prepend(b);asked(p.id,()=>registerFor(p))}
    return c}));
  }catch(e){q('ps').textContent='Events could not load. Please refresh, or call +91 98867 67729.'}
 })();
