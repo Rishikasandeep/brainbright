@@ -158,6 +158,10 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 /* What's On: a soft picture behind each list, in each panel on wide screens and in each card on phones */
 #p-sessions{--bp:url(bg-sessions.webp)}#p-events{--bp:url(bg-programmes.webp)}
 #whatson p.none{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:1;margin:0;padding:30px 24px;text-align:center;color:var(--mute);line-height:1.55}.none b{color:var(--ink);font-size:1.12rem}.none span{max-width:40ch}.none .btn{min-height:44px;margin-top:8px;padding:9px 20px}.none .more{min-height:40px}
+/* Long lists scroll inside the card, so the section keeps its length. The shade shows there is more. */
+#sl,#pl{max-height:372px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8b93b0 transparent}#sl:focus-visible,#pl:focus-visible{outline:3px solid var(--blue,#1d4ed8);outline-offset:-3px}
+.wl.below{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),#0004);mask-image:linear-gradient(#000 calc(100% - 34px),#0004)}
+@media(max-width:860px){#sl,#pl{max-height:min(480px,70vh)}}
 .wl .is-free{background:#0f766e;color:#fff}.wl .is-paid{background:#fde047;color:#101a33}
 .wl>*{position:relative}.wl>*>*{position:relative;z-index:1}
 @media(max-width:860px){#whatson p.none{background:var(--bg);border:1px solid var(--line);border-radius:16px}.wl>*::before,p.none::before{content:"";position:absolute;right:8px;bottom:6px;width:150px;max-width:50%;height:calc(100% - 12px);background:var(--bp) right bottom/contain no-repeat;opacity:.1;pointer-events:none}.none>*{position:relative}}
@@ -406,6 +410,9 @@ const whatsOn=(()=>{
  wide.addEventListener('change',()=>open(now));open(now);
  return (name,n)=>{count[name]=n;document.querySelectorAll('#t-'+name+' span,#h-'+name+' span').forEach(s=>s.textContent=n||'');if(!chosen&&count.sessions===0&&count.events)open(tabs[1])};
 })();
+// Shades the bottom of a list while there is more to scroll to, and lets keyboard users scroll it.
+['sl','pl'].forEach(id=>{const l=document.getElementById(id),see=()=>{const more=l.scrollHeight-l.clientHeight;l.classList.toggle('below',more-l.scrollTop>4);if(more>4)l.tabIndex=0;else l.removeAttribute('tabindex')};
+ l.setAttribute('role','group');l.setAttribute('aria-label',id==='sl'?'Online sessions':'Special programmes');l.addEventListener('scroll',see,{passive:true});new ResizeObserver(see).observe(l);new MutationObserver(see).observe(l,{childList:true})});
 // The message shown when a list is empty. Change the wording here.
 const EMPTY={sessions:['No online sessions right now','New sessions will appear here as soon as they are planned. You can still book a free demo for any course.','Hello AS Brain Bright Centre, please tell me when the next online session is planned.'],
  events:['No special programmes right now','New programmes will appear here as soon as registration opens. Message us and we will tell you about the next one.','Hello AS Brain Bright Centre, please tell me about your next special programme.']};
