@@ -1,0 +1,27 @@
+# Refreshes news.json once a day for the "News for Curious Kids" section. It can also be run by hand from the Actions tab.
+name: Kids news
+on:
+  schedule:
+    - cron: '17 23 * * *' # 4:47 am in India
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/news.py, .github/workflows/news.yml]
+permissions:
+  contents: write
+concurrency: kids-news
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/news.py
+      - run: |
+          git add news.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update kids news'
+          git pull --rebase
+          git push
