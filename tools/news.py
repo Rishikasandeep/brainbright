@@ -1,7 +1,8 @@
 """Saves the latest child-friendly stories to news.json for the "News for Curious Kids" section.
 
 Up to 20 stories are kept for each topic button. Only the headline, date, link and picture are saved, never the article.
-Pictures: NASA's own photos where NASA is the only credit and nobody is shown, otherwise our own drawings in news-art/.
+Pictures: NASA's own photos where NASA is the only credit and nobody is shown, otherwise our own drawings in news-art/ or a large
+emoji chosen from the headline (the page draws its background).
 Run daily by .github/workflows/news.yml.
 """
 import html
@@ -31,6 +32,27 @@ TOPICS = {
     'Technology': [EXPLORES + 'topic/tech/feed'],
 }
 DRAWINGS = {'AI': 4}  # the other topics have two drawings each
+# First match in the headline wins, unless that emoji is already used in the topic.
+EMOJI = [(re.compile(rf'\b({words})', re.I), emoji) for words, emoji in (
+    ('snake', '🐍'), ('scorpion', '🦂'), ('penguin', '🐧'), ('sea lion|seal', '🦭'), ('turtle', '🐢'), ('baboon|monkey|ape', '🐒'), ('octopus', '🐙'),
+    ('orca|whale', '🐋'), ('dolphin', '🐬'), ('shark', '🦈'), ('sunfish|fish', '🐟'), ('sea slug|slug|snail', '🐌'), ('spider', '🕷️'), ('mosquito', '🦟'), ('ants?\\b', '🐜'),
+    ('bees?\\b|pollinat', '🐝'), ('wasp|insect|leafhopper|bug', '🪲'), ('butterfl|moth', '🦋'), ('dogs?\\b|pets?\\b', '🐶'), ('cats?\\b|chatty', '🐱'), ('rhino', '🦏'), ('hippo', '🦛'),
+    ('elephant', '🐘'), ('bear', '🐻'), ('bat|bats', '🦇'), ('frog', '🐸'), ('mole|rats?\\b|mouse|mice|squirrel', '🐭'), ('armadillo|robot|android', '🤖'), ('egret|bird|flap|wing', '🐦'),
+    ('sea star|star', '⭐'), ('t\\. rex|tyrannosaur|theropod', '🦖'), ('dino|spinosaur|paleontolog', '🦕'), ('teeth|tooth', '🦷'), ('bone|skelet', '🦴'), ('footprint|trace', '🐾'),
+    ('planet beyond|solar system|planets?\\b', '🪐'), ('northern light|aurora', '🌌'), ('black hole|event horizon|galax|dark matter|ordinary', '🌌'), ('moon', '🌙'), ('sun\\b|solar|sunscreen', '☀️'), ('rocket', '🚀'),
+    ('life on other', '👽'), ('comet|asteroid|pluto', '☄️'), ('cotton candy', '🍭'), ('telescope|occultation', '🔭'), ('satellite', '🛰️'), ('kaboom|explo', '💥'), ('firework', '🎆'), ('magnet', '🧲'),
+    ('wi-fi|signal', '📶'), ('static|electric|lightning', '⚡'), ('buoyancy|ships?\\b|boat', '🚢'), ('wave', '🌊'), ('(rain)?water\\b|rain\\b|hydrogel|virga', '💧'), ('nobel|prize|award', '🏅'), ('random', '🎲'), ('clock|time\\b', '⏰'),
+    ('gold', '🪙'), ('pyramid', '🔺'), ('atom|particle|nucle|quantum|photon|antimatter|alloy|metal', '⚛️'), ('experiment|chemi', '🧪'), ('noise|sound|song|hear|vibration|pitch', '🎵'),
+    ('fibonacci', '🐚'), ('equation|math symbols|exponent|logarithm', '🧮'), ('origami', '🦢'), ('paradox|mystery|clue', '🔍'), ('symmetry', '🦋'), ('topology', '🍩'), ('brain|think|reason|dumber', '🧠'),
+    ('algorithm|boolean|software|writ', '💻'), ('pottery|ancient', '🏺'), ('shatter', '🔨'), ('fractal|snow|ice\\b', '❄️'), ('pattern', '🔷'), ('rose|petal', '🌹'), ('corn', '🌽'), ('algal|kelp|alga', '🌿'), ('superbloom|bloom', '🌼'),
+    ('spore|fung|mushroom', '🍄'), ('world cup', '⚽'), ('pollen|allerg', '🤧'), ('tree|bark|pinecone|forest', '🌲'), ('protein|bean', '🫘'), ('flower|flies', '🌺'), ('autumn|leaves', '🍁'),
+    ('potato|tomato', '🍅'), ('banana', '🍌'), ('stinky', '👃'), ('photos?\\b|image', '📷'), ('drone', '🚁'), ('vr\\b|virtual', '🥽'), ('nail', '💅'), ('minecraft|video game|pok.mon|play', '🎮'), ('map', '🗺️'),
+    ('chatbot|speak|talk|lip', '💬'), ('phone|touch', '📱'), ('farm', '🚜'), ('engineer|tool', '🛠️'), ('germ|microbe', '🦠'), ('dna|genetic', '🧬'), ('teen|kid', '🎓'),
+    ('guard|shield|cyber', '🛡️'), ('watermark|art\\b|color', '🎨'), ('tutor|homework|citation|science-fair', '📚'), ('help', '🤝'), ('cyclone|storm|hurricane', '🌀'), ('drought|desert|heat', '🏜️'), ('ocean|sea\\b|el ni', '🌊'),
+    ('avalanche|mountain|fjord', '🏔️'), ('earthquake|seism', '🌋'), ('cit(y|ies)', '🏙️'), ('snowball|cold', '⛄'), ('green|eco|recycl', '♻️'), ('weather|cloud', '🌦️'), ('gem|crystal|mineral', '💎'), ('monster', '🐉'),
+    ('fossil', '🦴'), ('space', '🚀'), ('earth', '🌍'), ('ai\\b', '🤖'), ('math', '➗'))]
+SPARE = {'Space': '🚀🌙🌠🔭🌞🌑', 'Animals': '🦊🦉🐼🦒🐨🦓', 'AI': '🤖💡💻🧠💬', 'Our planet': '🌍🌊🌋🌧🌈🏝', 'Science': '🔬🧪💡🧲🌡', 'Maths': '🔢📐📏🧩🎯📊',
+         'Plants': '🌱🌻🌳🍀🌵🌷', 'Fossils': '🦕🦴🐚🪨⛏🦣', 'Technology': '💡🔋🖥🔧🎧📡'}
 # Headlines with these words are skipped, because children read this website.
 SKIP = re.compile(r'\b(kill\w*|murder\w*|dead|deadly|death\w*|die[sd]?|dying|suicid\w*|sex\w*|porn\w*|rape\w*|abus\w*|drug\w*|alcohol\w*|vap(e|es|ing)|'
                   r'smok(e|er|ers|ing)|gun\w*|shoot\w*|weapon\w*|bomb\w*|war|wars|terror\w*|menstrua\w*|period|periods|pregnan\w*|puberty|boob\w*|'
@@ -117,11 +139,17 @@ def collect(read=read, check=is_picture):
                 used.add(story['link'])
                 chosen.append({'topic': topic, **story, **photo})
         chosen.sort(key=lambda s: s['date'], reverse=True)
-        drawn = 0
+        shown, drawn = set(), 0
         for story in chosen:
-            if 'photo' not in story:
-                story['art'] = f"{topic.lower().replace(' ', '-')}-{drawn % DRAWINGS.get(topic, 2) + 1}"
+            if 'photo' in story:
+                continue
+            fits = [emoji for words, emoji in EMOJI if words.search(story['title']) and emoji not in shown]
+            if not fits and drawn < DRAWINGS.get(topic, 2):
                 drawn += 1
+                story['art'] = f"{topic.lower().replace(' ', '-')}-{drawn}"
+                continue
+            story['emoji'] = (fits or [e for e in SPARE[topic] if e not in shown] or SPARE[topic])[0]
+            shown.add(story['emoji'])
         topics.append(chosen)
     # One story from every topic, then the second from every topic, and so on, so "All" starts with a mix.
     return [chosen[n] for n in range(PER_TOPIC) for chosen in topics if n < len(chosen)]
