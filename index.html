@@ -148,19 +148,19 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 .tabs button{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:none;color:var(--ink);font:700 1rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}.tabs button:hover{color:var(--link)}.tabs button[aria-selected=true]{background:#312e81;color:#fff}
 .tabs span{min-width:24px;padding:1px 7px;border-radius:20px;background:var(--soft);color:var(--ink);font-size:.82rem;text-align:center}.tabs span:empty{display:none}
 .wl{display:grid;gap:14px}.ph{display:none}
-#sl .card,.pcard{display:grid;grid-template-columns:64px 1fr auto;gap:4px 18px;align-items:start;padding:18px}#sl .btn,.wl .pact{align-self:center}
-.wl>*>div:nth-child(2){min-width:0;display:grid;gap:3px;justify-items:start}.wl h3{font-size:1.1rem}.wl .tag{margin-bottom:5px}.wl strong{font-size:.95rem}#sl .card p,.pcard p{font-size:.92rem;line-height:1.5}.wl p:empty{display:none}
-.day{align-self:start;display:grid;justify-items:center;padding:9px 0 8px;border-radius:12px;background:#1d4ed8;color:#fff;font-size:.86rem;font-weight:700;line-height:1.2}.day b{font-size:1.5rem;line-height:1.1}#pl .day{background:#0f766e}.day:empty{visibility:hidden}
-.pact{width:auto;flex-direction:column;align-items:stretch;gap:4px}.pact .btn{flex:none}.more{display:grid;place-items:center;min-height:40px;padding:0 8px;color:var(--link);font-weight:700;font-size:.95rem;white-space:nowrap}
+#sl .card,.pcard{display:grid;grid-template-columns:48px 1fr auto;gap:4px 14px;align-items:center;padding:12px 16px}.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px}#sl .btn,.wl .pact{align-self:center}
+.wl>*>div:nth-child(2){min-width:0;display:grid;gap:1px;justify-items:start}.wl h3{font-size:1.04rem;line-height:1.35}.wl .tag{margin:0;padding:1px 9px;font-size:.74rem}.wl strong{font-size:.9rem;line-height:1.45}#sl .card p,.pcard p{font-size:.86rem;line-height:1.45}.wl .btn{min-height:40px;padding:7px 16px;font-size:.92rem}.wl p:empty{display:none}
+.day{align-self:start;display:grid;justify-items:center;padding:6px 0;border-radius:10px;background:#1d4ed8;color:#fff;font-size:.78rem;font-weight:700;line-height:1.2}.day b{font-size:1.25rem;line-height:1.1}#pl .day{background:#0f766e}.day:empty{visibility:hidden}
+.pact{width:auto;flex-direction:column;align-items:stretch;gap:2px}.pact .btn{flex:none}.more{display:grid;place-items:center;min-height:28px;padding:0 6px;color:var(--link);font-weight:700;font-size:.86rem;white-space:nowrap}
 #contact .two{grid-template-columns:.9fr 1.1fr;align-items:center}#contact form{grid-template-columns:1fr 1fr;align-items:end}#contact form>.btn,#contact form>p{grid-column:1/-1}#contact form>p:empty{display:none}
 #contact .visit{grid-template-columns:.9fr 1.1fr;gap:20px 56px;align-items:center;margin-top:36px}#visit{scroll-margin-top:16px}#visit::before{content:"";grid-column:1/-1;height:2px;margin-bottom:16px;border-radius:2px;background:#7c3aed59}.map{min-height:0;height:220px;background:var(--bg)}.map iframe{height:100%}.visit h3{font-size:1.35rem}
 .tpmore,.faqmore{display:none;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--link);font:700 .98rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 /* What's On: two panels side by side on computers and tablets. Phones use the tabs. */
 @media(min-width:861px){
 .tabs{display:none}.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panels>div{display:flex;flex-direction:column;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px #101a330a,0 6px 20px #101a330d}
-.ph{display:flex;align-items:center;gap:10px;padding:13px 20px;background:#1d4ed8;color:#fff;font-size:1.12rem}#p-events .ph{background:#0f766e}.ph span{margin-left:auto;min-width:28px;padding:1px 9px;border-radius:20px;background:#ffffff33;font-size:.88rem;text-align:center}.ph span:empty{display:none}
-.panels>div>p{padding:18px 20px;margin:0}.panels>div>p:empty{display:none}
-#whatson .wl{gap:0}#whatson .wl>*{grid-template-columns:58px 1fr auto;gap:4px 16px;padding:16px 20px;border:0;border-radius:0;box-shadow:none}#whatson .wl>*+*{border-top:1px solid var(--line)}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#1d4ed8;color:#fff;font-size:1.05rem}#p-events .ph{background:#0f766e}.ph span{margin-left:auto;min-width:28px;padding:1px 9px;border-radius:20px;background:#ffffff33;font-size:.88rem;text-align:center}.ph span:empty{display:none}
+.panels>div>p{padding:14px 16px;margin:0}.panels>div>p:empty{display:none}
+#whatson .wl{gap:0}#whatson .wl>*{padding:11px 16px;border:0;border-radius:0;box-shadow:none}#whatson .wl>*+*{border-top:1px solid var(--line)}
 }
 @media(max-width:1150px){#home .two{grid-template-columns:1.15fr 1fr;gap:28px}.signs{display:none}}
 @media(max-width:980px){#contact .two,#contact .visit{grid-template-columns:1fr}#contact .two{gap:26px}}
@@ -168,7 +168,7 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 @media(max-width:560px){
 #home{padding:22px 0 10px}#home .two{grid-template-columns:1fr;gap:16px}.things{width:min(340px,96%);margin:0 auto}#home h1{font-size:1.95rem}#home .lead{font-size:1rem}#home .actions{flex-wrap:nowrap;gap:8px}#home .actions .btn{flex:1;padding:10px 6px;font-size:.88rem;white-space:normal;text-align:center}#home .actions svg{display:none}.facts{gap:2px 14px;margin-top:14px;font-size:.85rem}
 .tabs{display:flex}.tabs button{flex:1 1 auto;justify-content:center;gap:6px;padding:8px 5px;font-size:.86rem;line-height:1.25}.tabs svg{display:none}
-#sl .card,.pcard{grid-template-columns:54px 1fr;gap:12px 14px;padding:16px;align-items:start}#sl .btn,.pact{grid-column:2}#sl .btn{justify-self:start}.pact{flex-direction:row;align-items:center;gap:8px}.wl .btn{min-height:44px;padding:9px 20px}
+.wl{gap:10px}#sl .card,.pcard{gap:8px 12px;padding:12px}.pcard{grid-template-columns:48px 1fr;align-items:start}.pact{grid-column:2;flex-direction:row;align-items:center;gap:8px}.wl .btn{min-height:44px;padding:8px 14px}.more{min-height:44px}
 #contact form{grid-template-columns:1fr}.map{height:200px}
 #courses .g{grid-template-columns:1fr 1fr;gap:10px}#courses article{flex-direction:column;gap:10px;padding:14px}#courses .ic{width:40px;height:40px}#courses .in>p,#courses .cl2 a:first-child{display:none}#courses .in{gap:2px;width:100%;justify-content:space-between}#courses h3{font-size:1rem}#courses h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}#courses .cl2{position:relative;z-index:1}#courses .cl2 a{min-height:44px;display:flex;align-items:center}
 .tpmore{display:block;grid-column:1/-1}.tp{grid-template:"photo name" auto "bio bio" auto "info info" auto "more more" auto/104px 1fr}.tpmore{grid-area:more}
@@ -402,6 +402,8 @@ const whatsOn=(()=>{
 // The day and month from a date such as "Thursday, 7 January 2027", for the coloured date box
 const dateBox=t=>{const m=String(t||'').match(/(\d{1,2})\s+([A-Za-z]{3})/),d=document.createElement('div'),b=document.createElement('b');d.className='day';d.setAttribute('aria-hidden','true');if(m){b.textContent=m[1];d.append(b,m[2])}return d};
 const together=t=>String(t||'').trim().replace(/\s+/g,'\u00a0'); // keeps a time on one line
+// "Thursday, 7 January 2027" becomes "Thu, 7 Jan 2027", and "10 Apr 2027 to 20 Apr 2027" becomes "10 to 20 Apr 2027"
+const shortDate=t=>String(t||'').replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/,'$1').replace(/(\d{1,2} [A-Z][a-z]{2})[a-z]*(?= \d{4})/g,'$1').replace(/^(\d{1,2}) ([A-Za-z]{3} \d{4}) to (\d{1,2} \2)$/,'$1 to $3');
 const noIST=t=>String(t||'').replace(/\s*\(?ist\)?\s*$/i,''); // the site adds IST itself
 (()=>{
 const q=i=>document.getElementById(i),f=q('rf'),el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
@@ -415,7 +417,7 @@ async function load(){
    const c=el('div','');c.className='card';
    const b=el('button',s.full?'Session full':'Register');b.className='btn';b.disabled=s.full;
    b.onclick=()=>{f.reset();f.elements.eventId.value=s.id;q('rt').textContent='Register for '+s.title;q('rm').textContent='';f.classList.remove('done');f.querySelector('button').disabled=false;q('dlg').showModal();q('dlg').scrollTop=0};
-   const i=el('div','');i.append(el('h3',s.title),el('strong',s.date+', '+together(noIST(s.time)+' IST')),el('p',s.description));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',b.textContent+': '+s.title);c.append(dateBox(s.date),i,b);return c}));
+   const i=el('div','');i.append(el('h3',s.title),el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),el('p',s.description));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',b.textContent+': '+s.title);c.append(dateBox(s.date),i,b);return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
 f.onsubmit=async e=>{
@@ -445,7 +447,8 @@ load();
   comingUp(list.map(p=>({href:page(p),title:p.title,when:p.dates+(p.lastDate?', register by '+p.lastDate:'')})));
   q('pl').replaceChildren(...list.map(p=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
-   i.append(el('span',p.category,'tag'),t,el('strong',[p.dates,together(p.time)].filter(Boolean).join(', ')),el('p',String(p.description||'').trim().split('\n')[0]),el('p',[p.venue,p.fee?'Fee ₹'+Number(p.fee).toLocaleString('en-IN'):'Free',p.lastDate&&'Register by '+p.lastDate,p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
+   const top=el('div','','ttl');top.append(t);if(p.category)top.append(el('span',p.category,'tag'));
+   i.append(top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),el('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,p.fee?'Fee\u00a0₹'+Number(p.fee).toLocaleString('en-IN'):'Free',p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
    c.append(dateBox(p.dates),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
    return c}));
