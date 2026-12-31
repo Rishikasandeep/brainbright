@@ -451,7 +451,7 @@ async function load(){
    const c=el('div','');c.className='card';
    // A paid session opens the Google payment form. If its fee is missing in the sheet, parents can ask on WhatsApp.
    const form=/^https:\/\/(docs\.google\.com|forms\.gle)\//.test(s.url||'')?s.url:'',out=s.paid&&!s.full;
-   const b=el(out?'a':'button',s.full?'Full':out?form?'Register now':'Ask us':'Register');b.className='btn';
+   const b=el(out?'a':'button',s.full?'Full':out?form?'Register':'Ask us':'Register');b.className='btn';
    if(out){b.href=form||'https://wa.me/919886767729?text='+encodeURIComponent('Hello AS Brain Bright Centre, I would like to join the paid online session: '+s.title+' ('+shortDate(s.date)+').');b.target='_blank';b.rel='noopener'}else b.disabled=s.full;
    if(!out)b.onclick=()=>registerFor(s);
    const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));
