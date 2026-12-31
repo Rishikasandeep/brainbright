@@ -1,4 +1,4 @@
-"""Saves the channel's public videos and Shorts to videos.json for the "Student Gallery" section.
+"""Saves the channel's public videos and Shorts to videos.json for the "Life at Brain Bright" section.
 Run by .github/workflows/videos.yml. If YouTube cannot be read, videos.json is left as it is."""
 import json, pathlib, sys, urllib.error, urllib.request, xml.etree.ElementTree as ET
 
