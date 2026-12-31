@@ -37,6 +37,7 @@ article,.why>div,#sl .card,.pcard,#main .g>div{padding:24px}
 #main .g>div>h3::before{content:"";display:block;width:28px;height:5px;border-radius:3px;margin-bottom:14px;background:var(--c)}#main .g>.card>h3::before,#main .g>.pcard>h3::before{content:none}
 article{position:relative}article .ic svg,.why .ic svg{transition:transform .25s}
 @media(hover:hover){article,.gi{transition:transform .2s,box-shadow .2s,border-color .2s}article:hover,.gi:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 14px 32px #101a3324}article:hover .ic svg{transform:scale(1.15)}}
+@media(min-width:1100px){#courses .g{grid-template-columns:repeat(4,1fr);gap:18px}#courses article{padding:22px}#courses .cl2{gap:4px 14px;font-size:.92rem}}
 #teacher{padding-top:0}.tpnote{margin-bottom:8px}.tp h3{font-size:1.4rem;margin-bottom:4px}.tp .info{gap:6px 16px;margin:16px 0}
 a[href^="tel:"]{white-space:nowrap}
 .faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none}.faq summary::-webkit-details-marker{display:none}
@@ -44,10 +45,9 @@ a[href^="tel:"]{white-space:nowrap}
 #main .btn,.sh .btn{transition:filter .2s,transform .12s}#main .btn:active,.sh .btn:active{transform:scale(.97)}
 /* Card rows: four cards on a computer, fewer on small screens, and the rest slide */
 .row4{--n:4;--gap:18px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--mute) transparent;margin:0 -8px;padding:8px 8px 20px;scroll-padding:0 8px}
-.row4>*{flex:0 0 calc((100% - (var(--n) - 1)*var(--gap))/var(--n));min-width:0;scroll-snap-align:start}.row4>[hidden]{display:none}
+.row4>*{flex:none;width:calc((100% - (var(--n) - 1)*var(--gap))/var(--n));scroll-snap-align:start}.row4>[hidden]{display:none}
 .revs:not(:has(>:nth-child(4))){--n:3}
 .row4>:hover{box-shadow:0 5px 12px #101a331f!important}
-#cr article{padding:22px}#cr .cl2{gap:4px 14px;font-size:.92rem}
 .arrows{align-items:center}.arrows[hidden]{display:none}.arrows span{color:var(--mute);font-size:.92rem;font-weight:600;margin-right:6px;white-space:nowrap}.arrows.end{justify-content:flex-end;margin-bottom:10px}
 @media(max-width:1099px){.row4,.revs.row4{--n:3}}@media(max-width:860px){.row4,.revs.row4{--n:2.25}}
 @media(max-width:560px){.row4,.revs.row4{--n:1.18;--gap:14px;margin:0 -20px;padding:6px 20px 16px;scroll-padding:0 20px}.arrows{display:none}}
@@ -63,7 +63,7 @@ a[href^="tel:"]{white-space:nowrap}
 .rev-ask .btn svg{margin-right:6px}
 /* Phones: shorter cards */
 @media(max-width:560px){
-.why .ic{width:44px;height:44px;flex:none;font-size:1.15rem}
+#courses article{flex-direction:row;gap:16px;padding:18px}#courses .ic,.why .ic{width:44px;height:44px;flex:none;font-size:1.15rem}#courses .g{gap:12px}#courses .cl2{gap:4px 14px;font-size:.95rem}
 .why{gap:12px}.why>div{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:18px}.why .ic{grid-row:span 2;margin:0}.why p{margin-top:4px}
 }
 
@@ -73,8 +73,8 @@ a[href^="tel:"]{white-space:nowrap}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 .hero .w>.two>*,#home .two>div:first-child>*{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards}
 #home .two>div:first-child>:nth-child(2){animation-delay:.07s}#home .two>div:first-child>:nth-child(3){animation-delay:.14s}#home .two>div:first-child>:nth-child(4){animation-delay:.21s}
-.hero .tiles a{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(.1s + var(--n,0)*.05s)}
+.hero .tiles a{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(.1s + var(--delay,0)*.05s)}
 .hero .two>.try{animation-delay:.12s}
-.rv{opacity:0}.rv-in{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--n,0)*.07s)}
+.rv{opacity:0}.rv-in{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--delay,0)*.07s)}
 .sh details[open]>div,.faq details[open]>p,.mods details[open]>ul,.try details[open]>p{animation:drop .22s ease-out}
 }
