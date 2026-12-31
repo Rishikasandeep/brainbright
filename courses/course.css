@@ -49,7 +49,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;border:1px solid va
 @media(max-width:480px){.mods summary{padding:14px 16px}.mods ul{padding:0 16px 18px 94px}}
 @media(prefers-reduced-motion:reduce){.mods summary::after{transition:none}}
 .sudoku{display:grid;grid-template-columns:repeat(4,1fr);width:184px;margin:16px 0;border:3px solid #101a33;border-radius:8px;overflow:hidden}.sudoku>*{display:grid;place-items:center;aspect-ratio:1;border:1px solid #b9c1d6;font:700 1.25rem 'Plus Jakarta Sans',sans-serif}.sudoku b{background:#fcd34d}.sudoku>:nth-child(4n+2){border-right:3px solid #101a33}.sudoku>:nth-child(n+5):nth-child(-n+8){border-bottom:3px solid #101a33}
-.board{display:grid;grid-template-columns:repeat(5,1fr);width:190px;margin:16px 0;border:3px solid #5b3413;border-radius:8px;overflow:hidden}.board>*{display:grid;place-items:center;aspect-ratio:1;background:#f3e0c2}.board>:nth-child(even){background:#c08a55}.board b{font-size:1.7rem;line-height:1;font-weight:400}.board .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:#1e1b4b}
 /* Phone menu and quick contact bar */
 .quick{display:none}
 
