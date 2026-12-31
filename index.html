@@ -159,7 +159,7 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 #p-sessions{--bp:url(bg-sessions.webp)}#p-events{--bp:url(bg-programmes.webp)}
 #whatson p.none{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:1;margin:0;padding:30px 24px;text-align:center;color:var(--mute);line-height:1.55}.none b{color:var(--ink);font-size:1.12rem}.none span{max-width:40ch}.none .btn{min-height:44px;margin-top:8px;padding:9px 20px}.none .more{min-height:40px}
 /* Long lists scroll inside the card, so the section keeps its length. The shade shows there is more. */
-#sl,#pl{max-height:372px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8b93b0 transparent}#sl:focus-visible,#pl:focus-visible{outline:3px solid var(--blue,#1d4ed8);outline-offset:-3px}
+#sl,#pl{max-height:384px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8b93b0 transparent}#sl:focus-visible,#pl:focus-visible{outline:3px solid var(--blue,#1d4ed8);outline-offset:-3px}
 .wl.below{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),#0004);mask-image:linear-gradient(#000 calc(100% - 34px),#0004)}
 @media(max-width:860px){#sl,#pl{max-height:min(480px,70vh)}}
 .wl .is-free{background:#0f766e;color:#fff}.wl .is-paid{background:#fde047;color:#101a33}
@@ -179,7 +179,7 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 @media(max-width:560px){
 #home{padding:22px 0 10px}#home .two{grid-template-columns:1fr;gap:16px}.things{width:min(340px,96%);margin:0 auto}#home h1{font-size:1.95rem}#home .lead{font-size:1rem}#home .actions{flex-wrap:nowrap;gap:8px}#home .actions .btn{flex:1;padding:10px 6px;font-size:.88rem;white-space:normal;text-align:center}#home .actions svg{display:none}.facts{gap:2px 14px;margin-top:14px;font-size:.85rem}
 .tabs{display:flex}.tabs button{flex:1 1 auto;justify-content:center;gap:6px;padding:8px 5px;font-size:.86rem;line-height:1.25}.tabs svg{display:none}
-.wl{gap:10px}#sl .card,.pcard{gap:8px 12px;padding:12px}.pcard{grid-template-columns:48px 1fr;align-items:start}.pact{grid-column:2;flex-direction:row;align-items:center;gap:8px}.wl .btn{min-height:44px;padding:8px 14px}.more{min-height:44px}
+.wl{gap:10px}#sl .card,.pcard{gap:8px 12px;padding:12px}#sl .card,.pcard{grid-template-columns:48px 1fr;align-items:start}.pact{grid-column:2;flex-direction:row;align-items:center;gap:8px}.wl .btn{min-height:44px;padding:8px 14px}.more{min-height:44px}
 #contact form{grid-template-columns:1fr}.map{height:200px}
 #courses .g{grid-template-columns:1fr 1fr;gap:10px}#courses article{flex-direction:column;gap:10px;padding:14px}#courses .ic{width:40px;height:40px}#courses .in>p,#courses .cl2 a:first-child{display:none}#courses .in{gap:2px;width:100%;justify-content:space-between}#courses h3{font-size:1rem}#courses h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}#courses .cl2{position:relative;z-index:1}#courses .cl2 a{min-height:44px;display:flex;align-items:center}
 .tpmore{display:block;grid-column:1/-1}.tp{grid-template:"photo name" auto "bio bio" auto "info info" auto "more more" auto/104px 1fr}.tpmore{grid-area:more}
@@ -422,10 +422,10 @@ const listNote=(p,name,n)=>{p.textContent='';p.classList.toggle('none',!n);if(n)
  const w=add('a','Ask on WhatsApp',name==='sessions'?'more':'btn','https://wa.me/919886767729?text='+encodeURIComponent(msg));w.target='_blank';w.rel='noopener';w.setAttribute('aria-label','Ask on WhatsApp (opens in a new tab)')};
 // The day and month from a date such as "Thursday, 7 January 2027", for the coloured date box
 const dateBox=t=>{const m=String(t||'').match(/(\d{1,2})\s+([A-Za-z]{3})/),d=document.createElement('div'),b=document.createElement('b');d.className='day';d.setAttribute('aria-hidden','true');if(m){b.textContent=m[1];d.append(b,m[2])}return d};
-const together=t=>String(t||'').trim().replace(/\s+/g,'\u00a0'); // keeps a time on one line
+const together=t=>String(t||'').trim().replace(/\s+(?!to\b)/g,'\u00a0'); // keeps a time on one line, or a start and end time on two
 // "Thursday, 7 January 2027" becomes "Thu, 7 Jan 2027", and "10 Apr 2027 to 20 Apr 2027" becomes "10 to 20 Apr 2027"
 const shortDate=t=>String(t||'').replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/,'$1').replace(/(\d{1,2} [A-Z][a-z]{2})[a-z]*(?= \d{4})/g,'$1').replace(/^(\d{1,2}) ([A-Za-z]{3} \d{4}) to (\d{1,2} \2)$/,'$1 to $3');
-const noIST=t=>String(t||'').replace(/\s*\(?ist\)?\s*$/i,''); // the site adds IST itself
+const noIST=t=>String(t||'').replace(/\s*\(?\bist\b\)?/gi,'').trim(); // the site adds IST itself
 (()=>{
 const q=i=>document.getElementById(i),f=q('rf'),el=(t,x)=>{const n=document.createElement(t);n.textContent=x;return n};
 async function load(){
@@ -438,11 +438,12 @@ async function load(){
    const c=el('div','');c.className='card';
    // A paid session opens the Google payment form. If its fee is missing in the sheet, parents can ask on WhatsApp.
    const form=/^https:\/\/(docs\.google\.com|forms\.gle)\//.test(s.url||'')?s.url:'',out=s.paid&&!s.full;
-   const b=el(out?'a':'button',s.full?'Full':out&&!form?'Ask us':'Register');b.className='btn';
+   const b=el(out?'a':'button',s.full?'Full':out?form?'Register now':'Ask us':'Register');b.className='btn';
    if(out){b.href=form||'https://wa.me/919886767729?text='+encodeURIComponent('Hello AS Brain Bright Centre, I would like to join the paid online session: '+s.title+' ('+shortDate(s.date)+').');b.target='_blank';b.rel='noopener'}else b.disabled=s.full;
    if(!out)b.onclick=()=>{f.reset();f.elements.eventId.value=s.id;q('rt').textContent='Register for '+s.title;q('rm').textContent='';f.classList.remove('done');f.querySelector('button').disabled=false;q('dlg').showModal();q('dlg').scrollTop=0};
    const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));if(typeof s.paid==='boolean'){const t=el('span',s.paid?'Paid':'Free');t.className='tag '+(s.paid?'is-paid':'is-free');ttl.append(t)}
-   i.append(ttl,el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),el('p',[s.description,s.paid&&s.fee?'Fee\u00a0₹'+Number(s.fee).toLocaleString('en-IN'):''].filter(Boolean).join(' · ')));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));c.append(dateBox(s.date),i,b);return c}));
+   i.append(ttl,el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),el('p',[String(s.description||'').trim().split('\n')[0],s.paid?s.fee?'Fee\u00a0₹'+Number(s.fee).toLocaleString('en-IN'):'Ask us for the fee':''].filter(Boolean).join(' · ')));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);
+   c.append(dateBox(s.date),i,act);if(!out&&!s.full&&new URLSearchParams(location.search).get('register')===s.id){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>b.click())}return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
 f.onsubmit=async e=>{
