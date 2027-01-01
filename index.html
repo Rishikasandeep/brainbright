@@ -117,7 +117,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 .pi{position:relative;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--line)}.pi img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#c9d1e855}
 .pv{margin:auto;padding:0 0 6px;border:0;background:none;color:#fff;max-width:none;max-height:none;width:min(1100px,94vw)}.pv::backdrop{background:#0b0d2be6}.pv img{display:block;margin:0 auto;max-width:100%;height:auto;max-height:70dvh;border-radius:12px}.pv div{margin-top:14px;display:flex;gap:10px;justify-content:center}.pv button{min-height:44px;padding:8px 20px;border:0;border-radius:10px;background:#fff;color:#101a33;font:inherit;font-weight:700;cursor:pointer}
 .vd.wide iframe{height:auto;width:min(960px,92vw,142dvh);aspect-ratio:16/9}.vd button{display:block;margin:0 0 10px auto;min-height:44px;padding:8px 20px;border:0;border-radius:10px;background:#fff;color:#101a33;font:inherit;font-weight:700;cursor:pointer}
-.play{position:absolute;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#101a33e0;border:2px solid #fff;transition:transform .2s}.play::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}.pi:hover .play{transform:scale(1.1)}
+.play{position:absolute;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#101a33e0;border:2px solid #fff;transition:transform .2s}.play::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}.pi:hover .play{transform:scale(1.1)}.vt{position:absolute;inset:auto 0 0;padding:40px 14px 12px;background:linear-gradient(#0b102300,#0b1023e6 62%);color:#fff;pointer-events:none}.vt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.92rem;font-weight:600;line-height:1.3}@media(max-width:560px){.vt{padding:28px 10px 8px}.vt span{font-size:.8rem}#gl>[data-s=small] .play{width:44px;height:44px;margin-bottom:28px}}
 #gf[hidden],#gl[hidden]{display:none}.mt-more p+p{margin-top:12px}
 .social{display:flex;align-items:center;gap:12px;margin-top:4px}
 .cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
@@ -639,7 +639,7 @@ const SITE={
  const pic=(id,w)=>'https://lh3.googleusercontent.com/d/'+id+'=w'+w;
  const button=(t,f)=>{const b=el('button',t);b.type='button';b.onclick=f;return b};
  const show=(d,from,label)=>{d.setAttribute('aria-label',label);d.addEventListener('click',e=>{if(e.target===d)d.close()});d.onclose=()=>{d.remove();from.focus()};document.body.append(d);d.showModal()};
- const play=(v,from)=>{const r=el('iframe'),d=el('dialog','','vd'+(v.short?'':' wide'));r.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0';r.title=v.title;r.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';r.allowFullscreen=true;r.referrerPolicy='strict-origin-when-cross-origin';d.append(button('Close',()=>d.close()),r);show(d,from,v.title)};
+ const play=(v,from)=>{const r=el('iframe'),d=el('dialog','','vd'+(v.short?'':' wide'));r.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0';r.title=v.title||'Video';r.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';r.allowFullscreen=true;r.referrerPolicy='strict-origin-when-cross-origin';d.append(button('Close',()=>d.close()),r);show(d,from,v.title||'Video')};
  const view=from=>{
   const all=[...q('gl').children].filter(x=>x.dataset.k==='photo');let i=all.indexOf(from),sx=null;
   const d=el('dialog','','pv'),g=el('img'),r=el('div'),go=n=>{i=(n+all.length)%all.length;g.src=pic(all[i].item.id,1600);g.alt='Photo '+(i+1)+' from our centre'};
@@ -647,19 +647,26 @@ const SITE={
   if(all.length>1){d.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')go(i+(e.key==='ArrowRight'?1:-1))};d.onpointerdown=e=>{sx=e.clientX};d.onpointerup=e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null}}
   d.append(g,r);go(i);show(d,from,'Photo')};
  const drop=(...a)=>{all=all.filter(x=>!a.includes(x));a.forEach(x=>x.remove());tabs()};
+ // The YouTube title without its hashtags and emoji
+ // and with these spellings put right. To correct another word, add it here.
+ const SPELL=[[/\brub(?:ix|iks|ics|ick?s|ik'?s|ik’s)(?:'s|’s)?\s+cu[bd]e(s?)\b/gi,'Rubik’s Cube$1'],[/\bvedi[ck]k?\s*math(?:s|'s|’s)?\b/gi,'Vedic Maths'],[/\bsud[ou]k[ou]\b/gi,'Sudoku'],[/\bcursive\s+hand\s*writt?ing\b/gi,'Cursive handwriting'],[/\bhand\s*writt?ing\b/gi,'handwriting'],[/\bcall?igr[ae]phy\b/gi,'calligraphy'],[/\b(?:phonics|fonics|phonix)\b/gi,'Phonics'],[/\bgramm[ae]r\b/gi,'grammar'],[/\benglish\b/gi,'English'],[/\bcompitition/gi,'competition'],[/\bperfomance/gi,'performance'],[/\bexperiement/gi,'experiment'],[/\bstudnet/gi,'student'],[/\bknowlege\b/gi,'knowledge'],[/\bsolveing\b/gi,'solving'],[/\btechnology the boon\b/gi,'Technology: the boon']];
+ const neat=t=>{t=String(t||'').split(/\s*#/)[0].replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]+/gu,' ').replace(/,(?=[^\s\d])/g,', ').replace(/\s+/g,' ').trim();SPELL.forEach(([a,b])=>t=t.replace(a,b));return t.charAt(0).toUpperCase()+t.slice(1)};
  const tile=v=>{
+  if(!v.photo)v={...v,title:neat(v.title)};
   const b=button('',()=>v.photo?view(b):play(v,b)),g=el('img');b.className='pi';b.item=v;b.dataset.k=v.photo?'photo':'video';if(BARS.includes(v.id))b.dataset.bars='';g.alt=v.photo?'Photo from our centre':'';g.loading='lazy';
   if(v.photo){g.referrerPolicy='no-referrer';g.src=pic(v.id,1000);g.onerror=()=>drop(b)}
   else{ // the tall picture of a Short, cropped to its middle; the usual picture if there is none
-   const usual='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';b.setAttribute('aria-label','Play video: '+v.title);g.src=v.short?'https://i.ytimg.com/vi/'+v.id+'/oardefault.jpg':usual;const none=()=>{if(g.src!==usual)g.src=usual;else drop(b)};g.onerror=()=>{if(g.src===usual)g.remove();else g.src=usual};g.onload=()=>{if(g.naturalWidth===120)none()}} // YouTube sends a small grey picture, 120 wide, for a deleted video
-  b.append(g);if(!v.photo)b.append(el('span','','play'));return b};
+   const usual='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';b.setAttribute('aria-label',v.title?'Play video: '+v.title:'Play video');g.src=v.short?'https://i.ytimg.com/vi/'+v.id+'/oardefault.jpg':usual;const none=()=>{if(g.src!==usual)g.src=usual;else drop(b)};g.onerror=()=>{if(g.src===usual)g.remove();else g.src=usual};g.onload=()=>{if(g.naturalWidth===120)none()}} // YouTube sends a small grey picture, 120 wide, for a deleted video
+  b.append(g);if(!v.photo){b.append(el('span','','play'));if(v.title){const c=el('span','','vt');c.append(el('span',v.title));b.append(c)}}return b};
  // The photo wall. Every five items make one screen: two tall tiles, one wide and two small. Shorts take the tall places and an ordinary video the wide one.
  // Fewer than five left at the end are all tall, with an ordinary video large.
  let all=[],kind='';const film=b=>!b.item.photo&&(!b.item.short||BARS.includes(b.item.id));
+ // Photos and videos take turns, newest first, so both are on the first screen
+ const mix=a=>{const V=a.filter(b=>!b.item.photo),P=a.filter(b=>b.item.photo),v=V.length,p=P.length,out=[];while(V.length||P.length)out.push((V.length*p>=P.length*v&&V.length?V:P.length?P:V).shift());return out};
  const pick=k=>{kind=k;[...q('gf').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
-  const a=all.filter(x=>!k||x.dataset.k===k),out=[];
+  const a=k?all.filter(x=>x.dataset.k===k):mix(all),out=[];
   for(let n=0;n<a.length;n+=5){let s=a.slice(n,n+5),t=s.map(x=>film(x)?'big':'tall');
-   if(s.length===5){const w=s.find(film)||s[2],r=s.filter(x=>x!==w).sort((x,y)=>film(x)-film(y));s=[r[0],r[1],w,r[2],r[3]];t=['tall','tall','wide','small','small']}
+   if(s.length===5){const w=s.find(film)||s.slice(2).find(x=>x.item.photo)||s[2],r=s.filter(x=>x!==w).sort((x,y)=>film(x)-film(y));s=[r[0],r[1],w,r[2],r[3]];t=['tall','tall','wide','small','small']}
    s.forEach((x,i)=>{x.dataset.s=t[i];x.hidden=false;out.push(x)})}
   const rest=all.filter(x=>!out.includes(x));rest.forEach(x=>x.hidden=true);q('gl').replaceChildren(...out,...rest);q('gl').scrollTo({left:0,behavior:'instant'})};
  const tabs=()=>{const n=all.filter(x=>x.dataset.k==='photo').length;q('gf').hidden=!n||n===all.length;pick(q('gf').hidden?'':kind);q('gl').hidden=!all.length};
