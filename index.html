@@ -139,7 +139,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 .bd-row i{display:grid;place-items:center;width:50px;height:50px;overflow:hidden;border-radius:12px;background:var(--k);color:#fff}.bd-row i img{width:100%;height:100%;object-fit:cover}.bd-row i svg{width:26px;height:26px}.bd-row b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.95rem;line-height:1.35;overflow-wrap:anywhere}.bd-row small{display:block;margin-top:2px;color:var(--mute);font-size:.82rem}
 @media(prefers-reduced-motion:no-preference){.bd-show>*{animation:bdin .35s ease-out}@keyframes bdin{from{opacity:0;transform:translateY(8px)}}}
 @media(max-width:1000px){.bd{grid-template-columns:1fr}.bd-list{flex:none;max-height:296px}.bd-show{min-height:320px}}
-@media(max-width:620px){.bd-show{grid-template-columns:1fr;min-height:0}.bd-pic{min-height:210px}.bd-pic.has{min-height:260px}.bd-txt{padding:20px 18px 22px;justify-content:flex-start}.bd-pic .cup{width:130px}.bd-txt .btn{width:100%;text-align:center}}
+@media(max-width:620px){.bd-show{grid-template-columns:1fr;min-height:0}.bd-pic{min-height:210px}.bd-pic.has{min-height:260px}.bd-txt{padding:20px 18px 22px;justify-content:flex-start}.bd-pic .cup{width:130px}}
 </style>
 <link rel="stylesheet" href="site.css?v=17">
 <style>
@@ -731,7 +731,6 @@ const SITE={
    i.onerror=()=>{const d=el('div','bd-pic');plain(d);pic.replaceWith(d)}}else plain(pic); // a picture that cannot be opened gives way to the icon
   type.append(icon(a),a.type||'News');top.append(type);if(a.date)top.append(el('time','',a.date));if(isNew(a))top.append(el('span','bd-new','New'));
   const msg=el('p','bd-msg cut',a.message);txt.append(top,el('h3','',a.title));if(a.message)txt.append(msg);
-  if(/^https?:\/\//.test(a.link||'')){const b=el('a','btn',a.button||'Know more');b.href=a.link;if(!a.link.startsWith(location.origin+location.pathname)){b.target='_blank';b.rel='noopener';b.setAttribute('aria-label',b.textContent+' (opens in a new tab)')}txt.append(b)}
   box.replaceChildren(pic,txt);
   if(a.message&&msg.scrollHeight>msg.clientHeight+3){const m=el('button','bd-all','Read more');m.type='button';m.onclick=()=>{m.textContent=msg.classList.toggle('cut')?'Read more':'Show less'};msg.after(m)}};
  q('bn').textContent=list.length;q('bl').closest('.bd').classList.toggle('solo',list.length<2);
