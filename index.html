@@ -123,7 +123,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 #gf[hidden],#gl[hidden]{display:none}.ytlink{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700}
 .cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
 </style>
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 <style>
 /* Homepage layout: keeps the page short. Loaded after site.css so it can adjust the shared cards. */
 section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
@@ -192,9 +192,9 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 .wl{grid-auto-rows:max-content}.soon{display:none}.wl>*:first-child .soon{display:inline-block;justify-self:start;margin-bottom:6px;padding:4px 12px;border-radius:20px;background:#fde047;color:#101a33;font-size:.84rem;font-weight:800}
 #whatson .wl>*:first-child{--on:#fff;grid-template-columns:64px 1fr;gap:16px 18px;align-items:start;padding:22px;border:0;border-radius:20px;background:linear-gradient(120deg,#1d4ed8,#4338ca 60%,#6d28d9);color:#fff;overflow:hidden}
 #whatson #pl>*:first-child{background:linear-gradient(120deg,#0f766e,#0f5f6e 55%,#155e9c)}
-#whatson .wl>*:first-child::before{content:"";position:absolute;right:14px;top:50%;bottom:auto;width:32%;max-width:none;height:76%;transform:translateY(-50%);background:var(--bp) right center/contain no-repeat;opacity:1}
-#whatson .wl>*:first-child>div:nth-child(2){padding-right:36%}
-.wl>*:first-child h3{font-size:1.4rem;line-height:1.25}.wl>*:first-child strong{margin-top:4px;font-size:1rem}#sl>.card:first-child p,#pl>.pcard:first-child p{margin-top:2px;color:#e6ebfa;font-size:.93rem}
+#whatson .wl>*:first-child::before{content:"";position:absolute;right:14px;top:50%;bottom:auto;width:27%;max-width:none;height:70%;transform:translateY(-50%);background:var(--bp) right center/contain no-repeat;opacity:1}
+#whatson .wl>*:first-child>div:nth-child(2){padding-right:30%}
+.wl>*:first-child h3{font-size:1.3rem;line-height:1.25}.wl>*:first-child .when{margin:5px 0 3px;font-size:.86rem}#sl>.card:first-child p,#pl>.pcard:first-child p{margin-top:2px;color:#e6ebfa;font-size:.86rem}
 #whatson .wl>*:first-child .day{padding:9px 0;border-radius:14px;background:#fff;color:#1e1b4b;font-size:.9rem}.wl>*:first-child .day b{font-size:1.75rem}
 .wl>*:first-child .pact{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.wl>*:first-child .btn{min-height:46px;padding:9px 26px;font-size:1rem}.wl>*:first-child .more{min-height:46px;padding:0 18px;border:1.5px solid #ffffff8c;border-radius:12px;color:#fff;font-size:.95rem;text-decoration:none}.wl>*:first-child .more:hover{background:#ffffff24}
 @media(min-width:861px){.panels{gap:28px}.panels>div{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
@@ -208,13 +208,13 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 @media(max-width:560px){#whatson .wl>*:first-child{grid-template-columns:56px 1fr;gap:12px 14px;padding:16px}#whatson .wl>*:first-child::before{top:14px;right:10px;width:31%;height:96px;transform:none}#whatson .wl>*:first-child>div:nth-child(2){padding-right:0}.wl>*:first-child h3{font-size:1.2rem;padding-right:38%}.wl>*:first-child .pact{gap:10px}.wl>*:first-child .pact>*{flex:1}.wl>*:first-child .btn,.wl>*:first-child .more{padding:9px 10px}}
 /* Every card keeps one size. Long titles and descriptions end with "…"; the details page shows them in full. */
 .wl h3,.wl .dsc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere}.wl .dsc{white-space:normal!important}.wl .dsc:has(+.met:empty){-webkit-line-clamp:2}.wl>*:first-child h3,.wl>*:first-child .dsc{-webkit-line-clamp:2!important}
-.ttl,.wl .met{min-width:0;max-width:100%}.wl .met{display:flex;gap:2px 16px;font-size:.86rem;color:var(--mute)}.wl .met:empty{display:none}.wl>*:first-child .met{display:grid;gap:3px;margin-top:7px;font-size:.93rem;color:#fff}.wl>*+*>div:nth-child(2){grid-template-columns:minmax(0,1fr) auto;column-gap:12px}.wl>*+*>div:nth-child(2)>*{grid-column:1/-1}
+.ttl,.wl .met{min-width:0;max-width:100%}.wl .met{display:flex;gap:2px 16px;font-size:.86rem;color:var(--mute)}.wl .met:empty{display:none}.wl>*:first-child .met{display:grid;gap:2px;margin-top:4px;font-size:.86rem;color:#fff}.wl>*+*>div:nth-child(2){grid-template-columns:minmax(0,1fr) auto;column-gap:12px}.wl>*+*>div:nth-child(2)>*{grid-column:1/-1}
 .wl>*+*>div:has(>.price)>.dsc{grid-column:1}.wl>*+* .ttl{grid-row:1}.wl>*+* strong{grid-row:2}.wl>*+* .dsc{grid-row:3}.wl>*+* .met{grid-row:4;margin-top:3px}.wl>*+*>div>.price{grid-column:2;grid-row:3;align-self:center;margin:-6px 0}.wl>*+* .dsc,.wl>*+* .met{align-self:start}.wl>*+* .price:has(s){gap:0 6px;padding:3px 9px}.wl>*+* .price:has(s) .pl,.wl>*+* .price s{font-size:.8rem}.wl>*+* .price:has(s) b{font-size:1.04rem}
-#whatson .wl>*+*{min-height:118px}#whatson .wl>*:first-child{min-height:348px;grid-template-rows:1fr auto}.wl>*:first-child .pact>.price{margin:0 0 0 auto}.wl>*:first-child .pact .btn{padding-inline:20px}.wl>*:first-child .pact>.price:has(s){padding:7px 12px;gap:0 8px}.wl>*:first-child .pact>.price:has(s) b{font-size:1.35rem}.wl>*:first-child .pact>.price s{font-size:.92rem}#whatson .wl>*:first-child .pact{gap:10px}
+#whatson .wl>*+*{min-height:118px}#whatson .wl>*:first-child{min-height:358px;grid-template-rows:1fr auto}.wl>*:first-child .pact>.price{margin:0 0 0 auto}.wl>*:first-child .pact .btn{padding-inline:20px}.wl>*:first-child .pact>.price:has(s){padding:7px 12px;gap:0 8px}.wl>*:first-child .pact>.price:has(s) b{font-size:1.35rem}.wl>*:first-child .pact>.price s{font-size:.92rem}#whatson .wl>*:first-child .pact{gap:10px}
 @media(max-width:1150px){.wl>*:first-child .pact{flex-wrap:wrap}.wl>*:first-child .pact>.price{order:-1;flex:1 0 100%;display:flex!important;flex-wrap:wrap;justify-content:flex-end;height:38px;overflow:hidden;gap:12px 8px!important;padding:5px 12px!important;white-space:nowrap} /* the saving drops out of view if there is no room */
-.wl>*:first-child .pact>.price b{font-size:1.35rem!important}.wl>*:first-child .pact>.price>*{order:0!important}.wl>*:first-child .pact>.price .pl{margin-right:auto}#whatson #sl>*+*{min-height:122px}#whatson #pl>*+*{min-height:138px}.wl>*+* .met{display:grid}.wl>*+*>div:has(>.price)>.met{grid-column:1}.wl>*+*>div>.price{grid-row:3/span 2;margin:0}.wl>*+*>div:has(>.met:empty)>.price{grid-row:3}
+.wl>*:first-child .pact>.price b{font-size:1.35rem!important}.wl>*:first-child .pact>.price>*{order:0!important}.wl>*:first-child .pact>.price .pl{margin-right:auto}#whatson .wl>*:first-child{min-height:386px}#whatson #sl>*+*{min-height:122px}#whatson #pl>*+*{min-height:138px}.wl>*+* .met{display:grid}.wl>*+*>div:has(>.price)>.met{grid-column:1}.wl>*+*>div>.price{grid-row:3/span 2;margin:0}.wl>*+*>div:has(>.met:empty)>.price{grid-row:3}
 .wl>*+* .price{display:grid;justify-items:start;gap:0;padding:3px 10px;line-height:1.35}.wl>*+* .price b{font-size:1.05rem}.wl>*+* .price:has(s){grid-template-columns:auto auto;gap:0 5px}.wl>*+* .price:has(s) b{grid-column:1/-1}}
-@media(max-width:860px){#whatson #sl>*+*{min-height:174px}#whatson #pl>*+*{min-height:192px}#whatson .wl>*:first-child{min-height:376px}.wl>*+* .pact{align-self:end}}
+@media(max-width:860px){#whatson #sl>*+*{min-height:174px}#whatson #pl>*+*{min-height:192px}#whatson .wl>*:first-child{min-height:386px}.wl>*+* .pact{align-self:end}}
 @media(max-width:374px){.wl>*:first-child .pact>.price em{display:none}}
 @media(max-width:350px){#whatson #sl>*+*{min-height:190px}#whatson #pl>*+*{min-height:232px}.wl>*+*>div:has(>.price)>.met{grid-column:1/-1!important}.wl>*+*>div>.price{grid-row:3!important}#whatson .wl>*:first-child::before{display:none}.wl>*:first-child h3{padding-right:0}}
 /* Life at Brain Bright: a photo wall on a sky blue background */
@@ -503,7 +503,10 @@ const dotted=(tag,parts)=>{const e=document.createElement(tag);parts.filter(Bool
 const about=p=>{const e=document.createElement('p');e.className='dsc';e.textContent=String(p.description||'').replace(/\s+/g,' ').trim();return e};
 // Venue and last date to register, each with a small icon. Left out when the sheet has none.
 const sign=(d,text,c)=>{const w=document.createElement('span'),s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');w.className='sg '+c;s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',d);s.append(p);const t=document.createElement('span');t.textContent=text;w.append(s,t);return w};
-const signs=(venue,last)=>[String(venue||'').trim()&&sign('M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',String(venue).trim(),'at'),last&&sign('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2','Register by '+String(last).replace(/ \d{4}$/,''),'by')].filter(Boolean);
+const signs=(venue,last)=>[String(venue||'').trim()&&sign('M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',String(venue).trim(),'at'),last&&sign('M6.500 3h11M6.500 21h11M8 3v3.500l4 5.500 4-5.500V3M8 21v-3.500l4-5.500 4 5.500V21','Register by '+String(last).replace(/ \d{4}$/,''),'by')].filter(Boolean);
+// The large card shows the day, date and year in full, with the time on its own line: "Fri, 5 Feb 2027 to Mon, 15 Feb 2027"
+const fullDate=t=>(String(t||'').match(/\d{1,2} [A-Z][a-z]{2}[a-z]* \d{4}/g)||[]).map(x=>{const [d,m,y]=x.split(' '),at=new Date(Date.UTC(y,'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m.slice(0,3))/3,d));return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][at.getUTCDay()]+', '+d+' '+m.slice(0,3)+' '+y}).map(x=>x.replace(/ /g,'\u00a0')).join(' to ');
+const when=(dates,time)=>{const e=document.createElement('strong');e.className='when';e.append(...[dates&&sign('M5 6h14v14H5zM5 10.500h14M9 3.500v4M15 3.500v4',fullDate(dates)||dates,'on'),' ',time&&sign('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',time,'tm')].filter(Boolean));return e};
 const meta=(venue,last,left)=>{const e=document.createElement('div');e.className='met';e.append(...signs(venue,last));if(left>0)e.append(left+(left===1?' seat left':' seats left'));return e};
 const typeTag=paid=>{const t=document.createElement('span');t.textContent=paid?'Paid':'Free';t.className='tag '+(paid?'is-paid':'is-free');return t};
 // The date box, with the Free or Paid tag below it.
@@ -524,7 +527,7 @@ async function load(){
    if(out){b.href=form||'https://wa.me/919886767729?text='+encodeURIComponent('Hello AS Brain Bright Centre, I would like to join the paid online session: '+s.title+' ('+shortDate(s.date)+').');b.target='_blank';b.rel='noopener'}else b.disabled=s.full;
    if(!out)b.onclick=()=>registerFor(s);
    const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));
-   i.append(soon(s.date,s.featured),ttl,el('strong',[shortDate(s.date).replace(/ \d{4}/g,''),together(tidyTime(s.time,true))].filter(Boolean).join(', ')),about(s),meta('',s.lastDate,s.left));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);(n?i:act).append(priceTag(s)); // bottom right of the large card, beside the description on the others
+   i.append(soon(s.date,s.featured),ttl,n?el('strong',[shortDate(s.date).replace(/ \d{4}/g,''),together(tidyTime(s.time,true))].filter(Boolean).join(', ')):when(s.date,tidyTime(s.time,true)),about(s),meta('',s.lastDate,s.left));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);(n?i:act).append(priceTag(s)); // bottom right of the large card, beside the description on the others
    c.append(dateCol(s.date,s.paid),i,act);if(!out&&!s.full)asked(s.id,()=>registerFor(s));return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
@@ -556,7 +559,7 @@ load();
   q('pl').replaceChildren(...topFirst(list).map((p,n)=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
    const top=el('div','','ttl');top.append(t);
-   i.append(soon(p.dates,p.featured),top,el('strong',[shortDate(p.dates).replace(/ \d{4}/g,''),together(tidyTime(p.time))].filter(Boolean).join(', ')),about(p),meta(p.venue,p.lastDate,p.left));(n?i:act).append(priceTag(p));
+   i.append(soon(p.dates,p.featured),top,n?el('strong',[shortDate(p.dates).replace(/ \d{4}/g,''),together(tidyTime(p.time))].filter(Boolean).join(', ')):when(p.dates,tidyTime(p.time)),about(p),meta(p.venue,p.lastDate,p.left));(n?i:act).append(priceTag(p));
    c.append(dateCol(p.dates,p.paid),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
    else if(p.paid===false){const b=el('button','Register','btn');b.type='button';b.setAttribute('aria-label','Register for '+p.title);b.onclick=()=>registerFor(p);act.prepend(b);asked(p.id,()=>registerFor(p))}
