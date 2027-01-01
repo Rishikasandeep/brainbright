@@ -173,7 +173,7 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 @media(min-width:861px){
 .tabs{display:none}.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panels>div{display:flex;flex-direction:column;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px #101a330a,0 6px 20px #101a330d}
 .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#1d4ed8;color:#fff;font-size:1.05rem}#p-events .ph{background:#0f766e}.ph span{margin-left:auto;min-width:28px;padding:1px 9px;border-radius:20px;background:#ffffff33;font-size:.88rem;text-align:center}.ph span:empty{display:none}
-.panels>div{position:relative}.panels>div::before{content:"";position:absolute;inset:52px 60px 12px;background:var(--bp) center/contain no-repeat;opacity:.1;pointer-events:none}.panels>div>*{position:relative}
+.panels>div{position:relative}
 .panels>div>p{padding:14px 16px;margin:0}.panels>div>p:empty{display:none}
 #whatson .wl{gap:0}#whatson .wl>*{background:none;padding:11px 16px;border:0;border-radius:0;box-shadow:none}#whatson .wl>*+*{border-top:1px solid var(--line)}
 }
@@ -190,6 +190,27 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 #courses .g{grid-template-columns:1fr 1fr;gap:10px}#courses article{flex-direction:column;gap:10px;padding:14px}#courses .ic{width:40px;height:40px}#courses .in>p,#courses .cl2 a:first-child{display:none}#courses .in{gap:2px;width:100%;justify-content:space-between}#courses h3{font-size:1rem}#courses h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}#courses .cl2{position:relative;z-index:1}#courses .cl2 a{min-height:44px;display:flex;align-items:center}
 
 }
+/* What's On: a dark band, with the next session and the next programme as large cards */
+#whatson{background:radial-gradient(circle at 12% 0,#1d4ed8a6,transparent 46%),radial-gradient(circle at 92% 100%,#0f766ea6,transparent 48%),linear-gradient(135deg,#0b0d2b,#1e1b4b 60%,#2e1065)}
+#whatson .head h2{color:#fff}#whatson .head p,#ss,#ps{color:#dfe4f5}
+.wl{grid-auto-rows:max-content}.soon{display:none}.wl>*:first-child .soon{display:inline-block;justify-self:start;margin-bottom:6px;padding:4px 12px;border-radius:20px;background:#fde047;color:#101a33;font-size:.84rem;font-weight:800}
+#whatson .wl>*:first-child{--on:#fff;grid-template-columns:64px 1fr;gap:16px 18px;align-items:start;padding:22px;border:0;border-radius:20px;background:linear-gradient(120deg,#1d4ed8,#4338ca 60%,#6d28d9);color:#fff;overflow:hidden}
+#whatson #pl>*:first-child{background:linear-gradient(120deg,#0f766e,#0f5f6e 55%,#155e9c)}
+#whatson .wl>*:first-child::before{content:"";position:absolute;right:14px;top:50%;bottom:auto;width:32%;max-width:none;height:76%;transform:translateY(-50%);background:var(--bp) right center/contain no-repeat;opacity:1}
+#whatson .wl>*:first-child>div:nth-child(2){padding-right:36%}
+.wl>*:first-child h3{font-size:1.4rem;line-height:1.25}.wl>*:first-child strong{margin-top:4px;font-size:1rem}#sl>.card:first-child p,#pl>.pcard:first-child p{margin-top:2px;color:#e6ebfa;font-size:.93rem}
+#whatson .wl>*:first-child .day{padding:9px 0;border-radius:14px;background:#fff;color:#1e1b4b;font-size:.9rem}.wl>*:first-child .day b{font-size:1.75rem}
+.wl>*:first-child .pact{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.wl>*:first-child .btn{min-height:46px;padding:9px 26px;font-size:1rem}.wl>*:first-child .more{min-height:46px;padding:0 18px;border:1.5px solid #ffffff8c;border-radius:12px;color:#fff;font-size:.95rem;text-decoration:none}.wl>*:first-child .more:hover{background:#ffffff24}
+@media(min-width:861px){.panels{gap:28px}.panels>div{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.ph,#p-events .ph{padding:0 0 14px;background:none;font-size:1.35rem}.ph span{margin-left:4px;background:#ffffff2e}
+#sl,#pl{max-height:520px;background:var(--bg);border-radius:20px;box-shadow:0 18px 44px #0006}.panels>div:has(.morebar:not([hidden])) .wl{border-radius:20px 20px 0 0}.morebar{position:relative;z-index:2;border-radius:0 0 20px 20px;background:var(--bg)}
+.wl.below{-webkit-mask-image:none;mask-image:none}.wl.below+.morebar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:40px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+#whatson .wl>*+*{padding:12px 18px}#whatson .wl>*:first-child+*{border-top:0}#whatson .wl>*+*:hover{background:var(--soft)}
+#whatson p.none{flex:none;min-height:300px;background:var(--bg);border-radius:20px}}
+@media(min-width:861px) and (max-width:1150px){#whatson .wl>*:first-child::before{top:auto;bottom:14px;width:24%;height:62px;transform:none}#whatson .wl>*:first-child>div:nth-child(2){padding-right:0}}
+@media(max-width:860px){.tabs{background:#ffffff1f;border-color:#ffffff33}.tabs button{color:#fff}.tabs button:hover{color:#fff}.tabs button[aria-selected=true]{background:#fff;color:#1e1b4b}#sl,#pl{max-height:min(560px,76vh);border-radius:20px}.morebar{color:#fff}.morebar:hover{background:#ffffff1f}}
+@media(max-width:560px){#whatson .wl>*:first-child{grid-template-columns:56px 1fr;gap:12px 14px;padding:16px}#whatson .wl>*:first-child::before{top:14px;right:10px;width:31%;height:96px;transform:none}#whatson .wl>*:first-child>div:nth-child(2){padding-right:0}.wl>*:first-child h3{font-size:1.2rem;padding-right:33%}.wl>*:first-child .pact{gap:10px}.wl>*:first-child .pact>*{flex:1}.wl>*:first-child .btn,.wl>*:first-child .more{padding:9px 10px}}
+@media(max-width:350px){#whatson .wl>*:first-child::before{top:48px;height:66px;width:27%}.wl>*:first-child h3{padding-right:30%}}
 </style>
 <script src="site.js?v=7" defer></script>
 </head><body>
@@ -435,6 +456,10 @@ const noIST=t=>String(t||'').replace(/\s*\(?\bist\b\)?/gi,'').trim(); // the sit
 let opener=null;
 const registerFor=x=>{const q=i=>document.getElementById(i),f=q('rf');opener=document.activeElement;f.reset();f.elements.eventId.value=x.id;q('rt').textContent='Register for '+x.title;q('rm').textContent='';f.classList.remove('done');f.querySelector('button').disabled=false;q('dlg').showModal();q('dlg').scrollTop=0};
 const asked=(id,open)=>{if(new URLSearchParams(location.search).get('register')===id){history.replaceState(null,'',location.pathname+location.hash);setTimeout(open)}};
+// "Today", "Tomorrow" or "In 6 days", counted in Indian time, for the large card at the top of each list
+const soon=t=>{const m=String(t||'').match(/(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})/),s=document.createElement('span');s.className='soon';if(!m)return s;
+ const at=Date.UTC(m[3],'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3,m[1]),n=Math.round((at-Math.floor((Date.now()+198e5)/864e5)*864e5)/864e5);
+ s.textContent='Next up: '+(n<0?'on now':n===0?'today':n===1?'tomorrow':n<60?'in '+n+' days':'in '+Math.round(n/30.4)+' months');return s};
 const typeTag=paid=>{const t=document.createElement('span');t.textContent=paid?'Paid':'Free';t.className='tag '+(paid?'is-paid':'is-free');return t};
 // The date box, with the Free or Paid tag below it.
 const dateCol=(date,paid)=>{const d=document.createElement('div');d.className='dcol';d.append(dateBox(date));if(typeof paid==='boolean')d.append(typeTag(paid));return d};
@@ -454,7 +479,7 @@ async function load(){
    if(out){b.href=form||'https://wa.me/919886767729?text='+encodeURIComponent('Hello AS Brain Bright Centre, I would like to join the paid online session: '+s.title+' ('+shortDate(s.date)+').');b.target='_blank';b.rel='noopener'}else b.disabled=s.full;
    if(!out)b.onclick=()=>registerFor(s);
    const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));
-   i.append(ttl,el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),el('p',[String(s.description||'').trim().split('\n')[0],s.paid?s.fee?'Fee\u00a0₹'+Number(s.fee).toLocaleString('en-IN'):'Ask us for the fee':''].filter(Boolean).join(' · ')));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);
+   i.append(soon(s.date),ttl,el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),el('p',[String(s.description||'').trim().split('\n')[0],s.paid?s.fee?'Fee\u00a0₹'+Number(s.fee).toLocaleString('en-IN'):'Ask us for the fee':''].filter(Boolean).join(' · ')));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);
    c.append(dateCol(s.date,s.paid),i,act);if(!out&&!s.full)asked(s.id,()=>registerFor(s));return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
@@ -486,7 +511,7 @@ load();
   q('pl').replaceChildren(...list.map(p=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
    const top=el('div','','ttl');top.append(t);
-   i.append(top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),el('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,p.fee?'Fee\u00a0₹'+Number(p.fee).toLocaleString('en-IN'):p.paid?'Ask us for the fee':'Free',p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
+   i.append(soon(p.dates),top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),el('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,p.fee?'Fee\u00a0₹'+Number(p.fee).toLocaleString('en-IN'):p.paid?'Ask us for the fee':'Free',p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')].filter(Boolean).join(' · ')));
    c.append(dateCol(p.dates,p.paid),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
    else if(p.paid===false){const b=el('button','Register','btn');b.type='button';b.setAttribute('aria-label','Register for '+p.title);b.onclick=()=>registerFor(p);act.prepend(b);asked(p.id,()=>registerFor(p))}
