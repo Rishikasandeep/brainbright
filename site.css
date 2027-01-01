@@ -104,3 +104,6 @@ a[href^="tel:"]{white-space:nowrap}
 .rv{opacity:0}.rv-in{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--delay,0)*.07s)}
 .sh details[open]>div,.faq details[open]>p,.mods details[open]>ul,.try details[open]>p{animation:drop .22s ease-out}
 }
+/* Old price crossed out, then the fee. Screen readers hear "Old price" and "Now". */
+.fee{white-space:nowrap}.fee s{opacity:.8;text-decoration-thickness:1.5px}.fee b{font-weight:800;font-size:1.1em;color:var(--ink)}.wl>*:first-child .fee b,.next .fee b{color:#fde047}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

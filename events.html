@@ -34,7 +34,7 @@
 @media(max-width:350px){.next>img{display:none}.next h3{padding-right:0}.ea a{padding:8px 4px;font-size:.92rem}}
 .sample{font-style:italic}
 </style>
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 <script src="site.js?v=8" defer></script>
 </head><body class="c0">
 <a class="skip" href="#main">Skip to content</a>
@@ -79,14 +79,21 @@ const COURSES=[['Vedic Maths','vedic-maths',/vedic|maths?\b/i],['Brain Quest (GK
  const crumb=x=>{const p=el('p','','crumb');p.append(link('Home','./'),' / ',link(sid?'Online Sessions':'Special Programmes',sid?'./#sessions':'./#events'),' / '+x);return p};
  const hero=(...kids)=>{const s=el('section','','hero'),w=el('div','','w');w.append(...kids);s.append(w);return s};
  // "Today", "Tomorrow" or "In 6 days", counted in Indian time
- const soon=t=>{const m=String(t||'').match(/(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})/);if(!m)return 'Next up';const n=Math.round((Date.UTC(m[3],'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3,m[1])-Math.floor((Date.now()+198e5)/864e5)*864e5)/864e5);return 'Next up: '+(n<0?'on now':n===0?'today':n===1?'tomorrow':n<60?'in '+n+' days':'in '+Math.round(n/30.4)+' months')};
+ const soon=(t,on)=>{const m=String(t||'').match(/(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})/);if(!m)return on?'Featured':'Next up';const n=Math.round((Date.UTC(m[3],'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3,m[1])-Math.floor((Date.now()+198e5)/864e5)*864e5)/864e5);return (on?'Featured: ':'Next up: ')+(n<0?'on now':n===0?'today':n===1?'tomorrow':n<60?'in '+n+' days':'in '+Math.round(n/30.4)+' months')};
+ // "Yes" under "Show on top" in the sheet puts that one first. "featured" is set only when it would not be first anyway.
+ const topFirst=list=>{const i=list.findIndex(x=>x.top);return i<1?list:[{...list[i],featured:true},...list.filter((x,j)=>j!==i)]};
+ // The fee, with the old price crossed out before it
+ const rupees=n=>'₹'+Number(n).toLocaleString('en-IN');
+ const feeNodes=p=>{const old=Number(p.oldPrice)>Number(p.fee||0)&&(p.fee||!p.paid)?Number(p.oldPrice):0;if(!old)return [p.fee?'Fee\u00a0'+rupees(p.fee):p.paid?'Ask us for the fee':''];
+  const w=document.createElement('span'),s=document.createElement('s'),b=document.createElement('b'),v=document.createElement('span'),u=document.createElement('span');w.className='fee';v.className=u.className='vh';v.textContent='Old price ';u.textContent=' Now ';s.textContent=rupees(old);b.textContent=p.fee?rupees(p.fee):'Free';w.append(v,s,u,' ',b);return [w]};
+ const dotted=(tag,parts)=>{const e=document.createElement(tag);parts.filter(Boolean).forEach((x,i)=>e.append(...(i?[' · ']:[]),x));return e};
  const short=t=>String(t||'').replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/,'$1').replace(/(\d{1,2} [A-Z][a-z]{2})[a-z]*(?= \d{4})/g,'$1').replace(/^(\d{1,2}) ([A-Za-z]{3} \d{4}) to (\d{1,2} \2)$/,'$1 to $3'),keep=t=>String(t||'').trim().replace(/\s+/g,'\u00a0');
  // One card for each event or session. "first" makes it the large one.
  const card=(p,first)=>{
   const c=el('div','','ec'+(first?' next':'')),d=el('div','','ed'),box=el('i'),i=el('div'),act=el('div','','ea'),m=String(p.dates||'').match(/(\d{1,2})\s+([A-Za-z]{3})/),pay=p.fee||p.paid,name=p.title+', '+p.dates;c.style.setProperty('--e',p.session?'#1d4ed8':'#0f766e');
   if(m){box.append(el('b',m[1]),m[2]);box.setAttribute('aria-hidden','true');d.append(box)}d.append(el('span',pay?'Paid':'Free',pay?'paid':''));
-  if(first)i.append(el('em',soon(p.dates)));
-  i.append(el('h3',p.title),el('strong',[short(p.dates),keep(p.time)].filter(Boolean).join(', ')),el('small',[String(p.description||'').trim().split('\n')[0].trim(),p.session?'':p.venue,p.fee?'Fee\u00a0₹'+Number(p.fee).toLocaleString('en-IN'):pay?'Ask us for the fee':'',p.lastDate&&keep('Register by '+p.lastDate)].filter(Boolean).join(' · ')));
+  if(first)i.append(el('em',soon(p.dates,p.featured)));
+  i.append(el('h3',p.title),el('strong',[short(p.dates),keep(p.time)].filter(Boolean).join(', ')),dotted('small',[String(p.description||'').trim().split('\n')[0].trim(),p.session?'':p.venue,...feeNodes(p),p.lastDate&&keep('Register by '+p.lastDate)]));
   const form=/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//.test(p.url||'');let r=null;
   if(!p.full)r=!pay?link('Register','./?register='+encodeURIComponent(p.id)+(p.session?'#sessions':'#events'),'btn'):form?link('Register',p.url,'btn',1):null;
   if(r){r.setAttribute('aria-label','Register for '+name+(pay?' (opens in a new tab)':''));act.append(r)}
@@ -97,11 +104,11 @@ const COURSES=[['Vedic Maths','vedic-maths',/vedic|maths?\b/i],['Brain Quest (GK
  const show=p=>{
   document.title=p.title+' | AS Brain Bright Centre';
   const lines=String(p.description||'').split('\n').map(x=>x.trim()).filter(Boolean),long=lines.length>1;
-  const facts=[[p.session?'Date':'Dates',p.dates],['Time',p.time],['Venue',p.venue],['Fee',p.fee?'₹'+Number(p.fee).toLocaleString('en-IN'):p.paid?'Ask us for the fee':p.session&&p.paid!==false?'':'Free'],['Register by',p.lastDate]].filter(f=>f[1]);
+  const facts=[[p.session?'Date':'Dates',p.dates],['Time',p.time],['Venue',p.venue],['Fee',Number(p.oldPrice)>Number(p.fee||0)&&(p.fee||!p.paid)?feeNodes(p)[0]:p.fee?'₹'+Number(p.fee).toLocaleString('en-IN'):p.paid?'Ask us for the fee':p.session&&p.paid!==false?'':'Free'],['Register by',p.lastDate]].filter(f=>f[1]);
   const left=el('div'),box=el('div','','evbox'),dl=el('dl'),two=el('div','','two'),act=el('div','','actions');
   act.append(link('Ask on WhatsApp',wa('Hello, I would like to know more about '+p.title+' ('+p.dates+').'),'btn ghost',1));
   left.append(el('span',p.category,'tagc'),el('h1',p.title),el('p',lines[0]||'','lead'),act);
-  facts.forEach(([k,v])=>dl.append(el('dt',k),el('dd',v)));box.append(el('h2',p.session?'Session details':'Event details'),dl);
+  facts.forEach(([k,v])=>dl.append(el('dt',k),dotted('dd',[v])));box.append(el('h2',p.session?'Session details':'Event details'),dl);
   const form=/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//.test(p.url||''),free=p.paid===false||(p.session&&!p.paid),pay=p.fee||p.paid;
   if(p.full){box.append(el('p','This session is full. Message us and we will tell you about the next one.'))}else if(free){box.append(link('Register','./?register='+encodeURIComponent(p.id)+(p.session?'#sessions':'#events'),'btn'))}else if(form){box.append(link('Register',p.url,'btn',1),el('p','The registration form opens in a new tab.'))}else box.append(link('Call to register','tel:+919886767729','btn'));
   two.append(left,box);
@@ -117,7 +124,7 @@ const COURSES=[['Vedic Maths','vedic-maths',/vedic|maths?\b/i],['Brain Quest (GK
   const sec=el('section'),w=el('div','','w evcols');w.append(about,how);sec.append(w);
   q('ev').replaceChildren(hero(crumb(p.title),two),sec)};
  const draw=list=>{
-  if(!id){q('evs').textContent=list.length?'Choose an event to see its dates, fee and how to register.':'No events are open for registration at this time.';others(list,'Open for registration');return true}
+  if(!id){q('evs').textContent=list.length?'Choose an event to see its dates, fee and how to register.':'No events are open for registration at this time.';others(topFirst(list),'Open for registration');return true}
   const p=list.find(x=>x.id===id);if(!p)return false;show(p);others(list.filter(x=>x!==p),p.session?'Other online sessions':'Other programmes');return true};
  let saved=null;try{saved=JSON.parse(sessionStorage.getItem(store))}catch(e){}
  const early=Array.isArray(saved)&&draw(saved);
@@ -126,7 +133,7 @@ const COURSES=[['Vedic Maths','vedic-maths',/vedic|maths?\b/i],['Brain Quest (GK
   if(!Array.isArray(list))throw 0;
   if(early&&JSON.stringify(list)===JSON.stringify(saved))return;
   try{sessionStorage.setItem(store,JSON.stringify(list))}catch(e){}
-  if(!draw(list)){message(sid?'Session not available':'Event not available','This '+(sid?'session':'event')+' has finished or is closed for registration.');others(list,'Open for registration')}
+  if(!draw(list)){message(sid?'Session not available':'Event not available','This '+(sid?'session':'event')+' has finished or is closed for registration.');others(topFirst(list),'Open for registration')}
  }).catch(()=>{if(!early)message('Details could not load','Please refresh the page, or call +91 98867 67729.')});
 })();
 </script>
