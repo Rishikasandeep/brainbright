@@ -123,7 +123,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 #gf[hidden],#gl[hidden]{display:none}.ytlink{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700}
 .cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
 </style>
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=14">
 <style>
 /* Homepage layout: keeps the page short. Loaded after site.css so it can adjust the shared cards. */
 section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
@@ -481,10 +481,12 @@ const soon=(t,on)=>{const m=String(t||'').match(/(\d{1,2}) ([A-Z][a-z]{2})[a-z]*
  s.textContent=(on?'Featured: ':'Next up: ')+(n<0?'on now':n===0?'today':n===1?'tomorrow':n<60?'in '+n+' days':'in '+Math.round(n/30.4)+' months');return s};
 // "Yes" under "Show on top" in the sheet puts that one first. "featured" is set only when it would not be first anyway.
 const topFirst=list=>{const i=list.findIndex(x=>x.top);return i<1?list:[{...list[i],featured:true},...list.filter((x,j)=>j!==i)]};
-// The fee, with the old price crossed out before it
+// The price, with the old price crossed out before it and the saving after it
 const rupees=n=>'₹'+Number(n).toLocaleString('en-IN');
-const feeNodes=p=>{const old=Number(p.oldPrice)>Number(p.fee||0)&&(p.fee||!p.paid)?Number(p.oldPrice):0;if(!old)return [p.fee?'Fee\u00a0'+rupees(p.fee):p.paid?'Ask us for the fee':''];
- const w=document.createElement('span'),s=document.createElement('s'),b=document.createElement('b'),v=document.createElement('span'),u=document.createElement('span');w.className='fee';v.className=u.className='vh';v.textContent='Old price ';u.textContent=' Now ';s.textContent=rupees(old);b.textContent=p.fee?rupees(p.fee):'Free';w.append(v,s,u,' ',b);return [w]};
+const priceTag=p=>{const fee=Number(p.fee)||0,old=Number(p.oldPrice)>fee&&(fee||!p.paid)?Number(p.oldPrice):0;if(!fee&&!old&&!p.paid)return '';
+ const mk=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e},w=mk('div','','price');
+ if(!fee&&!old){w.append(mk('b','Ask us for the price','ask'));return w}
+ w.append(mk('span','Price','pl'),' ');if(old)w.append(mk('span','before ','vh'),mk('s',rupees(old)),mk('span',' now','vh'),' ');w.append(mk('b',fee?rupees(fee):'Free'));if(old&&fee)w.append(' ',mk('em','Save '+rupees(old-fee)));return w};
 const dotted=(tag,parts)=>{const e=document.createElement(tag);parts.filter(Boolean).forEach((x,i)=>e.append(...(i?[' · ']:[]),x));return e};
 const typeTag=paid=>{const t=document.createElement('span');t.textContent=paid?'Paid':'Free';t.className='tag '+(paid?'is-paid':'is-free');return t};
 // The date box, with the Free or Paid tag below it.
@@ -505,7 +507,7 @@ async function load(){
    if(out){b.href=form||'https://wa.me/919886767729?text='+encodeURIComponent('Hello AS Brain Bright Centre, I would like to join the paid online session: '+s.title+' ('+shortDate(s.date)+').');b.target='_blank';b.rel='noopener'}else b.disabled=s.full;
    if(!out)b.onclick=()=>registerFor(s);
    const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));
-   i.append(soon(s.date,s.featured),ttl,el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),dotted('p',[String(s.description||'').trim().split('\n')[0],...feeNodes(s)]));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);
+   i.append(soon(s.date,s.featured),ttl,el('strong',shortDate(s.date)+', '+together(noIST(s.time)+' IST')),dotted('p',[String(s.description||'').trim().split('\n')[0]]),priceTag(s));if(s.left>0)i.append(el('p',s.left+(s.left===1?' seat left':' seats left')));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);
    c.append(dateCol(s.date,s.paid),i,act);if(!out&&!s.full)asked(s.id,()=>registerFor(s));return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
@@ -537,7 +539,7 @@ load();
   q('pl').replaceChildren(...topFirst(list).map(p=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
    const top=el('div','','ttl');top.append(t);
-   i.append(soon(p.dates,p.featured),top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),dotted('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,...(p.fee||p.paid||p.oldPrice?feeNodes(p):['Free']),p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')]));
+   i.append(soon(p.dates,p.featured),top,el('strong',[shortDate(p.dates),together(p.time)].filter(Boolean).join(', ')),dotted('p',[String(p.description||'').trim().split('\n')[0].trim(),p.venue,p.lastDate&&together('Register by '+p.lastDate),p.left>0&&p.left+(p.left===1?' seat left':' seats left')]),priceTag(p));
    c.append(dateCol(p.dates,p.paid),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
    else if(p.paid===false){const b=el('button','Register','btn');b.type='button';b.setAttribute('aria-label','Register for '+p.title);b.onclick=()=>registerFor(p);act.prepend(b);asked(p.id,()=>registerFor(p))}

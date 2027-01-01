@@ -104,6 +104,13 @@ a[href^="tel:"]{white-space:nowrap}
 .rv{opacity:0}.rv-in{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--delay,0)*.07s)}
 .sh details[open]>div,.faq details[open]>p,.mods details[open]>ul,.try details[open]>p{animation:drop .22s ease-out}
 }
-/* Old price crossed out, then the fee. Screen readers hear "Old price" and "Now". */
-.fee{white-space:nowrap}.fee s{opacity:.8;text-decoration-thickness:1.5px}.fee b{font-weight:800;font-size:1.1em;color:var(--ink)}.wl>*:first-child .fee b,.next .fee b{color:#fde047}
+/* Price on session and programme cards: old price crossed out, price, saving */
+.price{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:7px;padding:3px 10px;border-radius:9px;background:#fff6d6;color:#101a33;line-height:1.5;font-size:.88rem}
+.price .pl{font-weight:600;color:#5b4a12}.price s{color:#6b5a24;text-decoration-thickness:1.5px}.price b{font-size:1.12rem;font-weight:800}.price .ask{font-size:.92rem}.price em{padding:1px 8px;border-radius:20px;background:#0f766e;color:#fff;font:700 .78rem/1.6 'Plus Jakarta Sans',sans-serif}
+.wl>*:first-child .price,.next .price{gap:2px 10px;margin-top:12px;padding:7px 14px;border-radius:12px;background:#fff;box-shadow:0 6px 18px #0000002e}.wl>*:first-child .price b,.next .price b{font-size:1.5rem;line-height:1.3;color:#1e1b4b}.wl>*:first-child .price .ask,.next .price .ask{font-size:1.05rem}.wl>*:first-child .price s,.next .price s{font-size:1rem;color:#5d6580}.wl>*:first-child .price .pl,.next .price .pl{color:#4d5870}
+/* Large card with an old price: a two-line ticket. Small cards: one line, without the saving. */
+.wl>*:first-child .price:has(s),.next .price:has(s){display:inline-grid;grid-template-columns:auto auto;justify-content:start;gap:0 10px;padding:8px 16px}.wl>*:first-child .price:has(s) b,.next .price:has(s) b{order:3}.wl>*:first-child .price s,.next .price s{order:4;align-self:center}.wl>*:first-child .price em,.next .price em{order:2;justify-self:start;align-self:center}
+.wl>*:not(:first-child) .price em,.ec:not(.next) .price em{display:none}
+@media(max-width:350px){.wl>*:first-child .price:has(s),.next .price:has(s){padding:8px 10px;gap:0 7px}.wl>*:first-child .price:has(s) b,.next .price:has(s) b{font-size:1.25rem}.wl>*:first-child .price s,.next .price s{font-size:.9rem}.wl>*:first-child .price em,.next .price em{padding:1px 6px;font-size:.7rem;white-space:nowrap}}
+dd .price{margin:-2px 0 0;padding:0;background:none;color:inherit}dd .price .pl{display:none}dd .price s{color:var(--mute)}.next em:not(.price em){margin-bottom:8px}.next .price em{margin:0;padding:1px 8px;background:#0f766e;color:#fff;font-size:.78rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
