@@ -122,6 +122,24 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 .play{position:absolute;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#101a33e0;border:2px solid #fff;transition:transform .2s}.play::before{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}.pi:hover .play{transform:scale(1.1)}
 #gf[hidden],#gl[hidden]{display:none}.ytlink{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:700}
 .cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
+/* The notice board */
+#announcements{background:linear-gradient(135deg,#fff6e0,#fdeef4 60%,#f3efff)}[data-theme=dark] #announcements{background:linear-gradient(135deg,#221a10,#26142a 60%,#181838)}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}.bd.solo{grid-template-columns:1fr}.bd.solo .bd-side{display:none}
+.bd-show,.bd-side{background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #101a3314}
+.bd-show{--k:#4338ca;display:grid;grid-template-columns:42% minmax(0,1fr);min-height:410px;padding:0!important;gap:0;overflow:hidden;border-top:5px solid var(--k)!important;transform:none!important}.bd-show:hover{border-color:var(--line)}.bd-show[data-k=winner] .bd-pic:not(.has){background:linear-gradient(150deg,#312e81,#6d28d9 70%,#be185d)}
+.bd-pic{position:relative;display:grid;place-items:center;min-height:220px;overflow:hidden;background:var(--k);color:#fff;text-decoration:none}.bd-pic::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 18%,#fff6 0 5px,transparent 6px),radial-gradient(circle at 82% 26%,#fde047cc 0 7px,transparent 8px),radial-gradient(circle at 28% 84%,#fde047cc 0 6px,transparent 7px),radial-gradient(circle at 76% 80%,#fff6 0 8px,transparent 9px),linear-gradient(160deg,#fff3,transparent 60%)}
+.bd-pic svg{position:relative;width:104px;height:104px}.bd-pic .cup{position:relative;width:62%;max-width:190px;height:auto}.bd-pic.has{background:var(--soft)}.bd-pic.has::before{display:none}.bd-pic.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bd svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bd-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:28px 30px}.bd-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.9rem;color:var(--mute)}
+.bd-type{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:20px;background:var(--k);color:#fff;font-weight:700}.bd-type svg{width:17px;height:17px;stroke-width:2}.bd-new{padding:2px 9px;border-radius:20px;background:#fde047;color:#101a33;font-weight:800;font-size:.8rem}
+.bd-txt h3{font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.25;overflow-wrap:anywhere}.bd-msg{white-space:pre-line;overflow-wrap:anywhere;color:var(--mute);line-height:1.65}.bd-msg.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}.bd-all{min-height:44px;padding:0;border:0;background:none;color:var(--link);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.bd-side{display:flex;flex-direction:column;overflow:hidden}.bd-h{padding:16px 18px 12px;font-weight:800;border-bottom:1px solid var(--line)}.bd-h span{margin-left:4px;padding:2px 9px;border-radius:20px;background:var(--soft);font-size:.84rem}
+.bd-list{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.bd-row{--k:#4338ca;display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center;width:100%;min-height:74px;padding:11px 16px;border:0;border-bottom:1px solid var(--line);border-left:4px solid transparent;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.bd-row:last-child{border-bottom:0}.bd-row:hover{background:var(--soft)}.bd-row[aria-pressed=true]{border-left-color:var(--k);background:var(--soft)}.bd-row:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+.bd-row i{display:grid;place-items:center;width:50px;height:50px;overflow:hidden;border-radius:12px;background:var(--k);color:#fff}.bd-row i img{width:100%;height:100%;object-fit:cover}.bd-row i svg{width:26px;height:26px}.bd-row b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.95rem;line-height:1.35;overflow-wrap:anywhere}.bd-row small{display:block;margin-top:2px;color:var(--mute);font-size:.82rem}
+@media(prefers-reduced-motion:no-preference){.bd-show>*{animation:bdin .35s ease-out}@keyframes bdin{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:1000px){.bd{grid-template-columns:1fr}.bd-list{flex:none;max-height:296px}.bd-show{min-height:320px}}
+@media(max-width:620px){.bd-show{grid-template-columns:1fr;min-height:0}.bd-pic{min-height:210px}.bd-pic.has{min-height:260px}.bd-txt{padding:20px 18px 22px;justify-content:flex-start}.bd-pic .cup{width:130px}.bd-txt .btn{width:100%;text-align:center}}
 </style>
 <link rel="stylesheet" href="site.css?v=17">
 <style>
@@ -271,6 +289,9 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 <label class="check"><input type="checkbox" required>I am the parent or guardian (or an adult registering myself) and agree to receive details of this session by email and WhatsApp.</label>
 <a class="linkbtn" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
 <button class="btn">Register</button><p id="rm" role="status"></p></form></dialog></div></section>
+<!-- ===== ANNOUNCEMENTS: written in the "Announcements" tab of the Google Sheet. The section stays hidden while there are none ===== -->
+<section id="announcements" hidden><div class="w"><div class="head"><span class="eyebrow">Notice board</span><h2>Announcements</h2><p>Class updates, celebrations and special messages from our centre.</p></div>
+<div class="bd"><article class="bd-show" id="bs" aria-live="polite"></article><div class="bd-side"><p class="bd-h">All announcements <span id="bn"></span></p><div class="bd-list" id="bl"></div></div></div></div></section>
 <section id="about"><div class="w"><div class="head"><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg> About us</span><h2>Why Choose Us</h2><p>We help children strengthen numeracy, language, handwriting, general knowledge and problem-solving skills through interactive and encouraging classes.</p></div>
 <div class="wy"><div class="wy-rec"><div><p class="wy-k">Our achievement</p><h3>International Book of Records</h3><p>Achievements completed at our centre.</p></div><img src="trophy.webp" width="469" height="528" loading="lazy" alt=""></div>
 <ul class="wy-list"><li class="c1"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 0C43 0 0 43 0 96V416c0 53 43 96 96 96H384h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V384c17.7 0 32-14.3 32-32V32c0-17.7-14.3-32-32-32H384 96zm0 384H352v64H96c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16zm16 48H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg></span><div><h3>Study Material</h3><p>Worksheets, practice books and step-by-step guides.</p></div></li><li class="c2"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128 32C92.7 32 64 60.7 64 96V352h64V96H512V352h64V96c0-35.3-28.7-64-64-64H128zM19.2 384C8.6 384 0 392.6 0 403.2C0 445.6 34.4 480 76.8 480H563.2c42.4 0 76.8-34.4 76.8-76.8c0-10.6-8.6-19.2-19.2-19.2H19.2z"/></svg></span><div><h3>Flexible Learning</h3><p>At our Bengaluru centre or live from home.</p></div></li><li class="c3"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3zM609.3 512H471.4c5.4-9.4 8.6-20.3 8.6-32v-8c0-60.7-27.1-115.2-69.8-151.8c2.4-.1 4.7-.2 7.1-.2h61.4C567.8 320 640 392.2 640 481.3c0 17-13.8 30.7-30.7 30.7zM432 256c-31 0-59-12.6-79.3-32.9C372.4 196.5 384 163.6 384 128c0-26.8-6.6-52.1-18.3-74.3C384.3 40.1 407.2 32 432 32c61.9 0 112 50.1 112 112s-50.1 112-112 112z"/></svg></span><div><h3>Personal Attention</h3><p>Friendly groups for young beginners and older students.</p></div></li></ul></div>
@@ -691,3 +712,33 @@ const SITE={
 (()=>{const b=document.getElementById('home');new IntersectionObserver(e=>b.classList.toggle('off',!e[0].isIntersecting)).observe(b)})();
 </script>
 </html>
+<script>
+// The notice board. Everything comes from the "Announcements" tab of the Google Sheet and is added as plain text.
+(async()=>{
+ const q=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+ const TYPES={'important':['#c2410c','M3 10v4h4l8 5V5l-8 5zM18.500 9a4.500 4.500 0 0 1 0 6'],'class update':['#1d4ed8','M4 6h16v14H4zM4 10.500h16M8.500 3.500v4M15.500 3.500v4M8 15h8'],'holiday':['#0f766e','M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M2.500 12h2M19.500 12h2M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400'],'winner':['#b45309','M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.500a4 4 0 0 0 4 5M16 6h3.500a4 4 0 0 1-4 5M12 14v4M8 20.500h8M10 18h4'],'wishes':['#be185d','M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4'],'offer':['#7c3aed','M3.500 11.500v-8h8l9 9-8 8zM7.700 7.700h.01'],'news':['#4338ca','M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4']};
+ const kind=a=>TYPES[String(a.type||'').trim().toLowerCase()]||TYPES.news;
+ const icon=a=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',kind(a)[1]);s.append(p);return s};
+ // A Google Drive link is turned into the picture itself. Other web addresses are used as they are.
+ const image=(u,w)=>{u=String(u||'');const m=u.match(/^https:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|(?:open|uc|thumbnail)\?(?:[^#]*&)?id=)([\w-]{10,})/);return m?'https://lh3.googleusercontent.com/d/'+m[1]+'=w'+w:/^https:\/\/(?!(?:drive|docs)\.google\.com)/.test(u)?u:''};
+ let list;try{list=(await (await fetch(API_URL+'?list=announcements')).json()).announcements}catch(e){return}
+ if(!Array.isArray(list)||!list.length)return;
+ const isNew=a=>{const t=Date.parse(a.date+' UTC'),n=(Date.now()-t)/864e5;return n>-1&&n<8};
+ const show=a=>{
+  const box=q('bs'),txt=el('div','bd-txt'),top=el('div','bd-top'),type=el('span','bd-type'),src=image(a.image,900);let pic=el(src?'a':'div','bd-pic');box.style.setProperty('--k',kind(a)[0]);box.dataset.k=String(a.type||'').trim().toLowerCase();
+  const plain=p=>{if(String(a.type).trim().toLowerCase()==='winner'){const t=el('img','cup');t.src='trophy.webp';t.alt='';p.append(t)}else p.append(icon(a))};
+  if(src){const i=el('img');i.alt='Picture for '+a.title;i.src=src;pic.classList.add('has');pic.href=image(a.image,1600);pic.target='_blank';pic.rel='noopener';pic.setAttribute('aria-label','Open the picture for '+a.title+' (opens in a new tab)');pic.append(i);
+   i.onerror=()=>{const d=el('div','bd-pic');plain(d);pic.replaceWith(d)}}else plain(pic); // a picture that cannot be opened gives way to the icon
+  type.append(icon(a),a.type||'News');top.append(type);if(a.date)top.append(el('time','',a.date));if(isNew(a))top.append(el('span','bd-new','New'));
+  const msg=el('p','bd-msg cut',a.message);txt.append(top,el('h3','',a.title));if(a.message)txt.append(msg);
+  if(/^https?:\/\//.test(a.link||'')){const b=el('a','btn',a.button||'Know more');b.href=a.link;if(!a.link.startsWith(location.origin+location.pathname)){b.target='_blank';b.rel='noopener';b.setAttribute('aria-label',b.textContent+' (opens in a new tab)')}txt.append(b)}
+  box.replaceChildren(pic,txt);
+  if(a.message&&msg.scrollHeight>msg.clientHeight+3){const m=el('button','bd-all','Read more');m.type='button';m.onclick=()=>{m.textContent=msg.classList.toggle('cut')?'Read more':'Show less'};msg.after(m)}};
+ q('bn').textContent=list.length;q('bl').closest('.bd').classList.toggle('solo',list.length<2);
+ q('bl').replaceChildren(...list.map((a,n)=>{const b=el('button','bd-row'),i=el('i'),t=el('span'),src=image(a.image,160);b.type='button';b.style.setProperty('--k',kind(a)[0]);b.setAttribute('aria-pressed',!n);
+  if(src){const m=el('img');m.alt='';m.loading='lazy';m.src=src;m.onerror=()=>m.replaceWith(icon(a));i.append(m)}else i.append(icon(a));
+  t.append(el('b','',a.title),el('small','',[a.pinned?'Pinned':'',a.type||'News',a.date].filter(Boolean).join(' · ')));b.append(i,t);
+  b.onclick=()=>{[...q('bl').children].forEach(x=>x.setAttribute('aria-pressed',x===b));show(a);if(innerWidth<=1000)q('bs').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};return b}));
+ q('announcements').hidden=false;show(list[0]);
+})();
+</script>

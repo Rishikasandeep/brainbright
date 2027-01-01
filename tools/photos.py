@@ -4,6 +4,7 @@ Pictures in folders inside the main folder are included. If Drive cannot be read
 import datetime, json, pathlib, re, sys, urllib.request
 
 FOLDER = '1qmR6RIvPa4cE1YyRnwzx9YWN2dq9VwOu'
+SKIP = '1ez6Wz5zNA4wO-rFWCcWQkzdv2EfiAykC'  # "Announcement images": for the notice board, not the gallery
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'photos.json'
 
 
@@ -18,7 +19,7 @@ def pictures(folder, depth=0):
         file_id = part[:part.index('"')]
         if '/type/image/' in part:
             yield file_id
-        elif 'href="https://drive.google.com/drive/folders/' in part and depth < 2:
+        elif 'href="https://drive.google.com/drive/folders/' in part and depth < 2 and file_id != SKIP:
             yield from pictures(file_id, depth + 1)
 
 
