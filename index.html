@@ -244,6 +244,9 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 #gl>[data-s=tall]{grid-row:span 2}#gl>[data-s=wide]{grid-column:span 2}#gl>[data-s=big]{grid-area:span 2/span 2}#gl>[data-s=small]{scroll-snap-align:none}
 #gl img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:transform .35s}#gl>:hover img{transform:scale(1.04)}
 .social>span{font-weight:700;margin-right:2px}.ytlink{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px #101a3326;transition:transform .2s,box-shadow .2s}.ytlink:hover{transform:translateY(-3px);box-shadow:0 8px 18px #101a3333}
+@media(prefers-reduced-motion:no-preference){.ytlink{position:relative;--c:#e11d1d}.ytlink+.ytlink{--c:#d6247a;--d:.5s}.ytlink::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none;animation:so-ring 4s var(--d,0s) ease-out infinite}.ytlink svg{animation:so-pop 4s var(--d,0s) ease-in-out infinite}.ytlink:hover svg,.ytlink:hover::after,.ytlink:focus-visible svg,.ytlink:focus-visible::after{animation-play-state:paused}}
+@keyframes so-ring{0%{opacity:.7;transform:none}30%,to{opacity:0;transform:scale(1.5)}}
+@keyframes so-pop{0%,30%,to{transform:none}6%{transform:scale(1.2) rotate(-10deg)}13%{transform:scale(1.2) rotate(10deg)}20%{transform:scale(1.08) rotate(-4deg)}}
 #gl>[data-bars] img{object-position:50% 46%}#gl>[data-bars][data-s=big] img,#gl>[data-bars][data-s=big]:hover img{object-position:50% 50%;transform:scale(1.3)}
 @media(max-width:1099px){.wall{--n:3.3}}@media(max-width:860px){.wall{--n:2.4}}@media(max-width:560px){.wall{--n:2.15;--gap:10px;grid-template-rows:repeat(2,142px)}.ghead{gap:12px}}
 @media(prefers-reduced-motion:reduce){#gl img{transition:none}#gl>:hover img{transform:none}}
