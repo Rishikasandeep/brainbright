@@ -479,8 +479,9 @@ const listNote=(p,name,n)=>{p.textContent='';p.classList.toggle('none',!n);if(n)
 const dateBox=t=>{const m=String(t||'').match(/(\d{1,2})\s+([A-Za-z]{3})/),d=document.createElement('div'),b=document.createElement('b');d.className='day';d.setAttribute('aria-hidden','true');if(m){b.textContent=m[1];d.append(b,m[2])}return d};
 const together=t=>String(t||'').trim().replace(/\s+(?!to\b)/g,'\u00a0'); // keeps a time on one line, or a start and end time on two
 // "Thursday, 7 January 2027" becomes "Thu, 7 Jan 2027", and "10 Apr 2027 to 20 Apr 2027" becomes "10 to 20 Apr 2027"
-const shortDate=t=>String(t||'').replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/,'$1').replace(/(\d{1,2} [A-Z][a-z]{2})[a-z]*(?= \d{4})/g,'$1').replace(/^(\d{1,2}) ([A-Za-z]{3} \d{4}) to (\d{1,2} \2)$/,'$1 to $3');
-const noIST=t=>String(t||'').replace(/\s*\(?\bist\b\)?/gi,'').trim(); // the site adds IST itself
+const shortDate=t=>String(t||'').replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/,'$1').replace(/(\d{1,2} [A-Z][a-z]{2})[a-z]*(?= \d{4})/g,'$1').replace(/^(\d{1,2}) ([A-Za-z]{3} \d{4}) to (\d{1,2} \2)$/,'$1 to $3').replace(/^(\d{1,2} [A-Za-z]{3}) (\d{4}) to (\d{1,2} [A-Za-z]{3} \2)$/,'$1 to $3');
+// One style for every time: "10 AM to 1 PM" and "6:30 PM to 7:30 PM". A date typed in the time column is not shown.
+const tidyTime=(t,ist)=>{const s=String(t||'').replace(/\s*\(?\bist\b\)?/gi,'').replace(/(\d)\s*([ap])\.?\s?m\b\.?/gi,(m,d,x)=>d+' '+x.toUpperCase()+'M').replace(/(^|\s)0(?=\d)/g,'$1').replace(/(:\d\d):00\b/g,'$1').replace(/:00(?= [AP]M)/g,'').replace(/\s*(?:[-–—]|\bto\b)\s*(?=\d)/gi,' to ').trim();return !s||/\d{1,2}\s*[-\/ ]\s*(?:\d{1,2}|[A-Za-z]{3,9})\s*[-\/ ]\s*\d{2,4}|\b(?:19|20)\d\d\b/.test(String(t))?'':s+(ist?' IST':'')};
 // Opens the form on this site, for free sessions and free programmes. A details page can ask for it with ?register=ID.
 let opener=null;
 const registerFor=x=>{const q=i=>document.getElementById(i),f=q('rf');opener=document.activeElement;f.reset();f.elements.eventId.value=x.id;q('rt').textContent='Register for '+x.title;q('rm').textContent='';f.classList.remove('done');f.querySelector('button').disabled=false;q('dlg').showModal();q('dlg').scrollTop=0};
@@ -523,7 +524,7 @@ async function load(){
    if(out){b.href=form||'https://wa.me/919886767729?text='+encodeURIComponent('Hello AS Brain Bright Centre, I would like to join the paid online session: '+s.title+' ('+shortDate(s.date)+').');b.target='_blank';b.rel='noopener'}else b.disabled=s.full;
    if(!out)b.onclick=()=>registerFor(s);
    const i=el('div','');const ttl=el('div','');ttl.className='ttl';ttl.append(el('h3',s.title));
-   i.append(soon(s.date,s.featured),ttl,el('strong',shortDate(s.date).replace(/ \d{4}/g,'')+', '+together(noIST(s.time)+' IST')),about(s),meta('',s.lastDate,s.left));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);(n?i:act).append(priceTag(s)); // bottom right of the large card, beside the description on the others
+   i.append(soon(s.date,s.featured),ttl,el('strong',[shortDate(s.date).replace(/ \d{4}/g,''),together(tidyTime(s.time,true))].filter(Boolean).join(', ')),about(s),meta('',s.lastDate,s.left));b.setAttribute('aria-label',(s.full?'Session full':b.textContent)+': '+s.title+(out?' (opens in a new tab)':''));const act=el('div',''),more=el('a','View details');act.className='pact';more.className='more';more.href='events.html?session='+encodeURIComponent(s.id);more.setAttribute('aria-label','View details of '+s.title+', '+s.date);act.append(b,more);(n?i:act).append(priceTag(s)); // bottom right of the large card, beside the description on the others
    c.append(dateCol(s.date,s.paid),i,act);if(!out&&!s.full)asked(s.id,()=>registerFor(s));return c}));
  }catch(e){q('ss').textContent='Sessions could not load. Please refresh, or WhatsApp us on +91 98867 67729.'}
 }
@@ -551,11 +552,11 @@ load();
   listNote(q('ps'),'events',list.length);
   try{sessionStorage.setItem('programmes',JSON.stringify(list))}catch(e){}
   const page=p=>'events.html?id='+encodeURIComponent(p.id);
-  comingUp(list.map(p=>({href:page(p),title:p.title,when:p.dates+(p.lastDate?', register by '+p.lastDate:'')})));
+  comingUp(list.map(p=>({href:page(p),title:p.title,when:shortDate(p.dates)+(p.lastDate?', register by '+p.lastDate:'')})));
   q('pl').replaceChildren(...topFirst(list).map((p,n)=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
    const top=el('div','','ttl');top.append(t);
-   i.append(soon(p.dates,p.featured),top,el('strong',[shortDate(p.dates).replace(/ \d{4}/g,''),together(p.time)].filter(Boolean).join(', ')),about(p),meta(p.venue,p.lastDate,p.left));(n?i:act).append(priceTag(p));
+   i.append(soon(p.dates,p.featured),top,el('strong',[shortDate(p.dates).replace(/ \d{4}/g,''),together(tidyTime(p.time))].filter(Boolean).join(', ')),about(p),meta(p.venue,p.lastDate,p.left));(n?i:act).append(priceTag(p));
    c.append(dateCol(p.dates,p.paid),i,act);
    if(/^https:\/\/docs\.google\.com\/forms\//.test(p.url)){const a=el('a','Register','btn');a.href=p.url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Register for '+p.title+' (opens a Google Form in a new tab)');act.prepend(a)}
    else if(p.paid===false){const b=el('button','Register','btn');b.type='button';b.setAttribute('aria-label','Register for '+p.title);b.onclick=()=>registerFor(p);act.prepend(b);asked(p.id,()=>registerFor(p))}
