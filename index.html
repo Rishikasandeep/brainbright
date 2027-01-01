@@ -41,13 +41,13 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}h1{font-size:cla
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.chips button,.opt{min-height:44px;padding:9px 18px;border:1px solid var(--line);border-radius:40px;background:var(--bg);color:var(--ink);font:600 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-article,#sl .card,.why>div{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+article,#sl .card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 article{display:flex;flex-direction:column;gap:16px;transition:border-color .2s,box-shadow .2s}article:hover{border-color:var(--link);box-shadow:0 12px 32px #101a3314}
 .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--soft);color:var(--link);font-size:1.35rem}
 .in{display:flex;flex-direction:column;flex:1;align-items:flex-start;gap:8px}.in p{color:var(--mute);flex:1}.in a{color:var(--link);font-weight:700;padding:6px 0}
 #ss{color:var(--mute);margin-bottom:16px}#ss:empty{display:none}
 #sl .card{display:flex;flex-direction:column;align-items:flex-start;gap:10px}#sl .card p{white-space:pre-line;color:var(--mute)}
-.why{display:grid;grid-template-columns:1fr 1fr;gap:16px}.why p{color:var(--mute);margin-top:8px;font-size:.95rem}
+
 
 form{display:grid;gap:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 20px 48px #101a3314}
 label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
@@ -58,13 +58,13 @@ input,select{width:100%;min-height:48px;padding:11px 14px;border:1px solid #737d
 .quick{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;display:grid;gap:8px}.quick a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0f766e;color:#fff;font-size:1.4rem;box-shadow:0 8px 20px #0000002e}
 #top{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8}#bar{position:fixed;top:0;left:0;width:0;height:3px;background:var(--sun);z-index:11}
 @media(max-width:980px){.two{grid-template-columns:1fr;gap:36px}}
-@media(max-width:560px){.why{grid-template-columns:1fr}.actions .btn{width:100%}}
+@media(max-width:560px){.actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 /* colour theme */
 .c0{--c:#1d4ed8}.c1{--c:#7c3aed}.c2{--c:#be185d}.c3{--c:#0f766e}.c4{--c:#c2410c}.c5{--c:#be123c}.c7{--c:#7c4a21}.c6{--c:#4d7c0f}
 .btn{background:linear-gradient(135deg,#fbbf24,#fb923c)}.btn.ghost{background:none}.btn:disabled{background:var(--line)}
-article:hover{border-color:var(--c)}article .ic,.why .ic{background:var(--c);color:#fff}.why .ic{margin-bottom:14px}
+article:hover{border-color:var(--c)}article .ic,.wy-list .ic{background:var(--c);color:#fff}
 article .in a{color:var(--link)}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:40px;padding:5px 14px}
 h2{text-wrap:balance}
@@ -125,7 +125,7 @@ dialog#dlg::backdrop{background:#0f1030b3;backdrop-filter:blur(3px)}body:has(#dl
 #gl.one .pi{width:min(100%,620px)}
 .cl2{display:flex;flex-wrap:wrap;gap:4px 22px}
 </style>
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 <style>
 /* Homepage layout: keeps the page short. Loaded after site.css so it can adjust the shared cards. */
 section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
@@ -156,7 +156,7 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 .pact{width:auto;flex-direction:column;align-items:stretch;gap:2px}.pact .btn{flex:none}.more{display:grid;place-items:center;min-height:28px;padding:0 6px;color:var(--link);font-weight:700;font-size:.86rem;white-space:nowrap}
 #contact .two{grid-template-columns:.9fr 1.1fr;align-items:center}#contact form{grid-template-columns:1fr 1fr;align-items:end}#contact form>.btn,#contact form>p{grid-column:1/-1}#contact form>p:empty{display:none}
 #contact .visit{grid-template-columns:.9fr 1.1fr;gap:20px 56px;align-items:center;margin-top:36px}#visit{scroll-margin-top:16px}#visit::before{content:"";grid-column:1/-1;height:2px;margin-bottom:16px;border-radius:2px;background:#7c3aed59}.map{min-height:0;height:220px;background:var(--bg)}.map iframe{height:100%}.visit h3{font-size:1.35rem}
-.tpmore,.faqmore{display:none;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--link);font:700 .98rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.faqmore{display:none;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--link);font:700 .98rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 /* What's On: a soft picture behind each list, in each panel on wide screens and in each card on phones */
 #p-sessions{--bp:url(bg-sessions.webp)}#p-events{--bp:url(bg-programmes.webp)}
 #whatson p.none{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:1;margin:0;padding:30px 24px;text-align:center;color:var(--mute);line-height:1.55}.none b{color:var(--ink);font-size:1.12rem}.none span{max-width:40ch}.none .btn{min-height:44px;margin-top:8px;padding:9px 20px}.none .more{min-height:40px}
@@ -188,11 +188,10 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 .wl{gap:10px}#sl .card,.pcard{gap:8px 12px;padding:12px}#sl .card,.pcard{grid-template-columns:48px 1fr;align-items:start}.pact{grid-column:2;flex-direction:row;align-items:center;gap:8px}.wl .btn{min-height:44px;padding:8px 14px}.more{min-height:44px}
 #contact form{grid-template-columns:1fr}.map{height:200px}
 #courses .g{grid-template-columns:1fr 1fr;gap:10px}#courses article{flex-direction:column;gap:10px;padding:14px}#courses .ic{width:40px;height:40px}#courses .in>p,#courses .cl2 a:first-child{display:none}#courses .in{gap:2px;width:100%;justify-content:space-between}#courses h3{font-size:1rem}#courses h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}#courses .cl2{position:relative;z-index:1}#courses .cl2 a{min-height:44px;display:flex;align-items:center}
-.tpmore{display:block;grid-column:1/-1}.tp{grid-template:"photo name" auto "bio bio" auto "info info" auto "more more" auto/104px 1fr}.tpmore{grid-area:more}
-.tp.short .tp-bio p:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tp.short .tpquote,.tp.short .info{display:none}
+
 }
 </style>
-<script src="site.js?v=6" defer></script>
+<script src="site.js?v=7" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="sh"><div class="w"><a class="sh-logo" href="#home"><img class="lg" src="courses/logo.jpeg" width="46" height="46" alt="">AS Brain Bright Centre</a>
@@ -223,19 +222,17 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 <label class="check"><input type="checkbox" required>I am the parent or guardian (or an adult registering myself) and agree to receive details of this session by email and WhatsApp.</label>
 <a class="linkbtn" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
 <button class="btn">Register</button><p id="rm" role="status"></p></form></dialog></div></section>
-<section id="about"><div class="w"><div class="head"><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg> About us</span><h2>Why Choose Us</h2><p>We help children strengthen numeracy, language, handwriting, general knowledge and problem-solving skills through interactive and encouraging classes. “International Book of Records” achievements have been completed at our centre.</p></div>
-<div class="why"><div class="c0"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M400 0H176c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8H24C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9H192c-17.7 0-32 14.3-32 32s14.3 32 32 32H384c17.7 0 32-14.3 32-32s-14.3-32-32-32H357.9C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24H446.4c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112h84.4c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6h84.4c-5.1 66.3-31.1 111.2-63 142.3z"/></svg></span><h3>Proven Guidance</h3><p>International Book of Records achievements completed here.</p></div><div class="c1"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 0C43 0 0 43 0 96V416c0 53 43 96 96 96H384h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V384c17.7 0 32-14.3 32-32V32c0-17.7-14.3-32-32-32H384 96zm0 384H352v64H96c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16zm16 48H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg></span><h3>Study Material</h3><p>Worksheets, practice books and step-by-step guides.</p></div><div class="c2"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128 32C92.7 32 64 60.7 64 96V352h64V96H512V352h64V96c0-35.3-28.7-64-64-64H128zM19.2 384C8.6 384 0 392.6 0 403.2C0 445.6 34.4 480 76.8 480H563.2c42.4 0 76.8-34.4 76.8-76.8c0-10.6-8.6-19.2-19.2-19.2H19.2z"/></svg></span><h3>Flexible Learning</h3><p>At our Bengaluru centre or live from home.</p></div><div class="c3"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3zM609.3 512H471.4c5.4-9.4 8.6-20.3 8.6-32v-8c0-60.7-27.1-115.2-69.8-151.8c2.4-.1 4.7-.2 7.1-.2h61.4C567.8 320 640 392.2 640 481.3c0 17-13.8 30.7-30.7 30.7zM432 256c-31 0-59-12.6-79.3-32.9C372.4 196.5 384 163.6 384 128c0-26.8-6.6-52.1-18.3-74.3C384.3 40.1 407.2 32 432 32c61.9 0 112 50.1 112 112s-50.1 112-112 112z"/></svg></span><h3>Personal Attention</h3><p>Friendly groups for young beginners and older students.</p></div></div>
+<section id="about"><div class="w"><div class="head"><span class="eyebrow"><svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg> About us</span><h2>Why Choose Us</h2><p>We help children strengthen numeracy, language, handwriting, general knowledge and problem-solving skills through interactive and encouraging classes.</p></div>
+<div class="wy"><div class="wy-rec"><div><p class="wy-k">Our achievement</p><h3>International Book of Records</h3><p>Achievements completed at our centre.</p></div><img src="trophy.webp" width="469" height="528" loading="lazy" alt=""></div>
+<ul class="wy-list"><li class="c1"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 0C43 0 0 43 0 96V416c0 53 43 96 96 96H384h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V384c17.7 0 32-14.3 32-32V32c0-17.7-14.3-32-32-32H384 96zm0 384H352v64H96c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16zm16 48H336c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg></span><div><h3>Study Material</h3><p>Worksheets, practice books and step-by-step guides.</p></div></li><li class="c2"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128 32C92.7 32 64 60.7 64 96V352h64V96H512V352h64V96c0-35.3-28.7-64-64-64H128zM19.2 384C8.6 384 0 392.6 0 403.2C0 445.6 34.4 480 76.8 480H563.2c42.4 0 76.8-34.4 76.8-76.8c0-10.6-8.6-19.2-19.2-19.2H19.2z"/></svg></span><div><h3>Flexible Learning</h3><p>At our Bengaluru centre or live from home.</p></div></li><li class="c3"><span class="ic"><svg class="svg-inline--fa" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3zM609.3 512H471.4c5.4-9.4 8.6-20.3 8.6-32v-8c0-60.7-27.1-115.2-69.8-151.8c2.4-.1 4.7-.2 7.1-.2h61.4C567.8 320 640 392.2 640 481.3c0 17-13.8 30.7-30.7 30.7zM432 256c-31 0-59-12.6-79.3-32.9C372.4 196.5 384 163.6 384 128c0-26.8-6.6-52.1-18.3-74.3C384.3 40.1 407.2 32 432 32c61.9 0 112 50.1 112 112s-50.1 112-112 112z"/></svg></span><div><h3>Personal Attention</h3><p>Friendly groups for young beginners and older students.</p></div></li></ul></div>
 <!-- ===== TEACHER PROFILE: name and photo are real. The other details are DUMMY, replace them and then remove the "Sample details" note ===== -->
-<div class="tp" id="teacher">
-<img class="tpimg" src="teacher.jpg" width="600" height="600" loading="lazy" alt="Sneha BS, smiling">
-<div class="tp-name"><h3>Meet Your Child’s Mentor</h3>
-<p class="tp-who"><strong>Sneha BS</strong> Founder and Lead Teacher</p>
-<p class="tpnote">Sample details: to be confirmed</p></div>
-<div class="tp-bio"><p>Sneha believes children learn best when they feel relaxed and curious. She keeps her lessons hands-on, with short activities, regular practice and plenty of encouragement. She started the centre to help every child build strong skills and the confidence to use them.</p>
-<p class="tpquote">“Every child can shine with a little patience and practice.”</p></div>
-<button type="button" class="tpmore" hidden>Read more</button>
-<dl class="info"><dt>Qualification</dt><dd>M.Sc. Mathematics, B.Ed.</dd><dt>Experience</dt><dd>10 years of teaching</dd><dt>Teaches</dt><dd>Vedic Maths, English Grammar and Cursive Handwriting</dd><dt>Languages</dt><dd>English, Kannada and Hindi</dd><dt>Age groups</dt><dd>6 to 15 years</dd><dt>Class size</dt><dd>Up to 8 children per batch</dd><dt>Class mode</dt><dd>Online and at the centre</dd><dt>Enjoys</dt><dd>Calligraphy, puzzles and storytelling</dd></dl>
-</div></div></section>
+<div class="mt" id="teacher"><div class="mt-pic"><img src="teacher.jpg" width="600" height="600" loading="lazy" alt="Sneha BS, smiling"></div>
+<div class="mt-main"><p class="mt-k">Meet Your Child’s Mentor</p><h3>Sneha BS</h3><p class="mt-role">Founder and Lead Teacher</p>
+<blockquote>“Every child can shine with a little patience and practice.”</blockquote>
+<ul class="mt-facts"><li><strong>10 years</strong> of teaching</li><li><strong>M.Sc. Mathematics, B.Ed.</strong></li><li><strong>Up to 8 children</strong> per batch</li></ul>
+<details><summary>More about Sneha</summary><div class="mt-more"><p>Sneha believes children learn best when they feel relaxed and curious. She keeps her lessons hands-on, with short activities, regular practice and plenty of encouragement. She started the centre to help every child build strong skills and the confidence to use them.</p>
+<dl><dt>Teaches</dt><dd>Vedic Maths, English Grammar and Cursive Handwriting</dd><dt>Languages</dt><dd>English, Kannada and Hindi</dd><dt>Age groups</dt><dd>6 to 15 years</dd><dt>Class mode</dt><dd>Online and at the centre</dd><dt>Enjoys</dt><dd>Calligraphy, puzzles and storytelling</dd></dl></div></details>
+<p class="mt-note">Sample details: to be confirmed</p></div></div></div></section>
 <section id="gallery"><div class="w"><div class="head"><span class="eyebrow">Photos and videos</span><h2>Life at Brain Bright</h2></div>
 <div class="gbar"><div class="chips" id="gf" role="group" aria-label="Show" hidden><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="photo" aria-pressed="false">Photos</button><button type="button" data-k="video" aria-pressed="false">Videos</button></div><div class="arrows" data-row="gl" hidden><span></span><button type="button" aria-label="Previous photos and videos"></button><button type="button" aria-label="Next photos and videos"></button></div></div>
 <div class="row4" id="gl" role="region" aria-label="Photos and videos" tabindex="0"></div><a class="ytlink" href="https://www.youtube.com/channel/UCHraGYNd5nyyQubwa8TJcYw" target="_blank" rel="noopener">See our YouTube channel</a></div></section>
@@ -514,11 +511,9 @@ const SITE={
   'Phonics':{age:'',length:'',days:'',fees:'',learn:''}
  }
 };
-// On phones, the mentor's details and the later questions open with a button
+// On phones, the later questions open with a button
 (()=>{
- const tp=document.getElementById('teacher'),more=tp.querySelector('.tpmore'),faq=document.querySelector('.faq-cols'),all=faq.querySelector('.faqmore');
- tp.classList.add('short');more.hidden=false;more.setAttribute('aria-expanded','false');
- more.onclick=()=>{const s=tp.classList.toggle('short');more.setAttribute('aria-expanded',!s);more.textContent=s?'Read more':'Show less'};
+ const faq=document.querySelector('.faq-cols'),all=faq.querySelector('.faqmore');
  faq.classList.add('short');all.hidden=false;
  all.onclick=()=>{faq.classList.remove('short');all.hidden=true;faq.querySelectorAll('summary')[4].focus()};
 })();
