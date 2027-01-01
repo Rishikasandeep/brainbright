@@ -17,7 +17,7 @@
 (()=>{
  document.querySelectorAll('.tiles a').forEach((a,i)=>a.style.setProperty('--delay',i));
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const items=[...document.querySelectorAll('.head,.why>div,#courses article,.revs,.rev-ask,.tp,#gl,form#f,.steps li,#main .g>div,.mods>li,.others li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
+ const items=[...document.querySelectorAll('.head,.wy-rec,.wy-list li,#courses article,.revs,.rev-ask,.mt,#gl,form#f,.steps li,#main .g>div,.mods>li,.others li')].filter(e=>e.getBoundingClientRect().top>innerHeight);
  // the large top margin also shows cards skipped by a fast scroll or a menu jump
  const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{
   const t=e.target;io.unobserve(t);t.style.setProperty('--delay',Math.min(i,5));t.classList.replace('rv','rv-in');
