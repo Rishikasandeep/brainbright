@@ -22,7 +22,7 @@
 .evbox dl{border:0;padding:0;background:none;margin-bottom:20px;gap:10px 20px}.evbox dt{color:#4d5870}.evbox .btn{width:100%}.evbox p{color:#4d5870;font-size:.9rem;margin-top:12px}
 .evcols{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:start}.evcols>*{min-width:0}@media(max-width:860px){.evcols{grid-template-columns:1fr}}
 .about h2,.about h3{margin-bottom:12px}.about h3{margin-top:26px}.about p{color:var(--mute);margin-top:10px}.about .plain{margin-top:10px;color:var(--mute)}
-.how{list-style:none;counter-reset:s;padding:0;display:grid;gap:18px;margin-top:20px}.how li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:0 16px}.how li::before{content:counter(s);grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;font-weight:800}.how span{color:var(--mute)}
+.how{list-style:none;counter-reset:s;padding:0;display:grid;gap:18px;margin-top:20px}.how li{counter-increment:s;display:grid;align-content:start;grid-template-rows:auto 1fr;grid-template-columns:44px 1fr;gap:0 16px}.how li::before{content:counter(s);grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;font-weight:800}.how span{color:var(--mute)}
 .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
 .ec{display:grid;grid-template-columns:60px 1fr;gap:14px 16px;align-content:space-between;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--bg);box-shadow:0 1px 2px #101a330a,0 6px 20px #101a330d}
 .ed{align-self:start;display:grid;gap:6px;text-align:center;font-weight:700}.ed i{display:grid;padding:8px 0;border-radius:12px;background:var(--e);color:#fff;font-style:normal;font-size:.85rem;line-height:1.15}.ed i b{font-size:1.5rem}.ed span{border-radius:20px;padding:2px 0;font-size:.78rem;background:#0f766e;color:#fff}.ed .paid{background:#fde047;color:#101a33}
@@ -34,6 +34,8 @@
 @media(max-width:620px){.ec.next{grid-template-columns:60px 1fr}.next>div:nth-child(2){padding-right:0}.next>img{top:14px;right:12px;height:74px;transform:none}.next h3{font-size:1.25rem;padding-right:78px}.next .ea a{flex:1}.next .ea .price{order:-1;flex:1 0 100%;display:flex;justify-content:flex-end;height:42px;overflow:hidden;gap:12px 8px;margin:0;padding:5px 12px;white-space:nowrap}.next .ea .price>*{order:0!important}.next .ea .price .pl{margin-right:auto}}@media(max-width:374px){.next .price em{display:none!important}}
 @media(max-width:350px){.next>img{display:none}.next h3{padding-right:0}.ea a{padding:8px 4px;font-size:.92rem}}
 .sample{font-style:italic}
+.two.top{align-items:start}.full{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 32px;margin-top:22px}.full h2{margin:0 0 6px;font-size:1.1rem;line-height:1.4;color:#fde047}.full p,.full li{color:#e6e9f7;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}.full .plain{margin:0;gap:6px}.full .plain li::marker{color:#fde047}.full+.actions{margin-top:26px}
+.evcols.one{grid-template-columns:1fr}.evcols.one .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px}
 </style>
 <link rel="stylesheet" href="site.css?v=17">
 <script src="site.js?v=8" defer></script>
@@ -119,21 +121,24 @@ const COURSES=[['Vedic Maths','vedic-maths',/vedic|maths?\b/i],['Brain Quest (GK
   const facts=[[p.session&&!/ to /.test(p.dates)?'Date':'Dates',fullDate(p.dates)||p.dates],['Time',tidyTime(p.time,true)],['Venue',p.venue],['Price',priceTag(p)||(p.session&&p.paid!==false?'':'Free')],['Register by',p.lastDate]].filter(f=>f[1]);
   const left=el('div'),box=el('div','','evbox'),dl=el('dl'),two=el('div','','two'),act=el('div','','actions');
   act.append(link('Ask on WhatsApp',wa('Hello, I would like to know more about '+p.title+' ('+p.dates+').'),'btn ghost',1));
-  left.append(el('span',p.category,'tagc'),el('h1',p.title),el('p',lines[0]||'','lead'),act);
+  if(!/^(other|event)?$/i.test(String(p.category||'').trim()))left.append(el('span',p.category,'tagc')); // "Other" tells parents nothing
+  left.append(el('h1',String(p.title).replace(/\s+([–—-])\s+/g,'\u00a0$1 ')),el('p',lines[0]||'','lead'));
+  // a longer description is shown complete under the title: a line ending in ":" starts a group, a line starting with "-" is a point
+  if(long){const full=el('div','','full');let g=null,ul=null;for(const x of lines.slice(1)){const b=x.match(/^[-•*]\s*(.+)/),t=x.endsWith(':');if(t||!g){g=el('div');full.append(g);ul=null}if(b){if(!ul){ul=bullets([]);g.append(ul)}ul.append(el('li',b[1]))}else{ul=null;g.append(t?el('h2',x.slice(0,-1)):el('p',x))}}left.append(full);two.classList.add('top')}
+  left.append(act);
   facts.forEach(([k,v])=>dl.append(el('dt',k),dotted('dd',[v])));box.append(el('h2',p.session?'Session details':'Event details'),dl);
   const form=/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//.test(p.url||''),free=p.paid===false||(p.session&&!p.paid),pay=p.fee||p.paid;
   if(p.full){box.append(el('p','This session is full. Message us and we will tell you about the next one.'))}else if(free){box.append(link('Register','./?register='+encodeURIComponent(p.id)+(p.session?'#sessions':'#events'),'btn'))}else if(form){box.append(link('Register',p.url,'btn',1),el('p','The registration form opens in a new tab.'))}else box.append(link('Call to register','tel:+919886767729','btn'));
   two.append(left,box);
   const about=el('div','','about');about.append(el('h2',p.session?'About this session':'About this event'));
-  if(long){let ul=null;for(const x of lines.slice(1)){const b=x.match(/^[-•*]\s*(.+)/);if(b){if(!ul){ul=bullets([]);about.append(ul)}ul.append(el('li',b[1]))}else{ul=null;about.append(x.endsWith(':')?el('h3',x.slice(0,-1)):el('p',x))}}}
-  else{const s=SAMPLE[p.category]||SAMPLE.Workshop;about.append(el('h3','What to expect'),bullets(s.expect),el('h3','What to bring'),bullets(s.bring),el('p','Sample details. Please ask us to confirm before the '+(p.session?'session.':'event.'),'sample'))}
+  if(!long){const s=SAMPLE[p.category]||SAMPLE.Workshop;about.append(el('h3','What to expect'),bullets(s.expect),el('h3','What to bring'),bullets(s.bring),el('p','Sample details. Please ask us to confirm before the '+(p.session?'session.':'event.'),'sample'))}
   const rel=COURSES.filter(c=>c[2].test(p.title+' '+p.description));
   if(rel.length){const u=el('ul','','plain');u.append(...rel.map(c=>{const l=el('li');l.append(link(c[0],'courses/'+c[1]+'.html'));return l}));about.append(el('h3','Related courses'),u)}
   const how=el('div'),ol=el('ol','','how');how.append(el('h2','How to register'));
   const steps=free?[['Press Register','Enter the parent’s and student’s details.'],...(p.session?[['Check your email','We send the joining link and session details. Look in the spam folder too.'],['Join on time','Open the link 5 minutes early to check sound and video.']]:[['Check your email','We confirm the place by email. Look in the spam folder too.'],['Come along','Please arrive a few minutes early.']])]:!form?[['Call or WhatsApp us','Tell us the student’s name and age, and the '+(p.session?'session':'event')+' you would like to join.'],['Wait for our reply','We will confirm the place and explain any payment.']]:[['Fill in the form','Press Register and enter the parent’s and student’s details.'],...(pay?[['Pay the fee',p.session?'Follow the payment steps in the form, and keep your transaction ID.':'Pay by UPI using the QR code in the form, then enter the 12-digit transaction ID.']]:[]),['Wait for our email',pay?'We check the payment and email you'+(p.session?' the joining link':'')+'. The place is confirmed only after that.':'We email you to confirm the place.']];
   ol.append(...steps.map(([a,b])=>{const l=el('li');l.append(el('strong',a),el('span',b));return l}));
   const note=el('p','','note');note.append('Need to cancel? See ',link('cancellations and refunds','terms.html#refunds'),'.');how.append(ol,note);
-  const sec=el('section'),w=el('div','','w evcols');w.append(about,how);sec.append(w);
+  const sec=el('section'),w=el('div','','w evcols'+(long?' one':''));if(long){if(rel.length){about.firstChild.remove();how.append(...about.childNodes)}w.append(how)}else w.append(about,how);sec.append(w);
   q('ev').replaceChildren(hero(crumb(p.title),two),sec)};
  const draw=list=>{
   if(!id){q('evs').textContent=list.length?'Choose an event to see its dates, price and how to register.':'No events are open for registration at this time.';others(topFirst(list),'Open for registration');return true}
