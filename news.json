@@ -23,11 +23,11 @@
   },
   {
    "topic": "Our planet",
-   "title": "Counting Down to 2027: Two",
-   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/",
-   "date": "2026-12-30",
-   "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--two/countdowntwo_iss062e040353.jpg?w=640",
-   "credit": "NASA"
+   "title": "Counting Down to 2027: One",
+   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
+   "date": "2026-12-31",
+   "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--one/countdownone_oli_20240907.jpg?w=640",
+   "credit": "NASA Earth Observatory/Lauren Dauphin"
   },
   {
    "topic": "Science",
@@ -88,11 +88,11 @@
   },
   {
    "topic": "Our planet",
-   "title": "Counting Down to 2027: Three",
-   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
-   "date": "2026-12-29",
-   "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--three/countdown_three_oli_20140906.jpg?w=640",
-   "credit": "NASA Earth Observatory/Jesse Allen"
+   "title": "Counting Down to 2027: Two",
+   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/",
+   "date": "2026-12-30",
+   "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--two/countdowntwo_iss062e040353.jpg?w=640",
+   "credit": "NASA"
   },
   {
    "topic": "Science",
@@ -152,11 +152,11 @@
   },
   {
    "topic": "Our planet",
-   "title": "Great Egret at NASA Kennedy",
-   "link": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
-   "date": "2026-12-15",
-   "photo": "https://www.nasa.gov/wp-content/uploads/2026/12/ksc-20261124-ph-jls01-0004-ksc-wildlifeorig.jpg?w=640",
-   "credit": "NASA/Jonathan Shaban"
+   "title": "Counting Down to 2027: Three",
+   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
+   "date": "2026-12-29",
+   "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/counting-down-to-2027--three/countdown_three_oli_20140906.jpg?w=640",
+   "credit": "NASA Earth Observatory/Jesse Allen"
   },
   {
    "topic": "Science",
@@ -216,11 +216,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Cyclones Spinning in Opposite Directions",
-   "link": "https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/",
-   "date": "2026-12-14",
-   "photo": "https://www.nasa.gov/wp-content/uploads/2026/12/twincyclones-vir-20261210-lrg.jpg?w=640",
-   "credit": "NASA"
+   "title": "Is the Southwest’s megadrought here to stay?",
+   "link": "https://www.snexplores.org/article/us-southwest-megadrought-climate",
+   "date": "2026-12-10",
+   "art": "our-planet-1"
   },
   {
    "topic": "Science",
@@ -280,10 +279,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Is the Southwest’s megadrought here to stay?",
-   "link": "https://www.snexplores.org/article/us-southwest-megadrought-climate",
-   "date": "2026-12-10",
-   "art": "our-planet-1"
+   "title": "Scientists Say: Abyssal Zone",
+   "link": "https://www.snexplores.org/article/scientists-say-abyssal-zone-definition-pronunciation",
+   "date": "2026-11-16",
+   "art": "our-planet-2"
   },
   {
    "topic": "Science",
@@ -343,10 +342,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Scientists Say: Abyssal Zone",
-   "link": "https://www.snexplores.org/article/scientists-say-abyssal-zone-definition-pronunciation",
-   "date": "2026-11-16",
-   "art": "our-planet-2"
+   "title": "This teen piloted an underwater robot to study kelp forests",
+   "link": "https://www.snexplores.org/article/underwater-robot-kelp-forests-jic",
+   "date": "2026-11-10",
+   "emoji": "🤖"
   },
   {
    "topic": "Science",
@@ -406,10 +405,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "This teen piloted an underwater robot to study kelp forests",
-   "link": "https://www.snexplores.org/article/underwater-robot-kelp-forests-jic",
-   "date": "2026-11-10",
-   "emoji": "🤖"
+   "title": "An avalanche inspired this forecaster to keep others safe",
+   "link": "https://www.snexplores.org/article/avalanche-forecaster-snow-science",
+   "date": "2026-10-28",
+   "emoji": "🏔️"
   },
   {
    "topic": "Science",
@@ -469,10 +468,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "An avalanche inspired this forecaster to keep others safe",
-   "link": "https://www.snexplores.org/article/avalanche-forecaster-snow-science",
-   "date": "2026-10-28",
-   "emoji": "🏔️"
+   "title": "Circular cities go ‘green’ by reusing things over and over again",
+   "link": "https://www.snexplores.org/article/circular-cities-go-green-reuse-recycle",
+   "date": "2026-10-22",
+   "emoji": "🏙️"
   },
   {
    "topic": "Science",
@@ -532,10 +531,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Circular cities go ‘green’ by reusing things over and over again",
-   "link": "https://www.snexplores.org/article/circular-cities-go-green-reuse-recycle",
-   "date": "2026-10-22",
-   "emoji": "🏙️"
+   "title": "Scientists Say: Blood Falls",
+   "link": "https://www.snexplores.org/article/scientists-say-blood-falls-definition-pronunciation",
+   "date": "2026-10-19",
+   "emoji": "🌍"
   },
   {
    "topic": "Science",
@@ -595,10 +594,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Scientists Say: Blood Falls",
-   "link": "https://www.snexplores.org/article/scientists-say-blood-falls-definition-pronunciation",
-   "date": "2026-10-19",
-   "emoji": "🌍"
+   "title": "2026’s El Niño is record-breaking — and it’s not done yet",
+   "link": "https://www.snexplores.org/article/record-breaking-2026-el-nino",
+   "date": "2026-10-05",
+   "emoji": "🌊"
   },
   {
    "topic": "Science",
@@ -658,10 +657,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "2026’s El Niño is record-breaking — and it’s not done yet",
-   "link": "https://www.snexplores.org/article/record-breaking-2026-el-nino",
-   "date": "2026-10-05",
-   "emoji": "🌊"
+   "title": "Analyze This: Even as Earth’s oceans warm, one spot has gone cold",
+   "link": "https://www.snexplores.org/article/cold-spot-atlantic-ocean-amoc",
+   "date": "2026-09-30",
+   "emoji": "⛄"
   },
   {
    "topic": "Science",
@@ -721,10 +720,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Analyze This: Even as Earth’s oceans warm, one spot has gone cold",
-   "link": "https://www.snexplores.org/article/cold-spot-atlantic-ocean-amoc",
-   "date": "2026-09-30",
-   "emoji": "⛄"
+   "title": "Seals helped this oceanographer study the Southern Ocean",
+   "link": "https://www.snexplores.org/article/oceanographer-seals-ocean-climate",
+   "date": "2026-09-23",
+   "emoji": "🦭"
   },
   {
    "topic": "Science",
@@ -784,10 +783,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Seals helped this oceanographer study the Southern Ocean",
-   "link": "https://www.snexplores.org/article/oceanographer-seals-ocean-climate",
-   "date": "2026-09-23",
-   "emoji": "🦭"
+   "title": "A modern ‘snowball’ Earth? What the movies get wrong",
+   "link": "https://www.snexplores.org/article/snowball-earth-ice-age-movies",
+   "date": "2026-09-17",
+   "emoji": "❄️"
   },
   {
    "topic": "Science",
@@ -847,10 +846,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "A modern ‘snowball’ Earth? What the movies get wrong",
-   "link": "https://www.snexplores.org/article/snowball-earth-ice-age-movies",
+   "title": "Are major ocean currents moving to turn Earth into a snowball?",
+   "link": "https://www.snexplores.org/article/amoc-ocean-current-weakening",
    "date": "2026-09-17",
-   "emoji": "❄️"
+   "emoji": "🌋"
   },
   {
    "topic": "Science",
@@ -910,10 +909,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Are major ocean currents moving to turn Earth into a snowball?",
-   "link": "https://www.snexplores.org/article/amoc-ocean-current-weakening",
-   "date": "2026-09-17",
-   "emoji": "🌋"
+   "title": "Let’s learn about humanmade seismic waves",
+   "link": "https://www.snexplores.org/article/lets-learn-about-human-seismic-waves-taylor-swift",
+   "date": "2026-09-08",
+   "emoji": "🌧"
   },
   {
    "topic": "Science",
@@ -973,10 +972,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Let’s learn about humanmade seismic waves",
-   "link": "https://www.snexplores.org/article/lets-learn-about-human-seismic-waves-taylor-swift",
-   "date": "2026-09-08",
-   "emoji": "🌧"
+   "title": "Scientists Say: Virga",
+   "link": "https://www.snexplores.org/article/scientists-say-virga-definition-pronunciation",
+   "date": "2026-09-07",
+   "emoji": "💧"
   },
   {
    "topic": "Science",
@@ -1036,10 +1035,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Scientists Say: Virga",
-   "link": "https://www.snexplores.org/article/scientists-say-virga-definition-pronunciation",
-   "date": "2026-09-07",
-   "emoji": "💧"
+   "title": "Some sea stars channel light like fiber-optic cables",
+   "link": "https://www.snexplores.org/article/some-sea-stars-channel-light-like-fiber-optic-cables",
+   "date": "2026-08-31",
+   "emoji": "⭐"
   },
   {
    "topic": "Science",
@@ -1099,10 +1098,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Some sea stars channel light like fiber-optic cables",
-   "link": "https://www.snexplores.org/article/some-sea-stars-channel-light-like-fiber-optic-cables",
-   "date": "2026-08-31",
-   "emoji": "⭐"
+   "title": "Meet the world’s biggest waves — and the mysteries behind them",
+   "link": "https://www.snexplores.org/article/worlds-biggest-waves-mysteries",
+   "date": "2026-08-27",
+   "emoji": "🌈"
   },
   {
    "topic": "Science",
@@ -1162,10 +1161,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "Meet the world’s biggest waves — and the mysteries behind them",
-   "link": "https://www.snexplores.org/article/worlds-biggest-waves-mysteries",
-   "date": "2026-08-27",
-   "emoji": "🌈"
+   "title": "How to lessen your pet’s impacts on the planet",
+   "link": "https://www.snexplores.org/article/greener-pets-less-impact-environment",
+   "date": "2026-08-20",
+   "emoji": "🐶"
   },
   {
    "topic": "Science",
@@ -1225,10 +1224,10 @@
   },
   {
    "topic": "Our planet",
-   "title": "How to lessen your pet’s impacts on the planet",
-   "link": "https://www.snexplores.org/article/greener-pets-less-impact-environment",
-   "date": "2026-08-20",
-   "emoji": "🐶"
+   "title": "Scientists Say: Fjord",
+   "link": "https://www.snexplores.org/article/scientists-say-fjord-definition-pronunciation",
+   "date": "2026-07-27",
+   "emoji": "🏝"
   },
   {
    "topic": "Science",
