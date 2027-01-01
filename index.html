@@ -628,7 +628,7 @@ const SITE={
 /* ===== LIFE AT BRAIN BRIGHT: photos and videos =====
    Videos: every public video and Short on our YouTube channel.
    Photos: every picture in our Google Drive folder "AS Brain Bright Centre - Website Photos", including folders inside it.
-   GitHub checks both every hour and saves the lists in videos.json and photos.json (see .github/workflows/videos.yml).
+   The saved lists (videos.json and photos.json, refreshed by .github/workflows/videos.yml) show first. Our Google script then adds anything newer.
    To add or remove something, do it on YouTube or in Drive. LAST shows only if the video list cannot be reached. */
 (()=>{
  const BARS=['gVM2gu3wq70']; // Shorts made from a wide video, with black bars above and below. They get a wide tile, which hides the bars.
@@ -662,7 +662,14 @@ const SITE={
  const tabs=()=>{const n=all.filter(x=>x.dataset.k==='photo').length;q('gf').hidden=!n||n===all.length;pick(q('gf').hidden?'':kind);q('gl').hidden=!all.length};
  q('gf').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};
  const list=(f,other)=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>d.items.filter(v=>/^[\w-]{11,}$/.test(v.id))).catch(()=>other);
- Promise.all([list('videos.json',LAST),list('photos.json',[])]).then(([v,p])=>{all=[...v,...p.map(x=>({id:x.id,date:x.added,photo:true}))].sort((a,b)=>b.date.localeCompare(a.date)).map(tile);tabs()});
+ Promise.all([list('videos.json',LAST),list('photos.json',[])]).then(([v,p])=>{all=[...v,...p.map(x=>({id:x.id,date:x.added,photo:true}))].sort((a,b)=>b.date.localeCompare(a.date)).map(tile);tabs();
+  // The newest from YouTube and Drive. If they cannot be read, or someone is already looking through the wall, it stays as it is.
+  return fetch(API_URL+'?list=gallery').then(r=>r.json()).then(d=>{
+   const good=a=>Array.isArray(a)&&a.length>0,id=x=>/^[\w-]{11,}$/.test(x),today=new Date().toISOString().slice(0,10),has=x=>all.some(b=>b.item.id===x);
+   const gone=good(d.photos)?all.filter(b=>b.item.photo&&!d.photos.includes(b.item.id)):[];
+   const fresh=[...(good(d.videos)?d.videos.filter(v=>v&&id(v.id)&&!has(v.id)).map(v=>({id:v.id,title:String(v.title),date:String(v.date),short:!!v.short})):[]),...(good(d.photos)?d.photos.filter(x=>id(x)&&!has(x)).map(x=>({id:x,date:today,photo:true})):[])];
+   if(!gone.length&&!fresh.length||q('gl').scrollLeft>5||document.querySelector('dialog.pv,dialog.vd')||q('gl').contains(document.activeElement))return;
+   all=[...fresh.map(tile),...all.filter(b=>!gone.includes(b))].sort((a,b)=>b.item.date.localeCompare(a.item.date));tabs()})}).catch(()=>{});
 })();
 // News stories, refreshed daily by GitHub. If they cannot be reached, the ones already on the page stay.
 (()=>{
