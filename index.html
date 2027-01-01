@@ -632,10 +632,9 @@ const SITE={
    Videos: every public video and Short on our YouTube channel.
    Photos: every picture in our Google Drive folder "AS Brain Bright Centre - Website Photos", including folders inside it.
    The saved lists (videos.json and photos.json, refreshed by .github/workflows/videos.yml) show first. Our Google script then adds anything newer.
-   To add or remove something, do it on YouTube or in Drive. LAST shows only if the video list cannot be reached. */
+   To add or remove something, do it on YouTube or in Drive. */
 (()=>{
  const BARS=['gVM2gu3wq70']; // Shorts made from a wide video, with black bars above and below. They get a wide tile, which hides the bars.
- const LAST=[{id:'gVM2gu3wq70',title:'Is Your Child Losing Confidence in Studies? We Can Help!',date:'2026-12-31',short:true}];
  const q=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);n.textContent=x||'';if(c)n.className=c;return n};
  const pic=(id,w)=>'https://lh3.googleusercontent.com/d/'+id+'=w'+w;
  const button=(t,f)=>{const b=el('button',t);b.type='button';b.onclick=f;return b};
@@ -647,11 +646,12 @@ const SITE={
   g.referrerPolicy='no-referrer';g.draggable=false;g.style.touchAction='pan-y pinch-zoom';if(all.length>1)r.append(button('Previous',()=>go(i-1)),button('Next',()=>go(i+1)));r.append(button('Close',()=>d.close()));
   if(all.length>1){d.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')go(i+(e.key==='ArrowRight'?1:-1))};d.onpointerdown=e=>{sx=e.clientX};d.onpointerup=e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null}}
   d.append(g,r);go(i);show(d,from,'Photo')};
+ const drop=(...a)=>{all=all.filter(x=>!a.includes(x));a.forEach(x=>x.remove());tabs()};
  const tile=v=>{
   const b=button('',()=>v.photo?view(b):play(v,b)),g=el('img');b.className='pi';b.item=v;b.dataset.k=v.photo?'photo':'video';if(BARS.includes(v.id))b.dataset.bars='';g.alt=v.photo?'Photo from our centre':'';g.loading='lazy';
-  if(v.photo){g.referrerPolicy='no-referrer';g.src=pic(v.id,1000);g.onerror=()=>{all=all.filter(x=>x!==b);b.remove();tabs()}}
+  if(v.photo){g.referrerPolicy='no-referrer';g.src=pic(v.id,1000);g.onerror=()=>drop(b)}
   else{ // the tall picture of a Short, cropped to its middle; the usual picture if there is none
-   const usual='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';b.setAttribute('aria-label','Play video: '+v.title);g.src=v.short?'https://i.ytimg.com/vi/'+v.id+'/oardefault.jpg':usual;g.onerror=()=>{if(g.src===usual)g.remove();else g.src=usual}}
+   const usual='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';b.setAttribute('aria-label','Play video: '+v.title);g.src=v.short?'https://i.ytimg.com/vi/'+v.id+'/oardefault.jpg':usual;const none=()=>{if(g.src!==usual)g.src=usual;else drop(b)};g.onerror=()=>{if(g.src===usual)g.remove();else g.src=usual};g.onload=()=>{if(g.naturalWidth===120)none()}} // YouTube sends a small grey picture, 120 wide, for a deleted video
   b.append(g);if(!v.photo)b.append(el('span','','play'));return b};
  // The photo wall. Every five items make one screen: two tall tiles, one wide and two small. Shorts take the tall places and an ordinary video the wide one.
  // Fewer than five left at the end are all tall, with an ordinary video large.
@@ -665,14 +665,16 @@ const SITE={
  const tabs=()=>{const n=all.filter(x=>x.dataset.k==='photo').length;q('gf').hidden=!n||n===all.length;pick(q('gf').hidden?'':kind);q('gl').hidden=!all.length};
  q('gf').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};
  const list=(f,other)=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>d.items.filter(v=>/^[\w-]{11,}$/.test(v.id))).catch(()=>other);
- Promise.all([list('videos.json',LAST),list('photos.json',[])]).then(([v,p])=>{all=[...v,...p.map(x=>({id:x.id,date:x.added,photo:true}))].sort((a,b)=>b.date.localeCompare(a.date)).map(tile);tabs();
+ Promise.all([list('videos.json',[]),list('photos.json',[])]).then(([v,p])=>{all=[...v,...p.map(x=>({id:x.id,date:x.added,photo:true}))].sort((a,b)=>b.date.localeCompare(a.date)).map(tile);tabs();
   // The newest from YouTube and Drive. If they cannot be read, or someone is already looking through the wall, it stays as it is.
   return fetch(API_URL+'?list=gallery').then(r=>r.json()).then(d=>{
    const good=a=>Array.isArray(a)&&a.length>0,id=x=>/^[\w-]{11,}$/.test(x),today=new Date().toISOString().slice(0,10),has=x=>all.some(b=>b.item.id===x);
-   const gone=good(d.photos)?all.filter(b=>b.item.photo&&!d.photos.includes(b.item.id)):[];
+   const gone=good(d.photos)?all.filter(b=>b.item.photo&&!d.photos.includes(b.item.id)):[];if(gone.length&&!document.querySelector('dialog.pv'))drop(...gone);
+   // A saved video that YouTube no longer lists: ask YouTube, and take it out if it was deleted or made private.
+   if(good(d.videos))all.filter(b=>!b.item.photo&&!d.videos.some(v=>v&&v.id===b.item.id)).slice(0,20).forEach(b=>fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+b.item.id)).then(r=>{if([400,401,403,404].includes(r.status))drop(b)}).catch(()=>{}));
    const fresh=[...(good(d.videos)?d.videos.filter(v=>v&&id(v.id)&&!has(v.id)).map(v=>({id:v.id,title:String(v.title),date:String(v.date),short:!!v.short})):[]),...(good(d.photos)?d.photos.filter(x=>id(x)&&!has(x)).map(x=>({id:x,date:today,photo:true})):[])];
-   if(!gone.length&&!fresh.length||q('gl').scrollLeft>5||document.querySelector('dialog.pv,dialog.vd')||q('gl').contains(document.activeElement))return;
-   all=[...fresh.map(tile),...all.filter(b=>!gone.includes(b))].sort((a,b)=>b.item.date.localeCompare(a.item.date));tabs()})}).catch(()=>{});
+   if(!fresh.length||q('gl').scrollLeft>5||document.querySelector('dialog.pv,dialog.vd')||q('gl').contains(document.activeElement))return;
+   all=[...fresh.map(tile),...all].sort((a,b)=>b.item.date.localeCompare(a.item.date));tabs()})}).catch(()=>{});
 })();
 // News stories, refreshed daily by GitHub. If they cannot be reached, the ones already on the page stay.
 (()=>{
