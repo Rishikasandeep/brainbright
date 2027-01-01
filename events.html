@@ -83,8 +83,8 @@ const COURSES=[['Vedic Maths','vedic-maths',/vedic|maths?\b/i],['Brain Quest (GK
  const hero=(...kids)=>{const s=el('section','','hero'),w=el('div','','w');w.append(...kids);s.append(w);return s};
  // "Today", "Tomorrow" or "In 6 days", counted in Indian time
  const soon=(t,on)=>{const m=String(t||'').match(/(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})/);if(!m)return on?'Featured':'Next up';const n=Math.round((Date.UTC(m[3],'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3,m[1])-Math.floor((Date.now()+198e5)/864e5)*864e5)/864e5);return (on?'Featured: ':'Next up: ')+(n<0?'on now':n===0?'today':n===1?'tomorrow':n<60?'in '+n+' days':'in '+Math.round(n/30.4)+' months')};
- // "Yes" under "Show on top" in the sheet puts that one first. "featured" is set only when it would not be first anyway.
- const topFirst=list=>{const i=list.findIndex(x=>x.top);return i<1?list:[{...list[i],featured:true},...list.filter((x,j)=>j!==i)]};
+ // "Yes" under "Show on top" in the sheet puts that one first, with a "Featured" label.
+ const topFirst=list=>{const i=list.findIndex(x=>x.top);return i<0?list:[{...list[i],featured:true},...list.filter((x,j)=>j!==i)]};
  // The price, with the old price crossed out before it and the saving after it
  const rupees=n=>'₹'+Number(n).toLocaleString('en-IN');
  const priceTag=p=>{const fee=Number(p.fee)||0,old=Number(p.oldPrice)>fee&&(fee||!p.paid)?Number(p.oldPrice):0;if(!fee&&!old&&!p.paid)return '';
@@ -99,13 +99,13 @@ const COURSES=[['Vedic Maths','vedic-maths',/vedic|maths?\b/i],['Brain Quest (GK
  // The large card shows the day, date and year in full, with the time on its own line: "Fri, 5 Feb 2027 to Mon, 15 Feb 2027"
  const fullDate=t=>(String(t||'').match(/\d{1,2} [A-Z][a-z]{2}[a-z]* \d{4}/g)||[]).map(x=>{const [d,m,y]=x.split(' '),at=new Date(Date.UTC(y,'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m.slice(0,3))/3,d));return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][at.getUTCDay()]+', '+d+' '+m.slice(0,3)+' '+y}).map(x=>x.replace(/ /g,'\u00a0')).join(' to ');
  const when=(dates,time)=>{const e=document.createElement('strong');e.className='when';e.append(...[dates&&sign('M5 6h14v14H5zM5 10.500h14M9 3.500v4M15 3.500v4',fullDate(dates)||dates,'on'),' ',time&&sign('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2',time,'tm')].filter(Boolean));return e};
- const met=p=>{const e=el('div','','met');e.append(...signs(p.session?'':p.venue,p.lastDate));return e};
+ const met=p=>{const e=el('div','','met');e.append(...signs(p.session?'Online':p.venue,p.lastDate));return e};
  // One card for each event or session. "first" makes it the large one.
  const card=(p,first)=>{
   const c=el('div','','ec'+(first?' next':'')),d=el('div','','ed'),box=el('i'),i=el('div'),act=el('div','','ea'),m=String(p.dates||'').match(/(\d{1,2})\s+([A-Za-z]{3})/),pay=p.fee||p.paid,name=p.title+', '+p.dates;c.style.setProperty('--e',p.session?'#1d4ed8':'#0f766e');
   if(m){box.append(el('b',m[1]),m[2]);box.setAttribute('aria-hidden','true');d.append(box)}d.append(el('span',pay?'Paid':'Free',pay?'paid':''));
   if(first)i.append(el('em',soon(p.dates,p.featured)));
-  i.append(el('h3',p.title),first?when(p.dates,tidyTime(p.time,p.session)):el('strong',[short(p.dates),keep(tidyTime(p.time,p.session))].filter(Boolean).join(', ')),el('small',String(p.description||'').replace(/\s+/g,' ').trim(),'dsc'),met(p),first?'':priceTag(p));
+  i.append(el('h3',p.title),first?when(p.dates,tidyTime(p.time,true)):el('strong',[/ to /.test(p.dates)?short(p.dates):fullDate(p.dates)||short(p.dates),keep(tidyTime(p.time,true))].filter(Boolean).join(', ')),el('small',String(p.description||'').replace(/\s+/g,' ').trim(),'dsc'),met(p),first?'':priceTag(p));
   const form=/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//.test(p.url||'');let r=null;
   if(!p.full)r=!pay?link('Register','./?register='+encodeURIComponent(p.id)+(p.session?'#sessions':'#events'),'btn'):form?link('Register',p.url,'btn',1):null;
   if(r){r.setAttribute('aria-label','Register for '+name+(pay?' (opens in a new tab)':''));act.append(r)}
@@ -116,7 +116,7 @@ const COURSES=[['Vedic Maths','vedic-maths',/vedic|maths?\b/i],['Brain Quest (GK
  const show=p=>{
   document.title=p.title+' | AS Brain Bright Centre';
   const lines=String(p.description||'').split('\n').map(x=>x.trim()).filter(Boolean),long=lines.length>1;
-  const facts=[[p.session&&!/ to /.test(p.dates)?'Date':'Dates',short(p.dates)],['Time',tidyTime(p.time,p.session)],['Venue',p.venue],['Price',priceTag(p)||(p.session&&p.paid!==false?'':'Free')],['Register by',p.lastDate]].filter(f=>f[1]);
+  const facts=[[p.session&&!/ to /.test(p.dates)?'Date':'Dates',fullDate(p.dates)||p.dates],['Time',tidyTime(p.time,true)],['Venue',p.venue],['Price',priceTag(p)||(p.session&&p.paid!==false?'':'Free')],['Register by',p.lastDate]].filter(f=>f[1]);
   const left=el('div'),box=el('div','','evbox'),dl=el('dl'),two=el('div','','two'),act=el('div','','actions');
   act.append(link('Ask on WhatsApp',wa('Hello, I would like to know more about '+p.title+' ('+p.dates+').'),'btn ghost',1));
   left.append(el('span',p.category,'tagc'),el('h1',p.title),el('p',lines[0]||'','lead'),act);
