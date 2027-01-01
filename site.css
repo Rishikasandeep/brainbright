@@ -116,4 +116,5 @@ dd .price{margin:-2px 0 0;padding:0;background:none;color:inherit}dd .price .pl{
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Venue and last date to register on the cards */
 .sg{display:flex;align-items:center;gap:6px;min-width:0;line-height:1.45}.sg svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.when{display:grid;gap:2px}.when .sg{align-items:flex-start}.when svg{margin-top:2px}.when .sg span{white-space:normal}
 .by{flex:none;font-weight:700;color:#b42318}[data-theme=dark] .by{color:#fda29b}.wl>*:first-child .by,.next .by{color:#fde047}
