@@ -15,12 +15,12 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* light unless the visitor chose dark with the button at the top */try{if(localStorage.getItem("mode")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<link rel="stylesheet" href="courses/course.css?v=7">
+<link rel="stylesheet" href="courses/course.css?v=8">
 <style>
 #ev .hero h1{font-size:clamp(2rem,4.6vw,3.2rem)}.tagc{display:inline-block;margin-bottom:16px;padding:5px 14px;border-radius:20px;background:#ffffff26;font-size:.9rem;font-weight:700}
 .evbox{background:#fff;color:#101a33;border-radius:20px;padding:clamp(20px,3vw,28px);box-shadow:0 24px 60px #0005}.evbox h2{font-size:1.1rem;letter-spacing:0;margin-bottom:14px}
 .evbox dl{border:0;padding:0;background:none;margin-bottom:20px;gap:10px 20px}.evbox dt{color:#4d5870}.evbox .btn{width:100%}.evbox p{color:#4d5870;font-size:.9rem;margin-top:12px}
-.evcols{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:start}.evcols>*{min-width:0}@media(max-width:860px){.evcols{grid-template-columns:1fr}}
+.evcols{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:start}.evcols>*{min-width:0}@media(max-width:53.75em){.evcols{grid-template-columns:1fr}}
 .about h2,.about h3{margin-bottom:12px}.about h3{margin-top:26px}.about p{color:var(--mute);margin-top:10px}.about .plain{margin-top:10px;color:var(--mute)}
 .how{list-style:none;counter-reset:s;padding:0;display:grid;gap:18px;margin-top:20px}.how li{counter-increment:s;display:grid;align-content:start;grid-template-rows:auto 1fr;grid-template-columns:44px 1fr;gap:0 16px}.how li::before{content:counter(s);grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;font-weight:800}.how span{color:var(--mute)}
 .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
@@ -31,13 +31,13 @@
 .ea{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.ea a{display:grid;place-items:center;min-height:44px;border-radius:10px;font-weight:700;text-decoration:none;padding:8px 10px}.ea .det{border:1.5px solid var(--line);color:var(--link)}.ea .det:hover{background:var(--soft)}.ea :only-child{grid-column:1/-1}
 .ec.next{grid-column:1/-1;grid-template-columns:76px 1fr;padding:clamp(20px,3vw,30px);border:0;color:#fff;background:linear-gradient(120deg,var(--e),#155e9c);position:relative;overflow:hidden}.next .ed i{background:#fff;color:#1e1b4b}.next h3{font-size:1.5rem}.next small{color:#e6ebfa}.next em{display:inline-block;margin-bottom:8px;padding:4px 12px;border-radius:20px;background:#fde047;color:#101a33;font:800 .84rem 'Plus Jakarta Sans',sans-serif}
 .next .ea{display:flex;flex-wrap:wrap;align-items:center}.next .ea a{flex:0 1 170px}.next .ea .price{margin:0 0 0 14px}.next .ea :only-child{grid-column:auto}.next .det{border-color:#ffffff8c;color:#fff}.next .det:hover{background:#ffffff24}.next>img{position:absolute;right:28px;top:50%;transform:translateY(-50%);width:auto;height:72%;max-width:32%;object-fit:contain}.next>div:nth-child(2){padding-right:34%}
-@media(max-width:620px){.ec.next{grid-template-columns:60px 1fr}.next>div:nth-child(2){padding-right:0}.next>img{top:14px;right:12px;height:74px;transform:none}.next h3{font-size:1.25rem;padding-right:78px}.next .ea a{flex:1}.next .ea .price{order:-1;flex:1 0 100%;display:flex;justify-content:flex-end;height:42px;overflow:hidden;gap:12px 8px;margin:0;padding:5px 12px;white-space:nowrap}.next .ea .price>*{order:0!important}.next .ea .price .pl{margin-right:auto}}@media(max-width:374px){.next .price em{display:none!important}}
-@media(max-width:350px){.next>img{display:none}.next h3{padding-right:0}.ea a{padding:8px 4px;font-size:.92rem}}
+@media(max-width:38.75em){.ec.next{grid-template-columns:60px 1fr}.next>div:nth-child(2){padding-right:0}.next>img{top:14px;right:12px;height:74px;transform:none}.next h3{font-size:1.25rem;padding-right:78px}.next .ea a{flex:1}.next .ea .price{order:-1;flex:1 0 100%;display:flex;justify-content:flex-end;height:42px;overflow:hidden;gap:12px 8px;margin:0;padding:5px 12px;white-space:nowrap}.next .ea .price>*{order:0!important}.next .ea .price .pl{margin-right:auto}}@media(max-width:23.375em){.next .price em{display:none!important}}
+@media(max-width:21.875em){.next>img{display:none}.next h3{padding-right:0}.ea a{padding:8px 4px;font-size:.92rem}}
 .sample{font-style:italic}
 .two.top{align-items:start}.full{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 32px;margin-top:22px}.full h2{margin:0 0 6px;font-size:1.1rem;line-height:1.4;color:#fde047}.full p,.full li{color:#e6e9f7;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}.full .plain{margin:0;gap:6px}.full .plain li::marker{color:#fde047}.full+.actions{margin-top:26px}
 .evcols.one{grid-template-columns:1fr}.evcols.one .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px}
 </style>
-<link rel="stylesheet" href="site.css?v=28">
+<link rel="stylesheet" href="site.css?v=29">
 <script src="site.js?v=8" defer></script>
 </head><body class="c0">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +51,7 @@
      In the sheet, a longer Description becomes the full details here: a line that starts with "-" is a bullet point, and a line that ends with ":" is a heading. -->
 <div id="ev"><section class="hero"><div class="w"><p class="crumb"><a href="./">Home</a> / <a href="./#events">Special Programmes</a></p><h1>Special Programmes</h1><p class="lead" id="evs" role="status">Loading event details…</p>
 <noscript><p class="lead">Please turn on JavaScript to see our events, or call +91 98867 67729.</p></noscript></div></section></div>
-<section class="soft" id="more" hidden><div class="w"><h2></h2><div class="evs"></div></div></section>
+<section class="soft" id="more" hidden><div class="w"><h2>More programmes</h2><div class="evs"></div></div></section>
 </main>
 <footer class="sf"><div class="w"><div class="sf-cols">
 <div><div class="sf-brand"><img class="lg" src="logo-mark.webp" width="46" height="46" alt="">AS Brain Bright Centre</div>
