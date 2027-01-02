@@ -72,10 +72,11 @@ h2{text-wrap:balance}
 .steps li:nth-child(2)::before{background:#0f766e;color:#fff}.steps li:nth-child(3)::before{background:#7c3aed;color:#fff}
 
 section.up{padding:0}.up[hidden]{display:none}.up{display:flex;align-items:center;background:linear-gradient(90deg,#0f766e,#0b6b78 55%,#155e8a);color:#fff;font-weight:700;font-size:.95rem;min-height:50px}
-.up-tag{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 clamp(14px,3vw,28px);background:#fde047;color:#101a33;font-weight:800}
+.up-tag{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 clamp(14px,3vw,28px);background:#fde047;color:#101a33;font-weight:800;gap:8px}.up-tag::before{content:"";box-sizing:border-box;width:16px;height:16px;border:2px solid;border-top-width:5px;border-radius:4px}
 .up-view{flex:1;min-width:0;overflow:hidden}.up-track{display:flex;width:max-content;animation:up var(--t,30s) linear infinite}
 .up ul{display:flex;flex:none;margin:0;padding:0;list-style:none}.up li{display:flex;align-items:center;white-space:nowrap}.up a{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;color:inherit;text-decoration:none}.up a:hover b,.up a:hover u{text-decoration:underline}.up a b{font-weight:800}.up a span{font-weight:600}
-.up li::before{content:"";width:7px;height:7px;border-radius:50%;background:#fde047}.up.still li:first-child::before{display:none}
+.up li::before{content:"";width:1px;height:24px;background:#ffffff59}.up.still li:first-child::before{display:none}.up time{background:#ffffff2b;border-radius:99px;padding:3px 11px;font-weight:700}
+.up:not(.still) .up-view{-webkit-mask:linear-gradient(90deg,#0000,#000 32px calc(100% - 32px),#0000);mask:linear-gradient(90deg,#0000,#000 32px calc(100% - 32px),#0000)}
 .up-btn{flex:none;width:46px;height:46px;margin:0 6px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.up-btn[hidden]{display:none}.up-btn:hover{background:#ffffff33}
 .up-btn::before{content:"";box-sizing:border-box;width:13px;height:15px;border:solid;border-width:0 4px}.up.paused .up-btn::before{box-sizing:content-box;width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent currentColor}
 .up.paused .up-track,.up-view:hover .up-track{animation-play-state:paused}.up.still .up-track{animation:none}.up.still .up-view{overflow-x:auto;scrollbar-width:none}
@@ -275,7 +276,7 @@ section{padding:clamp(36px,4.6vw,58px) 0}.head{margin-bottom:26px}
 <!-- COMING UP strip: fills itself from the Programmes tab of the Google Sheet -->
 <section class="up still" id="up" aria-label="Coming up"><b class="up-tag">Coming up</b><div class="up-view"><div class="up-track"><ul><li><a href="#events"><span>Camps, exams and more.</span> <u>See programmes</u></a></li></ul></div></div><button type="button" class="up-btn" aria-label="Pause the moving text" hidden></button></section>
 <section id="home" class="hero"><div class="signs" aria-hidden="true"><span style="left:1.5%;top:62%;font-size:2.4rem">×</span><span style="left:46%;top:8%;font-size:2rem">÷</span><span style="left:93%;top:10%;font-size:2.6rem">%</span><span style="left:96%;top:52%;font-size:2.2rem">=</span></div><div class="w two"><div><h1>Building <mark>Confident</mark> and <mark>Capable</mark> Young Learners</h1>
-<p class="lead">AS Brain Bright Centre offers structured skill development programmes for children aged 6 years and above, available both online and at our Bengaluru centre.</p>
+<p class="lead">Fun, structured skill classes for children, online and at our Bengaluru centre.</p>
 <div class="actions"><a class="btn" href="#sessions">Book Demo Class</a><a class="btn ghost" href="#whatson">Sessions &amp; Programmes</a><a class="btn ghost" href="#contact">Contact Us</a></div>
 <ul class="facts"><li>8 skill programmes</li><li>Ages 6 and above</li><li>Study material provided</li></ul></div>
 <div class="things" role="img" aria-label="Pictures for our eight courses: a Vedic Maths chalkboard, an English book, a globe, phonics blocks, a handwriting notebook, a puzzle cube, a Sudoku board and a calligraphy card with a brush"><img class="t-vedic" style="--n:0" src="banner-vedic.webp" width="583" height="377" alt=""><img class="t-grammar" style="--n:1" src="banner-grammar.webp" width="414" height="371" alt=""><img class="t-quest" style="--n:2" src="banner-quest.webp" width="397" height="396" alt=""><img class="t-phonics" style="--n:3" src="banner-phonics.webp" width="358" height="126" alt=""><img class="t-cursive" style="--n:4" src="banner-cursive.webp" width="327" height="204" alt=""><img class="t-cube" style="--n:5" src="banner-rubiks.webp" width="312" height="216" alt=""><img class="t-sudoku" style="--n:6" src="banner-sudoku.webp" width="314" height="216" alt=""><img class="t-brush" style="--n:7" src="banner-brush.webp" width="279" height="310" alt=""></div></div></section>
@@ -460,7 +461,7 @@ const comingUp=(()=>{
  const draw=()=>{
   if(!all.length)return;
   const ul=document.createElement('ul');
-  ul.append(...all.map(x=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');a.href=x.href;b.textContent=x.title;s.textContent=x.when;a.append(b,s);li.append(a);return li}));
+  ul.append(...all.map(x=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span'),d=document.createElement('time');a.href=x.href;d.textContent=x.date;b.textContent=x.title;s.textContent=x.when;a.append(d,' ',b,' ',s);li.append(a);return li}));
   track.replaceChildren(ul);
   btn.hidden=calm.matches;box.classList.toggle('still',calm.matches);if(calm.matches)return;
   const w=ul.offsetWidth;if(!w||!view.clientWidth)return;
@@ -502,6 +503,8 @@ const listNote=(p,name,n)=>{p.textContent='';p.classList.toggle('none',!n);if(n)
 const dateBox=t=>{const m=String(t||'').match(/(\d{1,2})\s+([A-Za-z]{3})/),d=document.createElement('div'),b=document.createElement('b');d.className='day';d.setAttribute('aria-hidden','true');if(m){b.textContent=m[1];d.append(b,m[2])}return d};
 const together=t=>String(t||'').trim().replace(/\s+(?!to\b)/g,'\u00a0'); // keeps a time on one line, or a start and end time on two
 // "Thursday, 7 January 2027" becomes "Thu, 7 Jan 2027", and "10 Apr 2027 to 20 Apr 2027" becomes "10 to 20 Apr 2027"
+// Leaves out the year when it is this year.
+const noYear=t=>String(t||'').replaceAll(' '+new Date().getFullYear(),'');
 const shortDate=t=>String(t||'').replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day\b/,'$1').replace(/(\d{1,2} [A-Z][a-z]{2})[a-z]*(?= \d{4})/g,'$1').replace(/^(\d{1,2}) ([A-Za-z]{3} \d{4}) to (\d{1,2} \2)$/,'$1 to $3').replace(/^(\d{1,2} [A-Za-z]{3}) (\d{4}) to (\d{1,2} [A-Za-z]{3} \2)$/,'$1 to $3');
 // One style for every time: "10 AM to 1 PM" and "6:30 PM to 7:30 PM". A date typed in the time column is not shown.
 const tidyTime=(t,ist)=>{const s=String(t||'').replace(/\s*\(?\bist\b\)?/gi,'').replace(/(\d)\s*([ap])\.?\s?m\b\.?/gi,(m,d,x)=>d+' '+x.toUpperCase()+'M').replace(/(^|\s)0(?=\d)/g,'$1').replace(/(:\d\d):00\b/g,'$1').replace(/:00(?= [AP]M)/g,'').replace(/\s*(?:[-–—]|\bto\b)\s*(?=\d)/gi,' to ').trim();return !s||/\d{1,2}\s*[-\/ ]\s*(?:\d{1,2}|[A-Za-z]{3,9})\s*[-\/ ]\s*\d{2,4}|\b(?:19|20)\d\d\b/.test(String(t))?'':s+(ist?' IST':'')};
@@ -580,7 +583,7 @@ load();
   listNote(q('ps'),'events',list.length);
   try{sessionStorage.setItem('programmes',JSON.stringify(list))}catch(e){}
   const page=p=>'events.html?id='+encodeURIComponent(p.id);
-  comingUp(list.map(p=>({href:page(p),title:p.title,when:shortDate(p.dates)+(p.lastDate?', register by '+p.lastDate:'')})));
+  comingUp(list.map(p=>({href:page(p),title:p.title,date:noYear(shortDate(p.dates)),when:p.lastDate?'Register by '+noYear(p.lastDate):''})));
   q('pl').replaceChildren(...topFirst(list).map((p,n)=>{
    const c=el('div','','pcard'),i=el('div'),t=el('h3'),ta=el('a',p.title),act=el('div','','pact'),more=el('a','View details','more');ta.href=more.href=page(p);t.append(ta);more.setAttribute('aria-label','View details of '+p.title+', '+p.dates);act.append(more);
    const top=el('div','','ttl');top.append(t);
