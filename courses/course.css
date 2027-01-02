@@ -36,8 +36,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;border:1px solid va
 .others a{display:flex;align-items:center;gap:12px;height:100%;padding:16px;border-radius:14px;background:var(--c);color:#fff;font-weight:700;text-decoration:none}.others a:hover{filter:brightness(1.1)}
 .cta{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff}.cta p{color:#d7dcf0;margin:10px 0 22px}
 
-@media(max-width:860px){.two{grid-template-columns:1fr}}
-@media(max-width:480px){.actions .btn{width:100%}}
+@media(max-width:53.75em){.two{grid-template-columns:1fr}}
+@media(max-width:30em){.actions .btn{width:100%}}
 /* Course content: click a module to open or close it. Add "open" to a <details> tag to start it open. */
 .mods{list-style:none;counter-reset:m;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;align-items:start}
 .mods>li{counter-increment:m;background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
@@ -46,13 +46,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;border:1px solid va
 .mods summary::after{content:"";flex:none;width:10px;height:10px;margin:0 4px 5px auto;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
 .mods details[open] summary::after{transform:rotate(225deg);margin-bottom:-5px}.mods summary:hover h3{text-decoration:underline;text-underline-offset:4px}
 .mods ul{list-style:disc;padding:0 22px 22px 96px;color:var(--mute);display:grid;gap:4px}.mods ul li::marker{color:var(--c)}
-@media(max-width:480px){.mods summary{padding:14px 16px}.mods ul{padding:0 16px 18px 94px}}
+@media(max-width:30em){.mods summary{padding:14px 16px}.mods ul{padding:0 16px 18px 94px}}
 @media(prefers-reduced-motion:reduce){.mods summary::after{transition:none}}
 .sudoku{display:grid;grid-template-columns:repeat(4,1fr);width:184px;margin:16px 0;border:3px solid #101a33;border-radius:8px;overflow:hidden}.sudoku>*{display:grid;place-items:center;aspect-ratio:1;border:1px solid #b9c1d6;font:700 1.25rem 'Plus Jakarta Sans',sans-serif}.sudoku b{background:#fcd34d}.sudoku>:nth-child(4n+2){border-right:3px solid #101a33}.sudoku>:nth-child(n+5):nth-child(-n+8){border-bottom:3px solid #101a33}
 /* Phone menu and quick contact bar */
 .quick{display:none}
 
-@media(max-width:560px){
+@media(max-width:35em){
 .quick{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;display:grid;grid-auto-flow:column;gap:8px}
 .quick a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0f766e;color:#fff;font-size:1.4rem;box-shadow:0 8px 20px #0000002e}.quick svg{height:1em;width:1.25em}
 }
